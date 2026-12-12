@@ -6,7 +6,11 @@ To ensure the best clarity, especially when generating maps or charts, it's impo
 This dynamic image element behaves similarly to static images. 
 However, instead of accepting a preloaded image, it expects a function that receives the available space and returns the image as a binary array.
 
-```csharp{15,19}
+```csharp{19,23}
+using QuestPDF.Elements; // GenerateDynamicImageDelegatePayload
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
+
 container
     .Column(column =>
     {

@@ -86,7 +86,11 @@ Document
 The dynamic component below uses the captured positions to generate and place correction icons. 
 Notice how we retrieve both the container position and the positions of each mistake marker to calculate the proper placement of each icon.
 
-```csharp{5,6}
+```csharp{9,10}
+using QuestPDF.Elements; // DynamicContext
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
+
 public class DynamicTextSpanPositionCapture : IDynamicComponent
 {
     public DynamicComponentComposeResult Compose(DynamicContext context)
