@@ -19,6 +19,10 @@ This component places page numbers on alternating sides of the page - left for o
 It demonstrates how to use the page number information to conditionally format content.
 
 ```csharp
+using QuestPDF.Elements; // DynamicContext
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
+
 public class PageNumberSideComponent : IDynamicComponent
 {
     public DynamicComponentComposeResult Compose(DynamicContext context)
@@ -49,6 +53,11 @@ public class PageNumberSideComponent : IDynamicComponent
 This component creates a visual progress bar indicating how far the reader has advanced through the document.
 
 ```csharp
+using QuestPDF.Elements; // DynamicContext
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
 public class PageProgressbarComponent : IDynamicComponent
 {
     public DynamicComponentComposeResult Compose(DynamicContext context)
