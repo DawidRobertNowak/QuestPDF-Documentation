@@ -16,6 +16,13 @@ Configuring the license takes one line of code, added to the application's start
 
 There is no license key, license file or activation. The library makes no network calls and works offline and air-gapped, needs no software beyond the NuGet package, and never blocks builds or deployments.
 
+## Companion App
+
+The Companion App is a desktop app that previews a document live while its code is edited; it works with QuestPDF 2024.10 and newer ([Companion App](https://www.questpdf.com/companion.html), with downloads and keyboard shortcuts):
+
+1. Replace `.GeneratePdf(...)` with `.ShowInCompanion();` (namespace `QuestPDF.Companion`). Instead of saving a file, QuestPDF opens the Companion App, connects to it and shows the document.
+2. Run the project with hot reload, for example `dotnet watch`, or `dotnet watch --project YourProjectWithTests test --filter "YourClassWithTests.TestMethodName"` for a unit test. Each code change updates the preview without a restart.
+
 ## About
 
 - [Pricing](https://www.questpdf.com/pricing.html)
@@ -23,6 +30,7 @@ There is no license key, license file or activation. The library makes no networ
 - [License Selection Guide](https://www.questpdf.com/license/guide.html): Choosing a license
 - [LICENSE.md](https://github.com/QuestPDF/QuestPDF/blob/main/LICENSE.md): Binding license terms
 - [Features Overview](https://www.questpdf.com/features-overview.html): What QuestPDF can do
+- [Companion App](https://www.questpdf.com/companion.html): Live preview with hot reload
 - [Security Policy](https://www.questpdf.com/security-policy.html)
 - [Privacy Policy](https://www.questpdf.com/privacy-policy.html)
 - [Terms of Service](https://www.questpdf.com/terms-of-service.html)
