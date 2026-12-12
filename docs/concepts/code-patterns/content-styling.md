@@ -1,3 +1,7 @@
+---
+description: 'Reuse styling: keep shared styles, e.g. a table cell style, in functions so many elements look consistent without repeating code.'
+---
+
 # Code pattern: content styling
 
 When designing PDF documents, many elements often share similar styles. 

@@ -1,4 +1,5 @@
 ---
+description: 'ZIndex: change drawing order so overlapping content appears in front of or behind other content.'
 outline: false
 ---
 

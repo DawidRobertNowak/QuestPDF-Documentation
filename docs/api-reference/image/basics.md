@@ -1,3 +1,7 @@
+---
+description: 'Add JPEG, PNG, BMP or WEBP images from a file, stream or bytes, choose how they scale (FitWidth, FitHeight, FitArea, FitUnproportionally) and limit their size.'
+---
+
 # Image
 
 Use this element to embed images into your document. By default, it preserves the image's original aspect ratio, ensuring that your visuals remain undistorted.

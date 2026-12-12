@@ -1,3 +1,7 @@
+---
+description: 'Inlined: place elements in a line that wraps to the next line, like words in text, with spacing and horizontal and baseline alignment.'
+---
+
 # Inlined
 
 The Inlined component arranges elements sequentially in a line, automatically wrapping to the next line when needed. 

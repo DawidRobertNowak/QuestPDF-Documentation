@@ -1,4 +1,5 @@
 ---
+description: 'Colors: HEX values with alpha channel (#AARRGGBB) and shorthand, predefined Material Design palette (e.g. Colors.LightBlue.Darken4).'
 outline: false
 ---
 

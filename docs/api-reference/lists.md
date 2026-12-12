@@ -1,3 +1,7 @@
+---
+description: 'Bullet (unordered), numbered (ordered) and nested lists built from Column and Row, with custom styling and nesting.'
+---
+
 # Ordered and bullet lists
 
 Lists are an essential part of structured documents, helping to present information in an organized and easy-to-read format. 

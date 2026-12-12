@@ -1,4 +1,5 @@
 ---
+description: 'AspectRatio: keep content at a fixed width-to-height ratio, given as a number or a division like 3/4, with options for fitting it into the available space.'
 outline: false
 ---
 

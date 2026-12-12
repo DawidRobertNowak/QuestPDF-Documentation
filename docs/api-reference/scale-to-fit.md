@@ -1,3 +1,7 @@
+---
+description: 'ScaleToFit: shrink content proportionally so it fits the available space, e.g. long text in a fixed box, avoiding layout exceptions.'
+---
+
 # Scale to fit
 
 This container dynamically adjusts its content to fit within the available space by proportionally scaling it down if necessary. 

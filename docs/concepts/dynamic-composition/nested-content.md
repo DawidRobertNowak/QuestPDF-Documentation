@@ -1,4 +1,5 @@
 ---
+description: 'Render tree data of any depth with recursion: category trees, organization structures, tables of contents, nested bills of materials.'
 outline: false
 ---
 

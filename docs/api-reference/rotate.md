@@ -1,3 +1,7 @@
+---
+description: 'Rotate content by 90 degrees with the layout following it (RotateLayoutClockwise, RotateLayoutCounterclockwise), e.g. vertical text, or by any angle (Rotate).'
+---
+
 # Rotate
 
 ## Constrained

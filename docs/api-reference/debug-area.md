@@ -1,4 +1,5 @@
 ---
+description: 'DebugArea: draw a labeled, colored box around content to inspect spacing and alignment while designing a layout.'
 outline: false
 ---
 

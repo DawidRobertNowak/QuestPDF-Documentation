@@ -1,4 +1,5 @@
 ---
+description: 'Height: set an exact, minimum or maximum height for content (Height, MinHeight, MaxHeight).'
 outline: false
 ---
 

@@ -1,3 +1,7 @@
+---
+description: 'Use QuestPDF in ASP.NET: configure the license at startup and return a generated PDF file from a controller endpoint.'
+---
+
 # Integration with ASP.NET
 
 ## License configuration

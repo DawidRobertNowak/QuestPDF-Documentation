@@ -1,3 +1,7 @@
+---
+description: 'Fill a layout with placeholder data while prototyping: random lorem ipsum text, names, emails, dates and numbers, plus colors and images from Placeholders.'
+---
+
 # Prototyping
 
 Placeholders in QuestPDF let you quickly generate random text, numbers, colors, and images. 

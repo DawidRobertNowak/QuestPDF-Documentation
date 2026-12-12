@@ -1,3 +1,7 @@
+---
+description: 'Images generated for the exact available size, e.g. charts or maps at the right resolution, via a function that returns the image as a byte array.'
+---
+
 # Dynamic Images
 
 QuestPDF provides flexible layouts, which means the optimal image resolution cannot always be determined in advance. 

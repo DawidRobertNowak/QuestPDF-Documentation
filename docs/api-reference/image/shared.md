@@ -1,3 +1,7 @@
+---
+description: 'Reuse one image in many places: load it once with Image.FromFile and share it; images from local file paths are also cached automatically since 2025.4.0.'
+---
+
 # Shared Images
 
 When generating a PDF with multiple items that use the same image, processing the image repeatedly can negatively affect both performance and the final file size. 

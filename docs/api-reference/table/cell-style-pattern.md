@@ -1,3 +1,7 @@
+---
+description: 'Consistent table cell styling: CellStyle functions set background and padding, one for the header row and one for data rows, applied with Element.'
+---
+
 # Cell Style Pattern
 
 This code pattern provides a structured approach to styling individual table cells in a consistent and reusable manner. 

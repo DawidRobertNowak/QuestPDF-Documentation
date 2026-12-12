@@ -1,3 +1,7 @@
+---
+description: 'Barcodes and QR codes with the ZXing.Net library, e.g. EAN-8, embedded as vector SVG so they stay scannable.'
+---
+
 # Barcodes
 
 QuestPDF provides robust support for generating various types of barcodes in your PDF documents through integration with the ZXing.Net library. 

@@ -1,3 +1,7 @@
+---
+description: 'Custom Fluent API methods: C# extension methods on IContainer for reusable styles and content, e.g. table label and value cells.'
+---
+
 # Code pattern: extension methods
 
 When you find yourself implementing the same styling or content patterns repeatedly across different documents, extension methods offer the perfect solution. 

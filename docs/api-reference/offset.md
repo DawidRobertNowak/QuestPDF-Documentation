@@ -1,3 +1,7 @@
+---
+description: 'Offset: shift content horizontally or vertically from its position without changing the layout (OffsetX, OffsetY).'
+---
+
 # Offset
 
 This container allows you to precisely position content by moving it horizontally and vertically relative to its original position, independent of layout constraints. 

@@ -1,3 +1,7 @@
+---
+description: 'Placeholder element: a box with an icon or a text label that stands in for unfinished content while designing a layout.'
+---
+
 # Placeholder
 
 The Placeholder element is a simple utility for prototyping and layout visualization. 

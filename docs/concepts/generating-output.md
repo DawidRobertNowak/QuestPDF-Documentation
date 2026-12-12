@@ -1,3 +1,7 @@
+---
+description: 'Generate output: PDF to a file, stream or byte array, SVG files, images per page (GenerateImages), and understand layout errors.'
+---
+
 # Generating output
 
 The primary goal of the QuestPDF library is to generate PDF files. 

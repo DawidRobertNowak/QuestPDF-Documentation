@@ -1,3 +1,7 @@
+---
+description: 'Extend: make content fill all available space, width, height or both (Extend, ExtendHorizontal, ExtendVertical).'
+---
+
 # Extend
 
 | Method               | Description                                                                              |

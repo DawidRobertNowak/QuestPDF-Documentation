@@ -1,3 +1,7 @@
+---
+description: 'Text style inheritance: DefaultTextStyle set on a container applies to all text inside unless overridden locally.'
+---
+
 # Style inheritance
 
 The `DefaultTextStyle` API allows you to define text styles that are automatically inherited by all child elements unless explicitly overridden. 

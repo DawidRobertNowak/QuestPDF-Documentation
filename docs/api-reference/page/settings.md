@@ -1,3 +1,7 @@
+---
+description: 'Configure pages: size (A4, Letter, custom, continuous or flexible), orientation, margins, color and default text style, also several page settings per document.'
+---
+
 # Page Settings
 
 This section describes how to configure the page settings in your document.

@@ -1,3 +1,7 @@
+---
+description: 'Reuse repeated layout code with C# local functions, e.g. a row with an icon and a label repeated for phone, email and web.'
+---
+
 # Code pattern: local helpers
 
 When building complex document layouts, you might find yourself repeating similar code structures. 

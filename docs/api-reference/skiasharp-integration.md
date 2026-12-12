@@ -1,4 +1,5 @@
 ---
+description: 'Draw with SkiaSharp via a helper class copied into the project: SkiaSharpSvgCanvas for vector SVG, SkiaSharpRasterizedCanvas for effects like shadows.'
 outline: false
 ---
 

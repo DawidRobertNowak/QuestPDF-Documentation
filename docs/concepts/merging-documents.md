@@ -1,3 +1,7 @@
+---
+description: 'Merge generated documents into one PDF with Document.Merge, with UseOriginalPageNumbers or UseContinuousPageNumbers for page numbering.'
+---
+
 # Merging documents
 
 QuestPDF makes it easy to generate multiple PDF documents and then combine them into one. 

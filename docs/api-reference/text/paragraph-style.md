@@ -1,3 +1,7 @@
+---
+description: 'Paragraph style: text alignment and justify, paragraph spacing, first line indentation, clamp lines with ellipsis (ClampLines).'
+---
+
 # Paragraph Style
 
 ## Text Alignment

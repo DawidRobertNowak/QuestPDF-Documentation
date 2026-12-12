@@ -1,4 +1,5 @@
 ---
+description: 'Render content known only at runtime: headings, paragraphs, images and quotes in any order, e.g. loaded from a database or a CMS.'
 outline: false
 ---
 

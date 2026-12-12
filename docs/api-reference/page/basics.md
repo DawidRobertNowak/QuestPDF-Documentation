@@ -1,3 +1,7 @@
+---
+description: 'Page container: page size and orientation, margins, default text style, header, content and footer. Minimal page example.'
+---
+
 # Page
 
 This container allows you to define your page layout by configuring margins, watermarks, and different content sections such as header, footer, and the main content area. 

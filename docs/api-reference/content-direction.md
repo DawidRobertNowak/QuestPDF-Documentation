@@ -1,4 +1,5 @@
 ---
+description: 'Right-to-left (RTL) and left-to-right (LTR) layouts: ContentFromRightToLeft, ContentFromLeftToRight, override for a single element.'
 outline: false
 ---
 

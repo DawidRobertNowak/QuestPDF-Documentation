@@ -1,4 +1,5 @@
 ---
+description: 'ShowIf: show or hide content based on a condition without breaking the Fluent API chain.'
 outline: false
 ---
 

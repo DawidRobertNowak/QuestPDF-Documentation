@@ -1,4 +1,5 @@
 ---
+description: 'Reusable components: classes implementing IComponent that compose one part of a document, e.g. an address block, used via Component(...).'
 outline: false
 ---
 

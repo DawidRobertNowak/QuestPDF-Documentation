@@ -1,4 +1,5 @@
 ---
+description: 'PreventPageBreak: keep content together by moving it to the next page when it does not fit on the current one.'
 outline: false
 ---
 

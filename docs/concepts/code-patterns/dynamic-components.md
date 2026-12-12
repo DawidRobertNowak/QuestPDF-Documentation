@@ -1,4 +1,5 @@
 ---
+description: 'Content that changes per page with Dynamic and IDynamicComponent: DynamicContext gives page number and total pages; alternating sides, progress bar, subtotals.'
 outline: false
 ---
 

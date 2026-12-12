@@ -1,4 +1,5 @@
 ---
+description: 'StopPaging: show content only on its first page and cut off what does not fit, instead of continuing on the next page.'
 outline: false
 ---
 

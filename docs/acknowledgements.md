@@ -1,4 +1,5 @@
 ---
+description: 'Open-source projects and contributors QuestPDF builds on, with their licenses.'
 outline: false
 ---
 

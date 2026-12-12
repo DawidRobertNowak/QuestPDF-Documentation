@@ -1,3 +1,7 @@
+---
+description: 'ShowEntire: keep content on one page, never split across pages, e.g. a block that must stay whole.'
+---
+
 # Show entire
 
 The ShowEntire element is designed to ensure that specific content remains on a single page, preventing it from being split across multiple pages.

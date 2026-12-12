@@ -1,4 +1,5 @@
 ---
+description: 'Column: stack items vertically, one below another, with spacing; items flow across pages. Uniform item width and how to disable it with ShrinkHorizontal.'
 outline: false
 ---
 

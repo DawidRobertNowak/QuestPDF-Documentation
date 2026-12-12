@@ -1,4 +1,5 @@
 ---
+description: 'Width: set an exact, minimum or maximum width for content (Width, MinWidth, MaxWidth).'
 outline: false
 ---
 

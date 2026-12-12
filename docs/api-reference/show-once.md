@@ -1,3 +1,7 @@
+---
+description: 'ShowOnce: show content only on the first page of a repeated header, footer or decoration, not on every page.'
+---
+
 # Show once
 
 The ShowOnce element provides fine-grained control over content rendering across multiple pages. 

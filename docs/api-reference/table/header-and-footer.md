@@ -1,3 +1,7 @@
+---
+description: 'Table header and footer rows that repeat on every page when a long table continues onto the next page.'
+---
+
 # Table: Header And Foot
 
 When working with larger tables that span multiple pages, it is often helpful to define a dedicated table header and footer. 

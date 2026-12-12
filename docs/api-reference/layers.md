@@ -1,3 +1,7 @@
+---
+description: 'Layers: put content underneath (background) or on top (watermark) of the PrimaryLayer with Layer; layers can span multiple pages.'
+---
+
 # Layers
 
 The Layers element adds content either underneath (as a background) or on top of (as a watermark) the main content.

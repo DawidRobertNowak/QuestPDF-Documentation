@@ -1,3 +1,7 @@
+---
+description: 'Charts with the ScottPlot library, e.g. pie and bar charts, embedded as vector SVG so they stay sharp.'
+---
+
 # Charts
 
 QuestPDF integrates seamlessly with the ScottPlot library to provide powerful charting capabilities in your PDF documents. 

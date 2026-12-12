@@ -1,4 +1,5 @@
 ---
+description: 'Length units: points by default (72 per inch), or centimetres, millimetres, inches, feet and mils via the Unit parameter.'
 outline: false
 ---
 

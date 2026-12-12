@@ -1,4 +1,5 @@
 ---
+description: 'Style content based on data: highlight losses in red, flag values above a threshold, color-code table cells with plain C# conditions.'
 outline: false
 ---
 

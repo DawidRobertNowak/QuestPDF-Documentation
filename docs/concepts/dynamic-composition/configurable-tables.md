@@ -1,4 +1,5 @@
 ---
+description: 'Tables whose columns are chosen at runtime: user-selected columns, report templates stored in a database, generic data exports.'
 outline: false
 ---
 

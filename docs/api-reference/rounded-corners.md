@@ -1,3 +1,7 @@
+---
+description: 'Rounded corners on containers, images and tables: same radius for all corners or a different one per corner (CornerRadius, CornerRadiusTopLeft...).'
+---
+
 # Rounded Corners
 
 Rounded corners can be applied to containers to create visually appealing designs. 

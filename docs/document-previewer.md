@@ -1,3 +1,7 @@
+---
+description: 'Legacy QuestPDF Previewer (ShowInPreviewer, hot reload) for versions before 2024.10, replaced by the Companion App.'
+---
+
 # Document previewer
 
 ::: danger LEGACY TOOL

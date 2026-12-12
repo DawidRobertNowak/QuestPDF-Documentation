@@ -1,4 +1,5 @@
 ---
+description: 'Lower memory use for very large documents with thousands of pages: Lazy and LazyWithCache create content only when it is needed.'
 outline: false
 ---
 

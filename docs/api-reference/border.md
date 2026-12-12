@@ -1,3 +1,7 @@
+---
+description: 'Draw borders around content on any side, with any thickness, a solid or gradient color, inside, middle or outside alignment, and rounded corners.'
+---
+
 # Border
 
 You can use borders to create visual separation between elements in your document. 

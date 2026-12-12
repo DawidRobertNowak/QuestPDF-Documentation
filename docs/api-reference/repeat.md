@@ -1,3 +1,7 @@
+---
+description: 'Repeat: show the same content on every page the container spans, e.g. a label or key term next to long content.'
+---
+
 # Repeat
 
 When designing a document, you may need certain elements—such as headers, footers, labels, or key terms—to be visible on every page where applicable. 

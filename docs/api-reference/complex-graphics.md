@@ -1,3 +1,7 @@
+---
+description: 'Custom graphics beyond built-in elements by generating SVG in code with the Svg method, e.g. a gradient rounded rectangle or a dotted line.'
+---
+
 # Complex Graphics
 
 QuestPDF supports various built-in drawing capabilities, but there may be times when you need to include more sophisticated or custom graphics in your PDF. 

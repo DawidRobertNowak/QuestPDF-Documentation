@@ -1,3 +1,7 @@
+---
+description: 'ZUGFeRD / Factur-X e-invoice: a PDF/A-3b document with the invoice XML embedded as an attachment and matching XMP metadata.'
+---
+
 # Creating ZUGFeRD-Compliant PDF Documents
 
 ## Introduction

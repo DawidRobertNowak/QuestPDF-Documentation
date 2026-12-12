@@ -1,4 +1,5 @@
 ---
+description: 'Place content relative to other content: capture where an element was drawn (CaptureContentPosition) and draw dependent content in a dynamic component.'
 outline: false
 ---
 

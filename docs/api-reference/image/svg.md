@@ -1,3 +1,7 @@
+---
+description: 'SVG vector images: load from a file or string, preload for reuse, fonts inside SVG, scaling (always keeps the aspect ratio) and known limitations.'
+---
+
 # SVG Support
 
 QuestPDF supports SVG images, allowing you to integrate scalable vector graphics just as you would with raster images. 

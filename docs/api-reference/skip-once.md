@@ -1,3 +1,7 @@
+---
+description: 'SkipOnce: hide content on the first page and show it on the following pages, e.g. a different header on the first page.'
+---
+
 # Skip once
 
 If the container spans multiple pages, its content is omitted on the first page and then displayed on the second and subsequent pages.

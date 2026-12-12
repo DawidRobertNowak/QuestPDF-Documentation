@@ -1,4 +1,5 @@
 ---
+description: 'DefaultTextStyle: set a text style, e.g. bold, underline, color, for all nested text with a TextStyle object or a lambda; it extends existing styles.'
 outline: false
 ---
 

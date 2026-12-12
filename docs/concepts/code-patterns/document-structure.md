@@ -1,3 +1,7 @@
+---
+description: 'Organize document code: one class per document, with a well-named private method for each section, passed to Element to keep the layout readable.'
+---
+
 # Code pattern: document code structure
 
 Organizing your code effectively is crucial for maintainability and readability. 

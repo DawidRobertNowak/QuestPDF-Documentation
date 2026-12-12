@@ -1,3 +1,7 @@
+---
+description: 'Tables and grids: define columns with constant or relative width, add cells, merge cells with ColumnSpan and RowSpan, place cells by row and column.'
+---
+
 # Table
 
 QuestPDF’s table component provides a robust, flexible way to create complex, dynamic layouts in your PDF documents.

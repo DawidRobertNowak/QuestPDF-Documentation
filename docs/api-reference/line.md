@@ -1,3 +1,7 @@
+---
+description: 'Horizontal and vertical lines as dividers: thickness, solid or gradient color, dashed lines (LineHorizontal, LineVertical, LineDashPattern).'
+---
+
 # Line
 
 The Line component allows you to render simple yet customizable vertical and horizontal lines within your layout. 

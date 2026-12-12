@@ -1,4 +1,5 @@
 ---
+description: 'MultiColumn: newspaper or magazine layout where content flows across Columns, with a Spacer between them and BalanceHeight for equal heights.'
 outline: false
 ---
 

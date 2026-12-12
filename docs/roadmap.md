@@ -1,3 +1,7 @@
+---
+description: 'QuestPDF roadmap: features in progress, up next, future direction and recently delivered.'
+---
+
 # Roadmap
 
 QuestPDF is built to be a dependable, long-term foundation for generating PDF documents in code. This page outlines where the library is heading, including the capabilities we are actively building and our strategic direction over the coming releases.

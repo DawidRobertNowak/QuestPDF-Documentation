@@ -1,3 +1,7 @@
+---
+description: 'Modify existing PDFs with DocumentOperation: merge, select or reorder pages (TakePages), overlay or underlay a watermark, encrypt, decrypt, attach files.'
+---
+
 # PDF Document Operations
 
 The Document Operations API provides functionality for performing various operations on PDF documents, including loading, merging, overlaying, underlaying, selecting specific pages, adding attachments, and applying encryption settings.

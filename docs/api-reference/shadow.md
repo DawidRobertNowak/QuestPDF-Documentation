@@ -1,3 +1,7 @@
+---
+description: 'Shadow: drop shadow behind content with blur, spread, X and Y offset and color (BoxShadowStyle); a sharp shadow without blur is faster.'
+---
+
 # Shadow
 
 Shadows can enhance the visual depth and separation of elements in a document.

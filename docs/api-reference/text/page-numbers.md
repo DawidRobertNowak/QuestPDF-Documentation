@@ -1,3 +1,7 @@
+---
+description: 'Page numbers in text: CurrentPageNumber, TotalPages, page numbers within a Section, custom number formatting such as leading zeros.'
+---
+
 # Page Numbers
 
 ## Document related

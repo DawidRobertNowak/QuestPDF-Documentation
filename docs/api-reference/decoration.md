@@ -1,4 +1,5 @@
 ---
+description: 'Decoration: content before and after the main content, repeated on every page it spans, e.g. a table or section header and footer.'
 outline: false
 ---
 

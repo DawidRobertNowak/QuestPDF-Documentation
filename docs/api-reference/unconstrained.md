@@ -1,3 +1,7 @@
+---
+description: 'Unconstrained: let content ignore size limits of its parent and take no space in the layout, e.g. overlapping or sticking out of a container.'
+---
+
 # Unconstrained
 
 The Unconstrained container creates a space where content can go beyond the limits set by parent elements. 

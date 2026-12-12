@@ -1,3 +1,7 @@
+---
+description: 'Set PDF metadata shown in document properties, such as title, author, subject, keywords and dates, with DocumentMetadata and WithMetadata.'
+---
+
 # Document metadata
 
 It is possible to include additional information about the PDF document. 

@@ -1,3 +1,7 @@
+---
+description: 'Text basics: add text, style it, mix styles in one paragraph with spans (rich text), typography pattern, and hyperlinks in text.'
+---
+
 # Text
 
 ## Simple usage

@@ -1,3 +1,7 @@
+---
+description: 'Insert images, SVG icons or other elements inline within text with Element, positioned relative to the baseline (TextInjectedElementAlignment).'
+---
+
 # Injecting custom content
 
 It is possible to inject custom content into the document, e.g. images.

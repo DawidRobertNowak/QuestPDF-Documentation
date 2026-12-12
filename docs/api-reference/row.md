@@ -1,4 +1,5 @@
 ---
+description: 'Row: place items side by side, horizontally, with relative, constant and auto widths (RelativeItem, ConstantItem, AutoItem) and spacing.'
 outline: false
 ---
 

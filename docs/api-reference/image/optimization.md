@@ -1,3 +1,7 @@
+---
+description: 'Reduce PDF image size: WithCompressionQuality, WithRasterDpi, global DocumentSettings defaults, UseOriginalImage to skip resizing and compression.'
+---
+
 # Optimization
 
 Images can be a significant factor in the file size of your PDF documents.

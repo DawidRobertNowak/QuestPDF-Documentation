@@ -1,3 +1,7 @@
+---
+description: 'Maps from the Mapbox Static Maps API embedded as images in a PDF.'
+---
+
 # Maps
 
 QuestPDF provides seamless integration with Mapbox Static Maps API, allowing you to embed high-quality, customizable maps into your PDF documents. 

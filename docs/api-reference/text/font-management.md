@@ -1,3 +1,7 @@
+---
+description: 'Fonts: register custom font files, use system fonts, list available fonts, support other languages (CJK, Arabic, emoji), handle missing fonts and glyphs.'
+---
+
 # Font management
 
 ## Library default font

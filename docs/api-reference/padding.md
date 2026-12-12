@@ -1,4 +1,5 @@
 ---
+description: 'Padding: empty space around content on any side (PaddingTop, PaddingLeft, PaddingVertical...), and negative padding to extend content.'
 outline: false
 ---
 

@@ -1,3 +1,7 @@
+---
+description: 'Shrink: make content take only as much space as it needs, not all available space (Shrink, ShrinkHorizontal, ShrinkVertical).'
+---
+
 # Shrink
 
 Renders its content in the most compact size achievable. 

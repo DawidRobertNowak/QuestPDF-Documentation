@@ -1,4 +1,5 @@
 ---
+description: 'Scale: enlarge or reduce content by a factor (Scale, ScaleHorizontal, ScaleVertical), and how it interacts with images and text.'
 outline: false
 ---
 

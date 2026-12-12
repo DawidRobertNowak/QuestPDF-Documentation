@@ -1,4 +1,5 @@
 ---
+description: 'Align content horizontally (left, center, right) and vertically (top, middle, bottom) with AlignLeft, AlignCenter, AlignMiddle, AlignBottom and more.'
 outline: false
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: 'Background: solid color or linear gradient behind content (Background, BackgroundLinearGradient), also with rounded corners.'
 outline: false
 ---
 

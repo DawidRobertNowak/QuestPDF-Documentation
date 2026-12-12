@@ -1,3 +1,7 @@
+---
+description: 'Section and SectionLink: named parts of a document and clickable links to them, e.g. a table of contents with page numbers.'
+---
+
 # Section
 
 A **Section** defines a named fragment of a document that can span multiple pages. 

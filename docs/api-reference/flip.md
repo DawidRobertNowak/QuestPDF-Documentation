@@ -1,4 +1,5 @@
 ---
+description: 'Flip: mirror content horizontally or vertically (FlipHorizontal, FlipVertical, FlipOver).'
 outline: false
 ---
 

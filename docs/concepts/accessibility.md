@@ -1,4 +1,5 @@
 ---
+description: 'Make PDFs accessible: tagged PDF with semantic elements like SemanticHeading1, PDF/UA and PDF/A conformance (PDFUA_Conformance), verified with veraPDF and PAC.'
 outline: [2, 3]
 ---
 

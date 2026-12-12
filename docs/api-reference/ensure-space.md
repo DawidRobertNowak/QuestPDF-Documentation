@@ -1,4 +1,5 @@
 ---
+description: 'EnsureSpace: start content on a new page unless a minimum height is left on the current one, e.g. to avoid a table starting at the page bottom.'
 outline: false
 ---
 

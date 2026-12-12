@@ -1,3 +1,7 @@
+---
+description: 'Style text with font size, family and fallback, color, weight, italics and decorations; also line height, spacing, hyphenation, font features and BreakAnywhere.'
+---
+
 # Text Style
 
 ## Font Size

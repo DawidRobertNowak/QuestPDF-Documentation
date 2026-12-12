@@ -1,3 +1,7 @@
+---
+description: 'Why the order of chained methods matters: calling Padding before or after Background or Border changes the result. Fluent API call order explained.'
+---
+
 # Execution order
 
 QuestPDF uses a fluent API with method chaining to define your document's structure and appearance.

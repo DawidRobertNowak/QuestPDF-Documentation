@@ -1,4 +1,5 @@
 ---
+description: 'DebugPointer: a named marker shown in layout error messages (DocumentLayoutException) and the Companion App hierarchy, not in the PDF.'
 outline: false
 ---
 

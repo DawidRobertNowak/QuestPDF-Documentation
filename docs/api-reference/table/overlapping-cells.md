@@ -1,3 +1,7 @@
+---
+description: 'Complex table layouts: cells spanning several rows and columns (RowSpan, ColumnSpan) and cells overlapping each other.'
+---
+
 # Overlapping Cells
 
 This example demonstrates how to create complex structures by overlapping multiple cells, spanning them across rows and columns, and applying dynamic styling.

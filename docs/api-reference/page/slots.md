@@ -1,3 +1,7 @@
+---
+description: 'Page layout slots: header, content and footer on every page, plus background and foreground layers, e.g. for a watermark.'
+---
+
 # Page Slots
 
 The Page container is a multi-child container that allows you to define the layout of the page. 

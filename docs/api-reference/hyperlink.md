@@ -1,3 +1,7 @@
+---
+description: 'Hyperlink: make text, images or any other content a clickable link to a web page, also inside text.'
+---
+
 # Hyperlink
 
 The Hyperlink element creates a clickable area that redirects the user to a designated webpage.
