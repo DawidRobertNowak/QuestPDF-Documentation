@@ -6,6 +6,8 @@
 
 Install with `dotnet add package QuestPDF`. Start with [Getting started](https://www.questpdf.com/getting-started.html), a step-by-step invoice tutorial.
 
+Most code examples omit their `using` directives. Nearly all code needs `using QuestPDF.Fluent;` (`Document`, `DocumentOperation`, fluent methods), `using QuestPDF.Helpers;` (`Colors`, `PageSizes`, `Placeholders`) and `using QuestPDF.Infrastructure;` (`IContainer`, `IDocument`, `Unit`, `LicenseType`). Also add `using QuestPDF.Elements;` for `DynamicContext` in dynamic components, and `using QuestPDF.Drawing;` for `FontManager`.
+
 ## License configuration
 
 Configuring the license takes one line of code, added to the application's startup code so it runs before the first PDF is generated. Choose the license that applies to the organization ([License configuration](https://www.questpdf.com/license/configuration.html)):
