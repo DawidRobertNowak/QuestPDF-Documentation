@@ -120,6 +120,6 @@ To disable this behavior, use the `ShrinkHorizontal` API:
 
 ![example](/api-reference/column-uniform-width-enabled.webp)
 
-#### Effect with ShrinkVertical applied
+#### Effect with ShrinkHorizontal applied
 
 ![example](/api-reference/column-uniform-width-disabled.webp)
