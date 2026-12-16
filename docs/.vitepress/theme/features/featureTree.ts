@@ -626,10 +626,10 @@ export const featureTree: FeatureArea[] = [
             ]
           },
           {
-            name: "Decoration",
+            name: "Repeating header & footer",
             note: "header and footer that repeat with the content",
-            keywords: "Before After repeating caption section title",
-            link: "/api-reference/decoration"
+            keywords: "RepeatingHeader RepeatingFooter Decoration Before After repeating caption section title",
+            link: "/api-reference/repeating-header-footer"
           },
           {
             name: "Layers",

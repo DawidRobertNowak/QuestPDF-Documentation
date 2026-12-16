@@ -16,109 +16,58 @@ When required, child items are split across pages, ensuring that the content is 
 The Column element uses a lambda function to define its content. 
 Inside the lambda, you can add multiple items using the `Item` method.
 
-```csharp{4-9}
-container
-    .Width(250)
-    .Padding(25)
-    .Column(column =>
-    {
-        column.Item().Background(Colors.Grey.Medium).Height(50);
-        column.Item().Background(Colors.Grey.Lighten1).Height(75);
-        column.Item().Background(Colors.Grey.Lighten2).Height(100);
-    });
-```
+<<< @/snippets/column/simple-example.cs{2-7}
 
-![example](/api-reference/column-simple.webp)
+![Three grey boxes stacked vertically, 50, 75 and 100 points tall, each spanning the full width of the column.](/api-reference/column-simple.webp){.example}
 
 
 ## Spacing
 
 You can adjust the vertical spacing between items using the `Spacing` method.
 
-```csharp{6}
-container
-    .Width(250)
-    .Padding(25)
-    .Column(column =>
-    {
-        column.Spacing(25);
-        
-        column.Item().Background(Colors.Grey.Medium).Height(50);
-        column.Item().Background(Colors.Grey.Lighten1).Height(75);
-        column.Item().Background(Colors.Grey.Lighten2).Height(100);
-    });
-```
+<<< @/snippets/column/spacing-example.cs{4}
 
-![example](/api-reference/column-spacing.webp)
+![The same three boxes, 50, 75 and 100 points tall, separated by equal 25-point gaps.](/api-reference/column-spacing.webp){.example}
 
 <br>
 
-Optionally, you can specify the unit value (default is `Unit.Point`).
+The spacing is given in points. To use other units, convert the value:
 
 ```csharp
-column.Spacing(5, Unit.Millimetre);
+column.Spacing(5.Mm());
 ```
 
 <!--@include: tip-unit.md--> 
+
+::: info Obsolete API in 2026.12
+| Obsolete                             | Use instead               |
+|--------------------------------------|---------------------------|
+| `column.Spacing(5, Unit.Millimetre)` | `column.Spacing(5.Mm())`  |
+:::
 
 
 ## Custom spacing
 
 You can adjust the spacing between items individually by adding an empty item with a specific height.
 
-```csharp
-.Column(column =>
-{
-    column.Item().Background(Colors.Grey.Darken1).Height(50);
-    column.Item().Height(10);
-    column.Item().Background(Colors.Grey.Medium).Height(50);
-    column.Item().Height(20);
-    column.Item().Background(Colors.Grey.Lighten1).Height(50);
-    column.Item().Height(30);
-    column.Item().Background(Colors.Grey.Lighten2).Height(50);
-});
-```
+<<< @/snippets/column/custom-spacing-example.cs{5,7,9}
 
-![example](/api-reference/column-spacing-custom.webp)
+![Four grey boxes, each 50 points tall, stacked vertically with gaps that grow from top to bottom: 10, 20 and 30 points.](/api-reference/column-spacing-custom.webp){.example}
 
 
 ## Uniform item width
 
-By default, all items in a Column match the width of the widest item.
+By default, every item in a Column takes the full width available to the column.
 This ensures consistent visual alignment, but sometimes it can result in unwanted visual stretching.
 
 To disable this behavior, use the `ShrinkHorizontal` API:
 
-```csharp{19}
-.Column(column =>
-{
-    column.Spacing(15);
-    
-    column.Item()
-        .Element(LabelStyle)
-        .Text("REST API");
-    
-    column.Item()
-        .Element(LabelStyle)
-        .Text("Garbage Collection");
-    
-    column.Item()
-        .Element(LabelStyle)
-        .Text("Object-Oriented Programming");
-    
-    // use helper method to apply the same style to all labels
-    static IContainer LabelStyle(IContainer container) => container
-        .ShrinkHorizontal()
-        .Background(Colors.Grey.Lighten3)
-        .CornerRadius(15)
-        .Padding(15);
-});
-```
+<<< @/snippets/column/disable-uniform-items-width-example.cs{19}
 
 #### Default behavior (consistent item width)
 
-![example](/api-reference/column-uniform-width-enabled.webp)
+![Three grey boxes with texts of different lengths, stacked vertically; all three boxes have the same full width.](/api-reference/column-item-width-default.webp){.example}
 
-#### Effect with ShrinkVertical applied
+#### Effect with ShrinkHorizontal applied
 
-![example](/api-reference/column-uniform-width-disabled.webp)
+![Three grey boxes with texts of different lengths, stacked vertically; each box is only as wide as its own text.](/api-reference/column-item-width-shrink-horizontal.webp){.example}

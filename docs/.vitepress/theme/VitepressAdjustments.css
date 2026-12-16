@@ -63,18 +63,46 @@ body {
     margin-bottom: 0 !important;
 }
 
-html:not(.dark) .VPDoc img[alt=example] {
+html:not(.dark) .VPDoc img[alt=example],
+html:not(.dark) .VPDoc img.example {
     border: 1px solid #888;
 }
 
-html.dark .VPDoc img[alt=example] {
-    opacity: 0.75;
+html.dark .VPDoc img[alt=example],
+html.dark .VPDoc img.example {
+    opacity: 0.85;
 }
 
-.VPDoc img[alt=example] {
+.VPDoc img[alt=example],
+.VPDoc img.example {
     box-shadow: 0 13px 27px -5px rgb(50 50 93 / 15%), 0 8px 16px -8px rgb(0 0 0 / 10%), 0 -6px 16px -6px rgb(0 0 0 / 5%);
     margin-bottom: 16px;
     border-radius: 8px;
+}
+
+/* two example images compared side by side (e.g. a setting disabled vs enabled); a shared paragraph above the pair
+   describes the difference, each half is only a short heading and its image. Subgrid lines the two up across both
+   halves, so the images start at the same height even if one heading wraps. Narrow screens stack the halves. */
+.vp-doc .example-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+}
+
+.vp-doc .example-pair > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+}
+
+.vp-doc .example-pair > div > p:last-child {
+    align-self: start;
+}
+
+@media (max-width: 639px) {
+    .vp-doc .example-pair {
+        grid-template-columns: 1fr;
+    }
 }
 
 .vp-doc strong,

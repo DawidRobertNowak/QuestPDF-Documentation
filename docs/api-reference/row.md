@@ -13,82 +13,57 @@ When required, child items are split across pages, ensuring that the content is 
 
 ## Item Types
 
-For a row element with a width of 100 points that has three items (a relative item of size 1, a relative item of size 5, and a constant item of size 10 points),
+For a row element with a width of 100 points that has three items (a flex item of weight 1, a flex item of weight 5, and a fixed item of 10 points),
 the items will occupy sizes of 15 points, 75 points, and 10 points respectively.
 
-| Method           | Description                                                                                                                                                                                                                                                                                                        |
-|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **ConstantItem** | Adds a new item to the row element with a specified constant size.                                                                                                                                                                                                                                                 |
-| **RelativeItem** | Adds a new item to the row element. This item occupies space proportionally to other relative items.                                                                                                                                                                                                               |
-| **AutoItem**     | Adds a new item to the row element. It requests as much horizontal space as its content requires. **Warning**: It doesn't adjust its size based on other items and may frequently result in layout exceptions. It is recommended to use this API in conjunction with the [MaxWidth](/api-reference/width.md) element. |
+| Method        | Description                                                                                                                                                                                                                                                                                                        |
+|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **FixedItem** | Adds a new item to the row element with a specified constant size.                                                                                                                                                                                                                                                 |
+| **FlexItem**  | Adds a new item to the row element. This item occupies space proportionally to other flex items.                                                                                                                                                                                                                   |
+| **AutoItem**  | Adds a new item to the row element. It requests as much horizontal space as its content requires. **Warning**: It doesn't adjust its size based on other items and may frequently result in layout exceptions. It is recommended to use this API in conjunction with the [MaxWidth](/api-reference/width.md) element. |
 
-For ConstantItem, you can optionally specify the unit value (default is `Unit.Point`).
+FixedItem takes its size in points. To use other units, convert the value with the `Mm`, `Cm` or `Inch` methods:
 
 ```csharp
-row.ConstantItem(5, Unit.Centimetre);
+row.FixedItem(5.Cm());
 ```
 
 <!--@include: tip-unit.md--> 
+
+::: info Obsolete API in 2026.12
+| Obsolete                               | Use instead             |
+|----------------------------------------|-------------------------|
+| `row.RelativeItem(2)`                  | `row.FlexItem(2)`       |
+| `row.ConstantItem(100)`                | `row.FixedItem(100)`    |
+| `row.ConstantItem(5, Unit.Centimetre)` | `row.FixedItem(5.Cm())` |
+| `row.Spacing(5, Unit.Millimetre)`      | `row.Spacing(5.Mm())`   |
+:::
 
 
 ## Basic usage
 
 The Row element uses a lambda function to define its content.
-Inside the lambda, you can add multiple items using the `Item` method.
+Inside the lambda, you can add multiple items using the `FixedItem`, `FlexItem` and `AutoItem` methods.
 
-```csharp{4,6,11,16}
-container
-    .Padding(25)
-    .Width(325)
-    .Row(row =>
-    {
-        row.ConstantItem(100)
-            .Background(Colors.Grey.Medium)
-            .Padding(10)
-            .Text("100pt");
+<<< @/snippets/row/simple-example.cs{3,5,10,15}
 
-        row.RelativeItem()
-            .Background(Colors.Grey.Lighten1)
-            .Padding(10)
-            .Text("75pt");
-
-        row.RelativeItem(2)
-            .Background(Colors.Grey.Lighten2)
-            .Padding(10)
-            .Text("150pt");
-    });
-```
-
-![example](/api-reference/row-simple.webp)
+![A row of three grey boxes labeled 100pt, 75pt and 150pt; each box is as wide as its label says.](/api-reference/row-simple.webp){.example}
 
 
 ## Spacing
 
 You can adjust the horizontal spacing between items using the `Spacing` method.
 
-```csharp{7}
-container
-    .Padding(25)
-    .Width(220)
-    .Height(50)
-    .Row(row =>
-    {
-        row.Spacing(10);
+<<< @/snippets/row/spacing-example.cs{6}
 
-        row.RelativeItem(2).Background(Colors.Grey.Darken1);
-        row.RelativeItem(3).Background(Colors.Grey.Medium);
-        row.RelativeItem(5).Background(Colors.Grey.Lighten1);
-    });
-```
-
-![example](/api-reference/row-spacing.webp)
+![Three grey boxes in a row, separated by equal gaps; their widths follow the ratio 2 : 3 : 5.](/api-reference/row-spacing.webp){.example}
 
 <br>
 
-Optionally, you can specify the unit value (default is `Unit.Point`).
+The spacing is given in points. To use other units, convert the value:
 
 ```csharp
-row.Spacing(5, Unit.Millimetre);
+row.Spacing(5.Mm());
 ```
 
 <!--@include: tip-unit.md--> 
@@ -96,22 +71,11 @@ row.Spacing(5, Unit.Millimetre);
 
 ## Custom spacing
 
-You can adjust the spacing between items individually by adding an empty ConstantItem with a specific width.
+You can adjust the spacing between items individually by adding an empty FixedItem with a specific width.
 
-```csharp
-.Row(row =>
-{
-    row.RelativeItem().Background(Colors.Grey.Darken1);
-    row.ConstantItem(10);
-    row.RelativeItem().Background(Colors.Grey.Medium);
-    row.ConstantItem(20);
-    row.RelativeItem().Background(Colors.Grey.Lighten1);
-    row.ConstantItem(30);
-    row.RelativeItem().Background(Colors.Grey.Lighten2);
-});
-```
+<<< @/snippets/row/custom-spacing-example.cs{6,8,10}
 
-![example](/api-reference/row-spacing-custom.webp)
+![Four equally wide grey boxes in a row, separated by gaps that grow from left to right: 10, 20 and 30 points.](/api-reference/row-spacing-custom.webp){.example}
 
 
 ## Uniform item height
@@ -121,32 +85,12 @@ This ensures consistent visual alignment, but sometimes it can result in unwante
 
 To disable this behavior, use the `ShrinkVertical` API:
 
-```csharp{15}
-.Row(row =>
-{
-    row.Spacing(15);
-    
-    row.RelativeItem()
-        .Element(LabelStyle)
-        .Text("Programming blends logic and creativity, transforming abstract ideas into working systems. It teaches precision, patience, and the joy of solving problems step by step.");
-    
-    row.RelativeItem()
-        .Element(LabelStyle)
-        .Text("Programming is the craft of turning clear logic into living systems that think and create.");
-    
-    // use helper method to apply the same style to both labels
-    static IContainer LabelStyle(IContainer container) => container
-        .ShrinkVertical()
-        .Background(Colors.Grey.Lighten3)
-        .CornerRadius(15)
-        .Padding(15);
-});
-```
+<<< @/snippets/row/disable-uniform-items-height-example.cs{15}
 
 #### Default behavior (consistent item height)
 
-![example](/api-reference/row-uniform-height-disabled.webp)
+![Two grey boxes side by side: the left one holds four lines of text, the right one a single line, and both boxes have the same height.](/api-reference/row-item-height-default.webp){.example}
 
 #### Effect with ShrinkVertical applied
 
-![example](/api-reference/row-uniform-height-enabled.webp)
+![Two grey boxes side by side: the left one holds four lines of text, the right one a single line, and each box is only as tall as its own text.](/api-reference/row-item-height-shrink-vertical.webp){.example}

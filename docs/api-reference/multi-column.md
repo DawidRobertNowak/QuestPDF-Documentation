@@ -25,30 +25,16 @@ This setting establishes the basic structure of the grid layout.
 This setting affects the visual presentation of your column arrangement. 
 Positive values increase separation between columns, while negative values may cause overlap (though this is rarely desirable).
 
-```csharp
-container.MultiColumn(multiColumn =>
-{
-    multiColumn.Columns(3);
-    multiColumn.Spacing(25);
+<<< @/snippets/multi-column/example.cs
 
-    multiColumn
-        .Content()
-        .Column(column =>
-        {
-            column.Spacing(15);
+![Three columns of justified Lorem Ipsum paragraphs with grey image placeholders labeled Image 1, Image 2 and Image 3; the content flows from the bottom of each column to the top of the next.](/api-reference/multicolumn-example.webp){.example}
 
-            foreach (var sectionId in Enumerable.Range(0, 3))
-            {
-                foreach (var textId in Enumerable.Range(0, 3))
-                    column.Item().Text(Placeholders.Paragraph()).Justify();
 
-                column.Item().AspectRatio(21 / 9f).Image(Placeholders.Image);
-            }
-        });
-});
-```
-
-![example](/api-reference/multicolumn-example.webp)
+::: info Obsolete API in 2026.12
+| Obsolete                                  | Use instead                    |
+|-------------------------------------------|--------------------------------|
+| `multiColumn.Spacing(5, Unit.Millimetre)` | `multiColumn.Spacing(5.Mm())`  |
+:::
 
 
 ## Spacer
@@ -57,31 +43,9 @@ Use the Spacer approach to create a visual break between content sections, impro
 The container's dimensions are determined by the height of the columns and the configured spacing. 
 It supports all available layout elements.
 
-```csharp{6-10}
-container.MultiColumn(multiColumn =>
-{
-    multiColumn.Columns(2);
-    multiColumn.Spacing(50);
+<<< @/snippets/multi-column/spacer-example.cs{6-10}
 
-    multiColumn
-        .Spacer()
-        .AlignCenter()
-        .LineVertical(2)
-        .LineColor(Colors.Grey.Medium);
-    
-    multiColumn
-        .Content()
-        .Column(column =>
-        {
-            column.Spacing(15);
-
-            foreach (var textId in Enumerable.Range(0, 5))
-                column.Item().Text(Placeholders.Paragraph()).Justify();
-        });
-});
-```
-
-![example](/api-reference/multicolumn-spacer.webp)
+![Two columns of justified Lorem Ipsum paragraphs separated by a vertical grey line centered in the 50-point gap; the third paragraph starts at the bottom of the left column and continues at the top of the right one.](/api-reference/multicolumn-spacer.webp){.example}
 
 
 
@@ -90,34 +54,24 @@ container.MultiColumn(multiColumn =>
 The BalanceHeight() method controls how content is distributed across columns. 
 This feature helps create a more aesthetically pleasing and professional layout by ensuring columns have similar heights.
 
-```csharp{4}
-container.MultiColumn(multiColumn =>
-{
-    multiColumn.Spacing(30);
-    multiColumn.BalanceHeight();
+<<< @/snippets/multi-column/balance-height-with-example.cs{4}
 
-    multiColumn
-        .Content()
-        .Column(column =>
-        {
-            column.Spacing(15);
-            
-            foreach (var textId in Enumerable.Range(0, 8))
-                column.Item().Text(Placeholders.Paragraph()).Justify();
-        });
-});
-```
 
+When BalanceHeight is disabled, the layout occupies the entire vertical space, often leaving the last column shorter or empty if there is less content to fill it. When it is enabled, the layout engine distributes elements so that each column ends up with approximately the same height.
+
+<div class="example-pair">
+<div>
 
 #### BalanceHeight disabled
 
-The layout occupies the entire vertical space, often leaving the last column shorter or empty if there is less content to fill it.
+![Five Lorem Ipsum paragraphs in two columns: the left column fills almost the whole page height, the right column ends much higher.](/api-reference/multicolumn-balance-height-without.webp){.example}
 
-![example](/api-reference/multicolumn-balance-height-without.webp)
-
+</div>
+<div>
 
 #### BalanceHeight enabled
 
-The layout engine distributes elements so that each column ends up with approximately the same height.
+![The same five paragraphs with BalanceHeight: both columns end at about the same height, roughly two-thirds down the page, leaving the bottom empty.](/api-reference/multicolumn-balance-height-with.webp){.example}
 
-![example](/api-reference/multicolumn-balance-height-with.webp)
+</div>
+</div>

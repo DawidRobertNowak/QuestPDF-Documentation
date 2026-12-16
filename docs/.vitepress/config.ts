@@ -218,7 +218,7 @@ export default defineConfig<ThemeConfig>({
                             { text: 'Inlined', link: '/api-reference/inlined' },
                             { text: 'Multi-column', link: '/api-reference/multi-column' },
                             { text: 'Lists', link: '/api-reference/lists' },
-                            { text: 'Decoration', link: '/api-reference/decoration' },
+                            { text: 'Repeating header & footer', link: '/api-reference/repeating-header-footer' },
                             { text: 'Layers', link: '/api-reference/layers' },
                             { text: 'Z-index', link: '/api-reference/zindex' },
                         ]
