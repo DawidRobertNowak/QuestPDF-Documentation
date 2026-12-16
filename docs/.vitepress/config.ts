@@ -71,7 +71,6 @@ export default defineConfig<ThemeConfig>({
         ['link', { rel: 'icon', href: '/favicon.png', type: 'image/png', sizes: '64x64' }],
         ...getPlausibleScript(),
         ['meta', { name: "title", content: "C# PDF Generation Library | QuestPDF for .NET" }],
-        ['meta', { name: "description", content: "Generate and edit PDF documents in your C# applications using the QuestPDF library and its C# Fluent API. Build invoices, reports and data exports with ease." }],
         ['meta', { name: "keywords", content: "PDF, C#, csharp, dotnet, .NET, ASP.NET, PDF generation, open-source, nuget, html to pdf" }],
         ['meta', { property: "og:site_name", content: "QuestPDF" }],
     ],

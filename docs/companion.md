@@ -1,4 +1,5 @@
 ---
+description: 'Preview QuestPDF documents in the Companion App: replace GeneratePdf() with ShowInCompanion(), run with hot reload, then inspect, search, magnify and measure.'
 layout: page
 sidebar: false
 aside: false

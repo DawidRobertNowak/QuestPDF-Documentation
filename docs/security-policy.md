@@ -1,4 +1,5 @@
 ---
+description: 'Report a QuestPDF security vulnerability privately through GitHub or by email: what to include, how reports are handled, supported versions and disclosure.'
 layout: page
 sidebar: false
 aside: false

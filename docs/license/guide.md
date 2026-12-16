@@ -1,4 +1,5 @@
 ---
+description: 'Choose the right QuestPDF license: who counts as a Developer, Community eligibility, Professional vs Enterprise, paid-license evaluation and client projects.'
 layout: page
 sidebar: false
 aside: false

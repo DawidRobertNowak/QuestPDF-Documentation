@@ -1,4 +1,5 @@
 ---
+description: 'Read the QuestPDF Terms of Service for the website and the commercial relationship: authority to bind your company, order of precedence and Paddle buyer terms.'
 layout: page
 sidebar: false
 aside: false
