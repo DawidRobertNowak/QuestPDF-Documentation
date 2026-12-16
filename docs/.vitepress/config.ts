@@ -31,6 +31,9 @@ export default defineConfig<ThemeConfig>({
     base: '/',
     cleanUrls: false,
 
+    // tip-*.md are fragments included in other pages, not pages of their own
+    srcExclude: ['api-reference/tip-*.md'],
+
     vite: {
       resolve: {
           alias: [{
