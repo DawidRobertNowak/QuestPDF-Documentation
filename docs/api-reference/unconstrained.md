@@ -1,33 +1,31 @@
 # Unconstrained
 
-The Unconstrained container creates a space where content can go beyond the limits set by parent elements. 
-This helps when you need elements that overlap or extend past their container.
+Removes size constraints and grants its content virtually unlimited space.
+The element itself takes no space in the layout, so it does not push other content.
+Its content can extend beyond its parent and overlap other elements.
+To place the content exactly, combine it with [Offset](/api-reference/offset).
 
-When you use Unconstrained, the container doesn't take up space in the layout. 
-It removes any size limits from parent elements, making content appear to "float" compared to other elements. 
-You can pair this with translation to place elements exactly where you want them.
 
-```csharp{12}
-container
-    .Width(400)
-    .Height(350)
-    .Padding(25)
-    .PaddingLeft(50) 
-    .Column(column =>
-    {
-        column.Item().Width(300).Height(150).Background(Colors.Blue.Lighten3);
+## Example
 
-        column
-            .Item()
-            .Unconstrained()
-            .OffsetX(-50)
-            .OffsetY(-50)
-            .Width(100)
-            .Height(100)
-            .Background(Colors.Blue.Darken2);
+The "NEW" badge is the first item of the column. `Offset` moves it outside the card, over its top-left corner.
+Without `Unconstrained`, the badge takes the full width of the column and its space stays reserved, so the text below starts lower.
 
-        column.Item().Width(300).Height(150).Background(Colors.Blue.Lighten2);
-    });
-```
+<<< @/snippets/unconstrained/example.cs{7}
 
-![example](/api-reference/unconstrained.webp)
+<div class="example-pair">
+<div>
+
+#### Without Unconstrained
+
+![A grey card with the text 'QuestPDF 2026.12, Release notes'; a blue 'NEW' badge sticks out of its top-left corner, stretched to the width of the card, and the text starts lower.](/api-reference/unconstrained-without.webp){.example}
+
+</div>
+<div>
+
+#### With Unconstrained
+
+![The same card where the blue 'NEW' badge is only as wide as its text and the text starts at the top of the card.](/api-reference/unconstrained.webp){.example}
+
+</div>
+</div>

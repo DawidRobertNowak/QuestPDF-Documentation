@@ -1,3 +1,3 @@
 ::: tip
-Learn more about supported units in the [Length unit types](/concepts/length-unit-types.md) section.
+Learn more about lengths in other units in the [Length units](/concepts/length-unit-types.md) section.
 :::

@@ -27,8 +27,7 @@ To define the header and the footer of the entire page, use the [page slots](/ap
 ## Example
 
 A typical use-case for this method is to render a table that spans multiple pages, with a consistent caption or header on each page.
-In this example, the header shows a different caption on the following pages, using [ShowOnlyFirstOccurrence](/api-reference/show-once) and [SkipFirstOccurrence](/api-reference/skip-once).
-`Background` and `Padding` are placed before `RepeatingHeader`, so they wrap both the header and the main content; `PaddingTop` is placed after it, so it affects only the main content.
+In the example below, the header uses `ShowOnlyFirstOccurrence` and `SkipFirstOccurrence` to show a different caption from the second page on.
 
 <<< @/snippets/repeating-header-footer/example.cs{4,8,9}
 
@@ -53,7 +52,26 @@ In this example, the header shows a different caption on the following pages, us
 ::: info Obsolete API in 2026.12
 | Obsolete                                                                                                                                                       | Use instead                                                                                                       |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| `container.Decoration(decoration => { decoration.Before().Text("Header"); decoration.Content().Text("Content"); decoration.After().Text("Footer"); })` | `container.RepeatingHeader(header => header.Text("Header")).RepeatingFooter(footer => footer.Text("Footer")).Text("Content")` |
 | `container.ShowOnce()`                                                                                                                                         | `container.ShowOnlyFirstOccurrence()`                                                                             |
 | `container.SkipOnce()`                                                                                                                                         | `container.SkipFirstOccurrence()`                                                                                 |
+
+Obsolete:
+
+```csharp
+container.Decoration(decoration =>
+{
+    decoration.Before().Text("Header");
+    decoration.Content().Text("Content");
+    decoration.After().Text("Footer");
+});
+```
+
+Use instead:
+
+```csharp
+container
+    .RepeatingHeader(header => header.Text("Header"))
+    .RepeatingFooter(footer => footer.Text("Footer"))
+    .Text("Content");
+```
 :::

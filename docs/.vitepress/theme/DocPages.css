@@ -197,11 +197,13 @@ html:root {
     opacity: 1;
   }
 
-  .vp-doc div.language-csharp > span.lang {
+  .vp-doc div.language-csharp > span.lang,
+  .vp-doc div.language-cs > span.lang {
     font-size: 0;
   }
 
-  .vp-doc div.language-csharp > span.lang::after {
+  .vp-doc div.language-csharp > span.lang::after,
+  .vp-doc div.language-cs > span.lang::after {
     content: "C#";
     font-size: 0.75rem;
   }
@@ -303,4 +305,39 @@ html:root {
   .VPDocAsideOutline .outline-link {
     transition: none;
   }
+}
+
+/* A folded local function in a snippet (../codeFold.ts): the "{ … }" pill on the line below its signature, styled as in Getting started */
+.vp-doc .code-fold-pill {
+  border-radius: 4px;
+  padding: 0 6px;
+  font: inherit;
+  line-height: inherit;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-default-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.vp-doc .code-fold-pill:hover,
+.vp-doc .code-fold-pill:focus-visible {
+  color: #1976D2;
+  background-color: color-mix(in srgb, #1976D2 12%, transparent);
+}
+
+html.dark .vp-doc .code-fold-pill:hover,
+html.dark .vp-doc .code-fold-pill:focus-visible {
+  color: #64B5F6;
+}
+
+/* an empty table row is a gap between two groups of rows, e.g. the Width and the Height methods:
+   it splits the table in two while the columns stay aligned */
+.vp-doc tr:has(> td):not(:has(> td:not(:empty))) {
+    background-color: transparent;
+}
+
+.vp-doc tr:has(> td):not(:has(> td:not(:empty))) > td {
+    border-left: none;
+    border-right: none;
+    padding: 8px 0;
 }

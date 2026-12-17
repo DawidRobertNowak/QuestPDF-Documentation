@@ -7,6 +7,7 @@ import {
     faTableLayout, faText, faUniversalAccess, faWindowRestore
 } from '@fortawesome/pro-light-svg-icons'
 import imageSizePlugin from "./markdownit-imagesize-plugin.ts";
+import {foldLocalFunctions} from "./codeFold.ts";
 import {getOgImageHead, writeOgImage} from "./ogImage.ts";
 import {statisticsPlugin} from "./statistics.ts";
 import type {ThemeConfig} from "./theme/themeConfig.ts";
@@ -233,11 +234,9 @@ export default defineConfig<ThemeConfig>({
                     {
                         text: 'Size',
                         items: [
-                            { text: 'Width', link: '/api-reference/width' },
-                            { text: 'Height', link: '/api-reference/height' },
+                            { text: 'Width and height', link: '/api-reference/width' },
                             { text: 'Aspect ratio', link: '/api-reference/aspect-ratio' },
-                            { text: 'Extend', link: '/api-reference/extend' },
-                            { text: 'Shrink', link: '/api-reference/shrink' },
+                            { text: 'Extend and shrink', link: '/api-reference/extend' },
                             { text: 'Unconstrained', link: '/api-reference/unconstrained' },
                             { text: 'Length units', link: '/concepts/length-unit-types' },
                         ]
@@ -396,6 +395,7 @@ export default defineConfig<ThemeConfig>({
             light: 'light-plus',
             dark: 'dark-plus'
         },
+        codeTransformers: [foldLocalFunctions],
         config: (md) => {
             md.use(imageSizePlugin)
         }

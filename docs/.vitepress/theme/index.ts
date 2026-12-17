@@ -4,6 +4,7 @@ import type { Theme } from 'vitepress';
 import Layout from './Layout.vue';
 import NavDocumentationMenu from './NavDocumentationMenu.vue';
 import { redirectRetiredPages } from './retiredPages';
+import { openCodeFolds } from './codeFold';
 
 import './VitepressAdjustments.css'
 import './CustomPages.css'
@@ -16,5 +17,6 @@ export default {
         DefaultTheme.enhanceApp?.(context);
         context.app.component('NavDocumentationMenu', NavDocumentationMenu);
         redirectRetiredPages(context.router);
+        openCodeFolds();
     }
 } satisfies Theme;

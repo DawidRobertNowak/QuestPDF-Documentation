@@ -665,7 +665,7 @@ export const featureTree: FeatureArea[] = [
             name: "Height",
             note: "exact, minimum or maximum",
             keywords: "MinHeight MaxHeight vertical",
-            link: "/api-reference/height"
+            link: "/api-reference/width#height"
           },
           {
             name: "Aspect ratio",
@@ -682,7 +682,7 @@ export const featureTree: FeatureArea[] = [
             name: "Shrink",
             note: "take only the space needed",
             keywords: "ShrinkHorizontal ShrinkVertical compact minimal fit content",
-            link: "/api-reference/shrink"
+            link: "/api-reference/extend#shrink"
           },
           {
             name: "Unconstrained",

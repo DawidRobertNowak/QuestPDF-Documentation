@@ -3,37 +3,53 @@ outline: false
 ---
 
 
-# Length unit types
+# Length units
 
-Following the PDF specification, QuestPDF uses points as its default measurement unit. 
-Most Fluent API methods accept an optional unit parameter for specifying alternative measurement units.
+All sizes and distances in QuestPDF are given in points, following the PDF specification: 72 points equal 1 inch.
+A plain number always means points and needs no conversion.
 
+| Length         | In points |
+|----------------|-----------|
+| 1 inch         | 72        |
+| 1 centimetre   | ≈ 28.35   |
+| 1 millimetre   | ≈ 2.83    |
 
-## Available units
+## Converting to points
 
-| Unit                | Size             |
-|---------------------|------------------|
-| Unit.**Point**      | 1/72 inch        |
-| Unit.**Inch**       | 72 points        |
-| Unit.**Feet**       | 12 inches        |
-| Unit.**Mil**        | 1/1000 inch      |
-| Unit.**Meter**      | 100 centimeters  |
-| Unit.**Centimetre** | 10 millimeters   |
-| Unit.**Millimetre** | 1/1000 meter     |
-
-Note the British spelling of the metric values: `Unit.Centimetre` and `Unit.Millimetre`.
-
-
-## Example
-
-Unit types can be optionally specified in most of length-related API methods.
-As an example, the following code snippets are equivalent:
+To give a length in millimetres, centimetres or inches, convert it to points with the `Mm`, `Cm` or `Inch` method:
 
 ```csharp
+using QuestPDF.Fluent;
+
+.Padding(20)          // points
+.Padding(5.Mm())      // millimetres
+.Padding(2.Cm())      // centimetres
+.Padding(0.5.Inch())  // inches
+```
+
+## Length class
+
+The same conversions are available in the `Length` class, which is part of the `QuestPDF.Infrastructure` namespace.
+`Length.Cm(2)` gives the same result as `2.Cm()`:
+
+```csharp
+using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 
-.Padding(72)
-.Padding(1, Unit.Inch)
-.Padding(1/12f, Unit.Feet)
-.Padding(1000, Unit.Mil)
+.Padding(Length.Cm(2))
 ```
+
+
+::: info Obsolete API in 2026.12
+The `Unit` enum and all overloads that accept it are obsolete. Existing code keeps working and produces the same documents.
+
+| Obsolete                                   | Use instead                       |
+|--------------------------------------------|-----------------------------------|
+| `container.Padding(20, Unit.Point)`        | `container.Padding(20)`           |
+| `container.Padding(5, Unit.Millimetre)`    | `container.Padding(5.Mm())`       |
+| `container.Padding(2, Unit.Centimetre)`    | `container.Padding(2.Cm())`       |
+| `container.Padding(0.05f, Unit.Meter)`     | `container.Padding(5.Cm())`       |
+| `container.Padding(1, Unit.Inch)`          | `container.Padding(1.Inch())`     |
+| `container.Padding(0.25f, Unit.Feet)`      | `container.Padding(3.Inch())`     |
+| `container.Padding(500, Unit.Mil)`         | `container.Padding(0.5.Inch())`   |
+:::

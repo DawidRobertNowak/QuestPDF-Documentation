@@ -10,7 +10,9 @@ const retiredPages: Record<string, string> = {
   "/companion/usage": "/companion.html",
   "/companion/features": "/companion.html",
   "/companion/download": "/companion.html",
-  "/companion/warnings": "/companion.html"
+  "/companion/warnings": "/companion.html",
+  "/api-reference/height": "/api-reference/width.html#height",
+  "/api-reference/shrink": "/api-reference/extend.html#shrink"
 };
 
 const replacementOf = (href: string) => retiredPages[new URL(href, location.origin).pathname.replace(/\.html$/, "")];

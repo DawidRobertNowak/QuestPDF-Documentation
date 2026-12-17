@@ -14,68 +14,29 @@ Higher values are rendered above lower values.
 ## Example
 
 The following example shows how to use the `ZIndex` element to create visually appealing pricing tables.
+The example uses a local helper function, `PricingItem`, that draws the content of one column.
 
-```csharp{11}
-container
-    .PaddingVertical(15)
-    .Border(2)
-    .Row(row =>
-    {
-        row.RelativeItem()
-            .Background(Colors.Grey.Lighten3)
-            .Element(c => AddPricingItem(c, "Community", "Free"));
-        
-        row.RelativeItem()
-            .ZIndex(1) // -1 or 0 or 1
-            .Padding(-15)
-            .Border(1)
-            .Background(Colors.Grey.Lighten1)
-            .PaddingTop(15)
-            .Element(c => AddPricingItem(c, "Professional", "$699"));
-        
-        row.RelativeItem()
-            .Background(Colors.Grey.Lighten3)
-            .Element(c => AddPricingItem(c, "Enterprise", "$1999")); 
+<<< @/snippets/zindex/example.cs{11 cs fold}
 
-        void AddPricingItem(IContainer container, string name, string formattedPrice)
-        {
-            container
-                .Padding(25)
-                .Column(column =>
-                {
-                    column.Item().AlignCenter().Text(name).FontSize(24).Black();
-                    column.Item().AlignCenter().Text(formattedPrice).FontSize(20).SemiBold();
-                    
-                    column.Item().PaddingHorizontal(-25).PaddingVertical(10).LineHorizontal(1);
-                    
-                    foreach (var i in Enumerable.Range(1, 4))
-                    {
-                        column.Item()
-                            .PaddingTop(10)
-                            .AlignCenter()
-                            .Text(Placeholders.Label())
-                            .FontSize(16)
-                            .Light();
-                    }
-                });
-        }
-    });
-```
+The middle column extends beyond its space with negative padding, so it overlaps its neighbors.
+The columns are drawn in the order they are defined, so by default the middle column covers the left one and is covered by the right one.
 
-<br>
+#### Without ZIndex
 
-#### `Without` Z-Index Element (Default Behavior)
+![A pricing table whose middle column overlaps the left column but is covered by the right column.](/api-reference/zindex-zero.webp){.example}
 
-![example](/api-reference/zindex-zero.webp)
+#### ZIndex(1)
 
-<br>
+![A pricing table whose middle column is drawn above both neighboring columns.](/api-reference/zindex-positive.webp){.example}
 
-#### With Z-Index `1` Element (Correct Implementation)
+#### ZIndex(-1)
 
-![example](/api-reference/zindex-positive.webp)
+![A pricing table whose middle column is drawn below both neighboring columns.](/api-reference/zindex-negative.webp){.example}
 
-<br>
 
-#### With Z-Index `-1` Element (Incorrect Implementation)
-
-![example](/api-reference/zindex-negative.webp)
+::: info Obsolete API in 2026.12
+| Obsolete                                       | Use instead                                    |
+|------------------------------------------------|------------------------------------------------|
+| `row.RelativeItem()`                           | `row.FlexItem()`                               |
+| `container.Element(c => c.Text("Content"))`    | `container.Compose(c => c.Text("Content"))`    |
+:::

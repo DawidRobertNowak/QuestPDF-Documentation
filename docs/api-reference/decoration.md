@@ -12,7 +12,23 @@ See [Repeating header and footer](/api-reference/repeating-header-footer) for th
 
 
 ::: info Obsolete API in 2026.12
-| Obsolete                                                                                                                                                       | Use instead                                                                                                       |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| `container.Decoration(decoration => { decoration.Before().Text("Header"); decoration.Content().Text("Content"); decoration.After().Text("Footer"); })` | `container.RepeatingHeader(header => header.Text("Header")).RepeatingFooter(footer => footer.Text("Footer")).Text("Content")` |
+Obsolete:
+
+```csharp
+container.Decoration(decoration =>
+{
+    decoration.Before().Text("Header");
+    decoration.Content().Text("Content");
+    decoration.After().Text("Footer");
+});
+```
+
+Use instead:
+
+```csharp
+container
+    .RepeatingHeader(header => header.Text("Header"))
+    .RepeatingFooter(footer => footer.Text("Footer"))
+    .Text("Content");
+```
 :::
