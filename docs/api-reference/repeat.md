@@ -1,58 +1,44 @@
+---
+outline: false
+---
+
+
 # Repeat
 
-When designing a document, you may need certain elements—such as headers, footers, labels, or key terms—to be visible on every page where applicable. 
-The Repeat element is designed to fulfill this requirement by rendering the specified content multiple times across different pages, rather than just once.
+Renders the content on every page that the element next to it takes up, rather than just once.
+Use it for a term, a label or an image placed beside a long text.
 
 
-### Example
+## Example
 
-Please note that the term "Variable" is repeated across multiple pages.
+Call `Repeat` on an item of a [Row](/api-reference/row) or a cell of a [Table](/api-reference/table/basics).
 
-```csharp{24}
-container
-    .Decoration(decoration =>
-    {
-        var terms = new[]
-        {
-            ("Algorithm", "A precise set of instructions that defines a process for solving a specific problem or performing a computation. Algorithms are the foundation of programming and are used to optimize tasks efficiently."),
-            ("Bug", "An error, flaw, or unintended behavior in a program that causes it to produce incorrect or unexpected results. Debugging is the process of identifying, analyzing, and fixing these issues to improve software reliability."),
-            ("Variable", "A named storage location in memory that holds a value, which can be modified during program execution. Variables make code dynamic and flexible by allowing data manipulation and retrieval."),
-            ("Compilation", "The process of transforming human-readable source code into machine code (binary instructions) that a computer can execute. This process is performed by a compiler and often includes syntax checks, optimizations, and linking dependencies.")
-        };
-        
-        decoration.Before().Text("Terms and their definitions:").Bold();
-        
-        decoration.Content().PaddingTop(15).Column(column =>
-        {
-            foreach (var term in terms)
-            {
-                column.Item().Row(row =>
-                {
-                    row.RelativeItem(2)
-                        .Border(1)
-                        .Background(Colors.Grey.Lighten3)
-                        .Padding(15)
-                        .Repeat()
-                        .Text(term.Item1);
-                
-                    row.RelativeItem(3)
-                        .Border(1)
-                        .Padding(15)
-                        .Text(term.Item2);
-                });
-            }
-        });
-    });
-```
+In the example below, the definition of "Compilation" continues on the second page. With `Repeat`, the term is displayed there too.
 
-### Without the Repeat element
+<<< @/snippets/repeat/example.cs{33}
 
-![example](/api-reference/repeat-without-0.webp)
-![example](/api-reference/repeat-without-1.webp)
+#### Without Repeat
 
+<div class="sheets">
 
-### With the Repeat element
+![The first page: a table of terms and their definitions. The definition of 'Compilation' is cut off by the end of the page.](/api-reference/repeat-without-0.webp){.example}
+![The second page: the rest of that definition, with an empty cell on the left, followed by the term 'Function'.](/api-reference/repeat-without-1.webp){.example}
 
-![example](/api-reference/repeat-with-0.webp)
-![example](/api-reference/repeat-with-1.webp)
+</div>
 
+#### With Repeat
+
+<div class="sheets">
+
+![The first page: a table of terms and their definitions. The definition of 'Compilation' is cut off by the end of the page.](/api-reference/repeat-0.webp){.example}
+![The second page: the rest of that definition, with 'Compilation' on the left again, followed by the term 'Function'.](/api-reference/repeat-1.webp){.example}
+
+</div>
+
+::: warning
+`Repeat` has no effect on items of a [Column](/api-reference/column) or [Inlined](/api-reference/inlined) element.
+:::
+
+::: tip
+To show the same header or footer on every page, use [RepeatingHeader and RepeatingFooter](/api-reference/repeating-header-footer).
+:::

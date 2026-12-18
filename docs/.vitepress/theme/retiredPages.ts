@@ -12,7 +12,12 @@ const retiredPages: Record<string, string> = {
   "/companion/download": "/companion.html",
   "/companion/warnings": "/companion.html",
   "/api-reference/height": "/api-reference/width.html#height",
-  "/api-reference/shrink": "/api-reference/extend.html#shrink"
+  "/api-reference/shrink": "/api-reference/extend.html#shrink",
+  "/api-reference/scale-to-fit": "/api-reference/scale.html#scale-to-fit",
+  "/api-reference/prevent-page-break": "/api-reference/keep-together.html",
+  "/api-reference/show-entire": "/api-reference/keep-together.html#show-entire",
+  "/api-reference/show-once": "/api-reference/show-only-first-occurrence.html",
+  "/api-reference/skip-once": "/api-reference/skip-first-occurrence.html"
 };
 
 const replacementOf = (href: string) => retiredPages[new URL(href, location.origin).pathname.replace(/\.html$/, "")];

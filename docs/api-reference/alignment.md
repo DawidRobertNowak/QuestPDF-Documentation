@@ -5,40 +5,47 @@ outline: false
 
 # Alignment
 
-The Alignment element controls the positioning of its child content within the available space.
-It offers both horizontal and vertical options that can be used independently or combined.
-
-
-## API
+Positions its content within the available space.
+Horizontal and vertical methods can be used independently or combined.
 
 ### Horizontal
 
-| Method          | Description                                                                                   |
-|-----------------|-----------------------------------------------------------------------------------------------|
-| **AlignLeft**   | Aligns content horizontally to the left side.                                                 |
-| **AlignCenter** | Aligns content horizontally to the center, ensuring equal space on both left and right sides. |
-| **AlignRight**  | Aligns its content horizontally to the right side.                                            |
-
+| Method          | Content position                                      |
+|-----------------|-------------------------------------------------------|
+| **AlignLeft**   | On the left                                           |
+| **AlignCenter** | In the center, with equal space on the left and right |
+| **AlignRight**  | On the right                                          |
 
 ### Vertical
 
-| Method          | Description                                                                    |
-|-----------------|--------------------------------------------------------------------------------|
-| **AlignTop**    | Aligns content vertically to the upper side.                                   |
-| **AlignMiddle** | Aligns content vertically to the center, ensuring equal space above and below. |
-| **AlignBottom** | Aligns content vertically to the bottom side.                                  |
+| Method          | Content position                                |
+|-----------------|-------------------------------------------------|
+| **AlignTop**    | At the top                                      |
+| **AlignMiddle** | In the middle, with equal space above and below |
+| **AlignBottom** | At the bottom                                   |
+
 
 ## Example
 
-```csharp{4-5}
-container
-    .Width(300)
-    .Height(300)
-    .AlignBottom()
-    .AlignCenter()
-    .Background(Colors.Grey.Lighten2)
-    .Padding(10)
-    .Text("Test");
-```
+Without alignment, the content is given all the available space.
+Alignment gives it only the space it needs: `AlignCenter` limits the width and `AlignMiddle` the height.
+In the example below, the grey background marks the space given to the text.
 
-![example](/api-reference/alignment.webp)
+<<< @/snippets/alignment/example.cs{2,3}
+
+<div class="example-pair">
+<div>
+
+#### Without alignment
+
+![A large grey box that fills all the available space, with the text 'Sample text' in the top left corner.](/api-reference/alignment-without.webp){.example}
+
+</div>
+<div>
+
+#### With alignment
+
+![A small grey box in the center of the available space, only as large as the text 'Sample text' and its padding.](/api-reference/alignment.webp){.example}
+
+</div>
+</div>

@@ -9,23 +9,23 @@ container
         column.Item()
             .AlignLeft()
             .MinWidth(200)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("Short text");
 
         column.Item()
             .AlignLeft()
             .MinWidth(200)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("This text is wider than 200 points");
 
         column.Item()
             .AlignLeft()
             .MaxWidth(200)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("Short text");
 
         column.Item()
             .MaxWidth(200)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("This text is wider than 200 points");
     });

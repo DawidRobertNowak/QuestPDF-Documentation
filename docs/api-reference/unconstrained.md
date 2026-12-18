@@ -1,9 +1,8 @@
 # Unconstrained
 
 Removes size constraints and grants its content virtually unlimited space.
-The element itself takes no space in the layout, so it does not push other content.
-Its content can extend beyond its parent and overlap other elements.
-To place the content exactly, combine it with [Offset](/api-reference/offset).
+It takes up no room in the layout, so it can extend beyond its parent and overlap other elements instead of pushing them.
+To set the exact position, combine it with [Offset](/api-reference/offset).
 
 
 ## Example

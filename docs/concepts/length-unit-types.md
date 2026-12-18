@@ -5,7 +5,7 @@ outline: false
 
 # Length units
 
-All sizes and distances in QuestPDF are given in points, following the PDF specification: 72 points equal 1 inch.
+All sizes and distances in QuestPDF are given in points, following the PDF specification (72 per inch).
 A plain number always means points and needs no conversion.
 
 | Length         | In points |

@@ -5,54 +5,50 @@ outline: false
 
 # Scale
 
-| Method              | Description                                                                                                                                     |
-|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Scale**           | Scales its inner content proportionally.                                                                                                        |
-| **ScaleHorizontal** | Scales the available horizontal space (along the X axis), causing content to appear expanded or squished, rather than simply larger or smaller. |
-| **ScaleVertical**   | Scales the available vertical space (along the Y axis), causing content to appear expanded or squished, rather than simply larger or smaller.   |
+Enlarges or reduces its content, including text, images and padding.
+Use `Scale` to set the factor yourself, or `ScaleToFit` to let the library find one that fits the available space.
+
+| Method              | What is scaled                                                      |
+|---------------------|---------------------------------------------------------------------|
+| **Scale**           | Width and height proportionally                                     |
+| **ScaleHorizontal** | Width                                                               |
+| **ScaleVertical**   | Height                                                              |
+|                     |                                                                     |
+| **ScaleToFit**      | Width and height proportionally, only if content does not fit       |
 
 
-### Scaling Factor
+## Scale by a factor
 
-Values greater than one enlarge the content, while values less than one reduce it.
+To resize content, pass a factor to the `Scale` method: 2 makes it twice as large, and 0.5 makes it half the size.
+`ScaleHorizontal` and `ScaleVertical` change only one dimension, so the proportions are lost and the content looks stretched or squeezed.
 
-```csharp{12}
-container
-    .Scale(1.5f)
-    // enlarged content by 50%
-```
+In the example below, the first box keeps its original size, the second is larger overall, the third is only wider, and the last is only taller.
 
+<<< @/snippets/scale/example.cs{15,22,29}
 
-### Interaction with Other Elements
+![Four grey boxes with the text 'Sample text', one below another: in the original size, enlarged proportionally, stretched horizontally and stretched vertically.](/api-reference/scale.webp){.example}
 
-Although this adjustment modifies the space available to its inner content, some elements might use their own strategies to fill that space.
+<br>
 
-For example, an Image with the <see cref="Infrastructure.ImageScaling.FitWidth" /> setting may retain its size, but its quality could vary based on the DPI setting.
-In contrast, text will not only appear smaller or bigger; but also a different number of words may fit each line.
+The available space does not change, so enlarged text wraps after fewer words.
+An image that fills the available width keeps its size.
 
 
-## Example
+## Scale to fit
 
-Please note that all content inside the container is scaled proportionally: including text, images, padding, etc.
+To keep content of varying length within a fixed space, use `ScaleToFit`.
+In the example below, both frames are identical: the short name keeps its font size, while the long one is scaled down until it fits.
 
-```csharp{12}
-container
-    .Width(300)
-    .Column(column =>
-    {
-        var scales = new[] { 0.75f, 1f, 1.25f, 1.5f };
+<<< @/snippets/scale-to-fit/example.cs{11,19}
 
-        foreach (var scale in scales)
-        {
-            column
-                .Item()
-                .Border(1)
-                .Scale(scale)
-                .Padding(10)
-                .Text($"Content scale: {scale}")
-                .FontSize(20);
-        }
-    });
-```
+![Two blue frames of the same size: the first with the short name 'Wireless headphones' in large text, the second with a longer product name in smaller text that fits in the frame.](/api-reference/scale-to-fit.webp){.example}
 
-![example](/api-reference/scale.webp)
+::: danger
+Content with a fixed aspect ratio, such as an image or the `AspectRatio` element, can be too high at every scale. In such a case, a `DocumentLayoutException` is thrown.
+To avoid it, use the `FitArea` option for images and `AspectRatioOption.Contain` for the `AspectRatio` element.
+:::
+
+::: warning
+- Near the end of a page, the content is shrunk into the remaining space instead of moving to the next one. To prevent that, set `Height` or `MinHeight` before `ScaleToFit`.
+- Finding the scale requires several measurements, which can reduce performance for complex content.
+:::

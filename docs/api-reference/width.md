@@ -7,15 +7,15 @@ outline: false
 
 Use these elements to control the horizontal and vertical size of their content.
 
-| Method        | Description                             |
-|---------------|-----------------------------------------|
-| **Width**     | Sets the exact width of its content.    |
-| **MinWidth**  | Sets the minimum width of its content.  |
-| **MaxWidth**  | Sets the maximum width of its content.  |
-|               |                                         |
-| **Height**    | Sets the exact height of its content.   |
-| **MinHeight** | Sets the minimum height of its content. |
-| **MaxHeight** | Sets the maximum height of its content. |
+| Method        | Size of the content |
+|---------------|---------------------|
+| **Width**     | Exact width         |
+| **MinWidth**  | Minimum width       |
+| **MaxWidth**  | Maximum width       |
+|               |                     |
+| **Height**    | Exact height        |
+| **MinHeight** | Minimum height      |
+| **MaxHeight** | Maximum height      |
 
 
 ## Width
@@ -23,10 +23,10 @@ Use these elements to control the horizontal and vertical size of their content.
 The following example shows how text content adjusts to the specified width constraints.
 The outer container, marked with a border, is 400 points wide.
 
-- The first two items have a minimum width of 200 points: the short text gets a box 200 points wide, while the long text is wider.
-- The last two items have a maximum width of 200 points: the short text keeps its own width, while the long text wraps at 200 points.
+- The first two items have a minimum width of 200 points: the short text gets a box of exactly that size, while the long one is wider.
+- The last two have a maximum width of 200 points: the short text keeps its own size, while the long one wraps.
 
-Column items stretch to the full width of the column, so the first three items use `AlignLeft` to keep their own width.
+A column stretches its items to the full width, so the first three use `AlignLeft` to prevent that.
 
 <<< @/snippets/constrained/width-example.cs{2,11,17,23,28}
 
@@ -38,10 +38,10 @@ Column items stretch to the full width of the column, so the first three items u
 The following example shows how content adjusts to the specified height constraints.
 The outer container, marked with a border, is 250 points high.
 
-- The first two items have a minimum height of 100 points: the short text gets a box 100 points high, while the long text is taller.
-- The last two items have a maximum height of 100 points: the short text keeps its own height, while the item stretched by the row is limited to 100 points.
+- The first two items have a minimum height of 100 points: the short text gets a box of exactly that size, while the long one is taller.
+- The last two have a maximum height of 100 points: the short text keeps its own size, while the box stretched by the row stops at the limit.
 
-Row items stretch to the full height of the row, so the first three items use `AlignTop` to keep their own height.
+A row stretches its items to the full height, so the first three use `AlignTop` to prevent that.
 
 <<< @/snippets/constrained/height-example.cs{2,11,17,23,29}
 

@@ -1,7 +1,7 @@
 # Inlined
 
-The Inlined component arranges elements sequentially in a line, automatically wrapping to the next line when needed. 
-This layout is particularly useful when you need to display a collection of elements horizontally with consistent spacing and alignment options.
+The Inlined component arranges elements one after another, automatically wrapping to the next line when there is no more space.
+Use it to display a collection horizontally, with consistent spacing and alignment.
 
 
 ## Usage
@@ -14,11 +14,11 @@ The example below adds ten blocks of different sizes.
 
 ## Spacing
 
-| Option                | Description                                          |
-|-----------------------|------------------------------------------------------|
-| **Spacing**           | Sets the vertical and horizontal gaps between items. |
-| **VerticalSpacing**   | Sets the vertical gaps between items.                |
-| **HorizontalSpacing** | Sets the horizontal gaps between items.              |
+| Option                | Gaps between items      |
+|-----------------------|-------------------------|
+| **Spacing**           | Vertical and horizontal |
+| **VerticalSpacing**   | Vertical                |
+| **HorizontalSpacing** | Horizontal              |
 
 <<< @/snippets/inlined/spacing-example.cs{8-9}
 
@@ -34,18 +34,18 @@ The example below adds ten blocks of different sizes.
 
 ## Horizontal alignment
 
-| Option               | Description                                                                               |
-|----------------------|-------------------------------------------------------------------------------------------|
-| **AlignLeft**        | Aligns items horizontally to the left side.                                               |
-| **AlignCenter**      | Aligns items horizontally to the center.                                                  |
-| **AlignRight**       | Aligns items horizontally to the right side.                                              |
-| **AlignJustify**     | Distributes items horizontally, ensuring even spacing from edge to edge of the container. |
-| **AlignSpaceAround** | Spaces items equally in a horizontal arrangement, both between items and at the ends.     |
+| Option               | Position of items                          |
+|----------------------|--------------------------------------------|
+| **AlignLeft**        | On the left                                |
+| **AlignCenter**      | In the center                              |
+| **AlignRight**       | On the right                               |
+| **AlignJustify**     | Spread from edge to edge, with even gaps   |
+| **AlignSpaceAround** | Spread evenly, with gaps also at both ends |
 
 ## Baseline alignment
 
-| Option             | Description                                                                     |
-|--------------------|---------------------------------------------------------------------------------|
-| **BaselineTop**    | Positions items vertically such that their top edges align on a single line.    |
-| **BaselineMiddle** | Positions items to have their centers in a straight horizontal line.            |
-| **BaselineBottom** | Positions items vertically such that their bottom edges align on a single line. |
+| Option             | Items in a line are aligned by |
+|--------------------|--------------------------------|
+| **BaselineTop**    | Top edges                      |
+| **BaselineMiddle** | Centers                        |
+| **BaselineBottom** | Bottom edges                   |

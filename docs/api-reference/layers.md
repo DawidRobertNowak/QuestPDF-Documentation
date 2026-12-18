@@ -1,9 +1,9 @@
 # Layers
 
-The Layers element adds content either underneath (as a background) or on top of (as a watermark) the main content.
+Adds elements either underneath the main content (as a background) or on top of it (as a watermark).
 
-The main layer supports paging, can span multiple pages, and determines the container's target length.
-Additional layers are repeated as long as the main content continues: a layer that fits on a page is drawn again on every page, and a longer layer continues on the next page and then starts again from the beginning. To draw content on every page of the document, use the page's [Background slot](/api-reference/page/slots.md#background-slot) or [Foreground slot](/api-reference/page/slots.md#foreground-slot) instead.
+The main layer supports paging and determines the container's target length.
+Additional layers are repeated until the main content ends: one that fits on a single page is redrawn on each, and a longer one flows across several before starting from the beginning. To draw something on every page of the document, use the [Background](/api-reference/page/slots.md#background-slot) or [Foreground](/api-reference/page/slots.md#foreground-slot) slot instead.
 
 | Method           | Description                                      |
 |------------------|--------------------------------------------------|
@@ -15,15 +15,15 @@ Exactly one `PrimaryLayer` must be defined.
 :::
 
 ::: tip
-The order of code execution determines the drawing order:
-- If the layer is defined before the primary layer, it's drawn underneath the primary content (as a background).
-- If defined after the primary layer, it's drawn in front of the primary content (as a watermark).
+Layers are drawn in the order of code execution:
+- A layer defined before `PrimaryLayer` appears underneath the main content.
+- One defined after it appears on top.
 :::
 
 
 ### Example
 
-A common use-case for this element is to add background content behind the main content.
+A common use-case for this element is a background behind the main content.
 
 <<< @/snippets/layers/example.cs{7,9,11}
 
@@ -32,12 +32,12 @@ A common use-case for this element is to add background content behind the main 
 
 ### BackgroundLayer and ForegroundLayer
 
-To add a layer underneath or on top of the main content without the `Layers` element, use the `BackgroundLayer` and `ForegroundLayer` methods.
+To add a single layer without the `Layers` element, use one of the methods below. The chain then continues with the main content.
 
-| Method              | Description                                                                              |
-|---------------------|------------------------------------------------------------------------------------------|
-| **BackgroundLayer** | Draws content underneath the main content. The chain continues with the main content.   |
-| **ForegroundLayer** | Draws content on top of the main content. The chain continues with the main content.    |
+| Method              | Position of the layer       |
+|---------------------|-----------------------------|
+| **BackgroundLayer** | Underneath the main content |
+| **ForegroundLayer** | On top of the main content  |
 
 The example above, written with `BackgroundLayer`, produces the same result:
 

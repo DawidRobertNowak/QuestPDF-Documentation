@@ -254,7 +254,6 @@ export default defineConfig<ThemeConfig>({
                         items: [
                             { text: 'Rotate', link: '/api-reference/rotate' },
                             { text: 'Scale', link: '/api-reference/scale' },
-                            { text: 'Scale to fit', link: '/api-reference/scale-to-fit' },
                             { text: 'Flip', link: '/api-reference/flip' },
                         ]
                     },
@@ -269,9 +268,8 @@ export default defineConfig<ThemeConfig>({
                         text: 'Page breaks',
                         items: [
                             { text: 'Page break', link: '/api-reference/page-break' },
-                            { text: 'Prevent page break', link: '/api-reference/prevent-page-break' },
+                            { text: 'Keep together / Show entire', link: '/api-reference/keep-together' },
                             { text: 'Ensure space', link: '/api-reference/ensure-space' },
-                            { text: 'Show entire', link: '/api-reference/show-entire' },
                             { text: 'Stop paging', link: '/api-reference/stop-paging' },
                         ]
                     },
@@ -279,8 +277,8 @@ export default defineConfig<ThemeConfig>({
                         text: 'Visibility',
                         items: [
                             { text: 'Repeat', link: '/api-reference/repeat' },
-                            { text: 'Show once', link: '/api-reference/show-once' },
-                            { text: 'Skip once', link: '/api-reference/skip-once' },
+                            { text: 'Show only first occurrence', link: '/api-reference/show-only-first-occurrence' },
+                            { text: 'Skip first occurrence', link: '/api-reference/skip-first-occurrence' },
                             { text: 'Show if', link: '/api-reference/show-if' },
                         ]
                     },

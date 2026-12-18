@@ -1,74 +1,62 @@
+---
+outline: false
+---
+
+
 # Rotate
 
-## Constrained
+Rotates content, either by 90 degrees together with its layout, or only visually by any angle.
 
-Constrained rotation enables you to rotate an element by exactly 90 degrees, either clockwise or counterclockwise, while maintaining the content within the same space and size constraints.
+| Method                           | Rotation                                                                          |
+|----------------------------------|-----------------------------------------------------------------------------------|
+| **RotateLayoutClockwise**        | 90 degrees clockwise                                                              |
+| **RotateLayoutCounterclockwise** | 90 degrees counterclockwise                                                       |
+| **Rotate**                       | Any angle, clockwise around the center; a negative value rotates counterclockwise |
 
-| Method                           | Description                                      |
-|----------------------------------|--------------------------------------------------|
-| **RotateLayoutCounterclockwise** | Rotates its content 90 degrees counterclockwise. |
-| **RotateLayoutClockwise**        | Rotates its content 90 degrees clockwise.        |
+
+## Rotate by 90 degrees {#constrained}
+
+Width and height are swapped, so the rotated content takes exactly the space it needs.
 
 ::: warning
-When applying rotation, be aware that it changes the dimensional behavior of your elements. 
-What was previously considered width may become height and vice versa. 
-This affects how other properties like alignment and padding work on the rotated element.
+Methods placed later in the chain also change direction: horizontal becomes vertical, and vice versa.
 :::
- 
-```csharp{4}
-container.Row(row =>
-{
-    row.AutoItem()
-        .RotateLayoutCounterclockwise()
-        .AlignCenter()
-        .Text("Definition")
-        .Bold().FontColor(Colors.Blue.Darken2);
-    
-    row.AutoItem()
-        .PaddingHorizontal(15)
-        .LineVertical(2).LineColor(Colors.Blue.Medium);
-    
-    row.RelativeItem()
-        .Background(Colors.Blue.Lighten5)
-        .Padding(15)
-        .Text(text =>
-        {
-            text.Span("A variable").Bold();
-            text.Span(" is a named storage location in memory that holds a value which can be modified during program execution.");
-        });
-});
-```
 
-![example](/api-reference/rotate.webp)
+In the example below, the rotated label leaves more space for the definition.
 
-## Free
+<<< @/snippets/rotate/rotate-layout-example.cs{6}
 
-Rotates its content clockwise, around its center, by a given angle.
+<div class="example-pair">
+<div>
 
-```csharp{20}
-container
-    .Background(Colors.Grey.Lighten2)
-    .Padding(25)
-    .Row(row =>
-    {
-        row.Spacing(25);
-        
-        AddIcon(0);
-        AddIcon(30);
-        AddIcon(45);
-        AddIcon(80);
+#### Without rotation
 
-        void AddIcon(float angle)
-        {
-            const float itemSize = 100;
-            
-            row.AutoItem()
-                .Width(itemSize)
-                .AspectRatio(1)
-                .Rotate(angle)
-                .Svg("Resources/compass.svg");
-        }
-    });
-```
+![A wide blue label 'Definition' on the left and a grey box with a definition of a variable in four lines on the right.](/api-reference/rotate-layout-without.webp){.example}
 
-![example](/api-reference/rotate-free.webp)
+</div>
+<div>
+
+#### With rotation
+
+![A narrow blue label with the text 'Definition' running from bottom to top, and a wider grey box with the same definition in three lines.](/api-reference/rotate-layout.webp){.example}
+
+</div>
+</div>
+
+
+## Rotate by any angle {#free}
+
+The space taken in the layout stays the same, so the rotated content can extend beyond it and overlap other elements.
+In the example below, the blue border marks that space.
+
+<<< @/snippets/rotate/rotate-angle-example.cs{4}
+
+![A blue frame and a grey box with the text 'Rotated content', rotated slightly clockwise; the corners of the box extend beyond the frame.](/api-reference/rotate-angle.webp){.example}
+
+
+::: info Obsolete API in 2026.8
+| Obsolete                  | Use instead                                |
+|---------------------------|--------------------------------------------|
+| `container.RotateLeft()`  | `container.RotateLayoutCounterclockwise()` |
+| `container.RotateRight()` | `container.RotateLayoutClockwise()`        |
+:::

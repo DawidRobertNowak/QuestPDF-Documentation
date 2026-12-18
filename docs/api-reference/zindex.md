@@ -5,21 +5,21 @@ outline: false
 
 # Z-Index
 
-By default, the library draws content in the order it is defined, which may not always be the desired behavior.
-This element allows you to alter the rendering order, ensuring that the content is displayed in the correct sequence.
+By default, the library draws content in the order it is defined.
+This element allows you to change that.
 
 The default z-index is 0, unless a different value is inherited from a parent container.
-Higher values are rendered above lower values.
+Higher values are rendered above lower ones.
 
 ## Example
 
-The following example shows how to use the `ZIndex` element to create visually appealing pricing tables.
-The example uses a local helper function, `PricingItem`, that draws the content of one column.
+The following example shows how to use the `ZIndex` element in a pricing table.
+A local helper function, `PricingItem`, draws the content of one column.
 
 <<< @/snippets/zindex/example.cs{11 cs fold}
 
-The middle column extends beyond its space with negative padding, so it overlaps its neighbors.
-The columns are drawn in the order they are defined, so by default the middle column covers the left one and is covered by the right one.
+The middle column extends beyond its space with negative padding, so it overlaps the neighbors.
+Without `ZIndex`, it would cover the left one but stay under the right one.
 
 #### Without ZIndex
 

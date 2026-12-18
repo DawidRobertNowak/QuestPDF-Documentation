@@ -1,13 +1,13 @@
 # Ordered and bullet lists
 
 Lists are an essential part of structured documents, helping to present information in an organized and easy-to-read format. 
-In QuestPDF, lists can be created using the `Column` and `Row` elements, allowing for both unordered and ordered lists with custom styling and nesting capabilities.
+In QuestPDF, they can be built with the `Column` and `Row` elements, with or without numbering, with custom styling and nesting.
 
 
 ## Unordered list
 
-An unordered list is a list of items where the order does not matter. 
-You can create an unordered list in QuestPDF by prepending each item with an image, such as a bullet point icon.
+In an unordered list, the sequence of items does not matter. 
+To create one, prepend each item with an image, such as a bullet point icon.
 
 <<< @/snippets/list/bulletpoint-example.cs{7,9-11}
 
@@ -24,8 +24,8 @@ You can create an unordered list in QuestPDF by prepending each item with an ima
 
 ## Ordered list
 
-An ordered list is a list of items that follow a sequential order, typically numbered. 
-In QuestPDF, you can create an ordered list by prepending each item with a number.
+In an ordered list, items follow a specific sequence. 
+To create one, prepend each item with a number.
 
 <<< @/snippets/list/ordered-example.cs{16,18-19}
 
@@ -34,8 +34,8 @@ In QuestPDF, you can create an ordered list by prepending each item with a numbe
 
 ## Nested lists
 
-Nested lists allow structuring items hierarchically, creating sub-items under main list entries. 
-In QuestPDF, nested lists can be implemented by adjusting item indentation levels or using recursive functions for dynamic list generation.
+Nested lists structure items hierarchically, with sub-items under the main entries. 
+They can be implemented by adjusting indentation levels or, for dynamic data, by using recursive functions.
 
 The example uses a local helper function, `AddListItem`, whose first argument is the nesting level.
 

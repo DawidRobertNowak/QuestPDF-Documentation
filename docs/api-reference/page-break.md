@@ -1,56 +1,40 @@
+---
+outline: false
+---
+
+
 # Page break
 
-The Page Break feature allows you to control the layout of your document by forcing content to start on a new page. 
-This is useful for separating sections, improving readability, and ensuring that specific elements appear on dedicated pages. 
+Forces the content that follows to start on a new page.
+Use it to separate parts of a document, such as chapters, sections or appendices.
 
-In the example below, we generate a programming dictionary where each term appears on its own page.
 
-```csharp{28}
-Document
-    .Create(document =>
-    {
-        document.Page(page =>
-        {
-            page.Size(300, 450);
-            page.DefaultTextStyle(x => x.FontSize(20));
-            page.Margin(25);
+## Example
 
-            page.Content()
-                .PaddingTop(15)
-                .Column(column =>
-                {
-                    var terms = new[]
-                    {
-                        ("Garbage Collection", "An automatic memory management feature in many programming languages that identifies and removes unused objects to free up memory, preventing memory leaks."),
-                        ("Constructor", "A special method in object-oriented programming that is automatically called when an object is created. It initializes the object's properties and sets up any necessary resources."),
-                        ("Dependency", "A software component or external library that a program relies on to function correctly. Dependencies can include third-party modules, frameworks, or system-level packages that provide additional functionality without requiring developers to write everything from scratch.")
-                    };
-                    
-                    column.Item()
-                        .Extend()
-                        .AlignCenter().AlignMiddle()
-                        .Text("Programming dictionary").FontSize(24).Bold();
-                    
-                    foreach (var term in terms)
-                    {
-                        column.Item().PageBreak();
-                        column.Item().Element(c => GeneratePage(c, term.Item1, term.Item2));
-                    }
+To start a new page, add `PageBreak` as a separate item of a [Column](/api-reference/column).
+In the example below, the second chapter begins at the top of the next page instead of directly under the first one.
 
-                    static void GeneratePage(IContainer container, string term, string definition)
-                    {
-                        container.Text(text =>
-                        {
-                            text.Span(term).Bold().FontColor(Colors.Blue.Darken2);
-                            text.Span($" - {definition}");
-                        });
-                    }
-                });
-        });
-    })
-    .GeneratePdf("page-break.pdf");
-```
+<<< @/snippets/page-break/example.cs{9-12}
 
-<object data="/api-reference/page-break.pdf" type="application/pdf" class="pdf-viewer">
-  <p>Unable to display PDF file. <a href="/api-reference/page-break.pdf">Download</a> instead.</p>
-</object>
+#### Without PageBreak
+
+<div class="sheets">
+
+![The first page: Chapter 1, and Chapter 2 starting right below it.](/api-reference/page-break-without-0.webp){.example}
+![The second page: the rest of Chapter 2.](/api-reference/page-break-without-1.webp){.example}
+
+</div>
+
+#### With PageBreak
+
+<div class="sheets">
+
+![The first page: Chapter 1, the blue text 'Page break used here' below it, and empty space down to the bottom.](/api-reference/page-break-0.webp){.example}
+![The second page, starting with Chapter 2.](/api-reference/page-break-1.webp){.example}
+
+</div>
+
+::: warning
+A page break at the very beginning or end of a document leaves an empty page.
+This often happens when every item in a loop ends with `PageBreak`.
+:::

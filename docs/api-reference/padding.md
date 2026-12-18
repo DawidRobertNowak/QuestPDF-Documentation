@@ -5,45 +5,52 @@ outline: false
 
 # Padding
 
-For positive values, the Padding element adds empty space around its content. 
+Adds empty space around its content.
+A negative value does the opposite: it lets the content extend beyond the edges of its parent, similarly to negative margins in HTML.
 
-```csharp{3-5}
-container
-    .Width(250)
-    .PaddingVertical(10)
-    .PaddingLeft(20)
-    .PaddingRight(40)
-    .Background(Colors.Grey.Lighten2)
-    .Text("Sample text");
-```
+| Method                | Empty space           |
+|-----------------------|-----------------------|
+| **Padding**           | On all sides          |
+| **PaddingHorizontal** | On the left and right |
+| **PaddingVertical**   | At the top and bottom |
+| **PaddingTop**        | At the top            |
+| **PaddingBottom**     | At the bottom         |
+| **PaddingLeft**       | On the left           |
+| **PaddingRight**      | On the right          |
 
-![example](/api-reference/padding-simple.webp)
+
+## Example
+
+These methods can be chained, each adding space on its own sides.
+In the example below, the blue border marks the outer edge, and the grey background shows the space left for the text.
+
+<<< @/snippets/padding/simple-example.cs{4-6}
+
+![A blue frame with a grey box inside it containing the text 'Sample text'; the gap between the frame and the box is small above and below, larger on the left and largest on the right.](/api-reference/padding-simple.webp){.example}
+
+<!--@include: tip-unit.md-->
 
 
 ## Negative padding
 
-For negative values, it pushes content beyond the edges, increasing available space (similar to negative HTML margins).
+A negative value is useful when one element should ignore the padding of its parent.
+In the example below, the line under the title spans the full width, from edge to edge.
 
-```csharp{3,5}
-container
-    .Width(250)
-    .Padding(50)
-    .Background(Colors.Grey.Lighten2)
-    .PaddingHorizontal(-25)
-    .Text("Sample text with negative padding");
-```
+<<< @/snippets/padding/negative-example.cs{2,10}
 
-![example](/api-reference/padding-negative.webp)
+<div class="example-pair">
+<div>
 
+#### Without negative padding
 
-## API
+![The bold title 'Payment terms', a blue line as wide as the padded area, and the text 'Due within 14 days.'](/api-reference/padding-negative-without.webp){.example}
 
-| Method                | Description                                                        |
-|-----------------------|--------------------------------------------------------------------|
-| **Padding**           | Adds empty space around its content.                               |
-| **PaddingHorizontal** | Adds empty space horizontally (left and right) around its content. |
-| **PaddingVertical**   | Adds empty space vertically (top and bottom) around its content.   |
-| **PaddingTop**        | Adds empty space above its content.                                |
-| **PaddingBottom**     | Adds empty space below its content.                                |
-| **PaddingLeft**       | Adds empty space to the left of its content.                       |
-| **PaddingRight**      | Adds empty space to the right of its content.                      |
+</div>
+<div>
+
+#### With negative padding
+
+![The same content, where the blue line spans the full width of the image, from edge to edge.](/api-reference/padding-negative.webp){.example}
+
+</div>
+</div>

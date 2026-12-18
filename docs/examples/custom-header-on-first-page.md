@@ -1,7 +1,7 @@
 # Customizing Header/Footer on the first page
 
 A common requirement in document design is to create a distinct header for the first page, with all subsequent pages sharing a standard header format. 
-This can be easily accomplished using the [ShowOnce](/api-reference/show-once.md) and [SkipOnce](/api-reference/skip-once.md) elements in QuestPDF.
+This can be easily accomplished using the [ShowOnlyFirstOccurrence](/api-reference/show-only-first-occurrence.md) and [SkipFirstOccurrence](/api-reference/skip-first-occurrence.md) elements in QuestPDF.
 
 ```csharp{10-15}
 Document
@@ -15,8 +15,8 @@ Document
 
            page.Header().Column(column =>
            {
-               column.Item().ShowOnce().Background(Colors.Blue.Lighten2).Height(80);
-               column.Item().SkipOnce().Background(Colors.Green.Lighten2).Height(60);
+               column.Item().ShowOnlyFirstOccurrence().Background(Colors.Blue.Lighten2).Height(80);
+               column.Item().SkipFirstOccurrence().Background(Colors.Green.Lighten2).Height(60);
            });
 
            page.Content().PaddingVertical(20).Column(column =>

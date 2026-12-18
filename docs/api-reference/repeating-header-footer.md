@@ -5,22 +5,20 @@ outline: false
 
 # Repeating header and footer
 
-Draws a header above and a footer below the main content.
-If the main content spans multiple pages, the header and the footer are repeated on each of them.
+Draws a header above and a footer below the main content, repeated on every page it spans.
 
-The header and the footer are drawn directly above and below the main content, not at the top and bottom of the page.
-To define the header and the footer of the entire page, use the [page slots](/api-reference/page/slots).
+To place them at the top and bottom of the page instead, use the [page slots](/api-reference/page/slots).
 
 
 ## API
 
-| Method              | Description                                                                                                         |
-|---------------------|---------------------------------------------------------------------------------------------------------------------|
-| **RepeatingHeader** | Draws a header above the main content, repeated on every page the content occupies. The chain continues with the main content. |
-| **RepeatingFooter** | Draws a footer below the main content, repeated on every page the content occupies. The chain continues with the main content. |
+| Method              | Position               |
+|---------------------|------------------------|
+| **RepeatingHeader** | Above the main content |
+| **RepeatingFooter** | Below the main content |
 
 - The main content supports paging. The header and the footer do not: each of them must fit entirely on every page, otherwise a `DocumentLayoutException` is thrown.
-- Elements placed in the chain before the method wrap both the header (or footer) and the main content. Elements placed after it affect only the main content.
+- Elements placed in the chain before the method wrap both the header (or footer) and the main content. Those placed after it affect only the latter.
 - Both methods can be chained together, e.g. `.RepeatingHeader(...).RepeatingFooter(...)`.
 
 

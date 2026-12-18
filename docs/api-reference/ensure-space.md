@@ -5,53 +5,35 @@ outline: false
 
 # Ensure space
 
-Ensures that the container's content occupies at least a specified minimum height on its first page of occurrence.
-- If there is enough space, the content is rendered as usual. 
-- However, if a page break is required, this method ensures that a minimum amount of space is available before rendering the content. 
-  If the required space is not available, the content is moved to the next page.
-- This rule applies only to the first page where the content appears. 
-  If the content spans multiple pages, all subsequent pages are rendered without this restriction.
+Ensures that the content occupies at least a specified minimum height on the first page where it appears.
+If less would fit, everything moves to the next page.
+Use it for long elements that may be split, such as tables or lists.
 
 
 ## Example
 
-This method is particularly useful for structured elements like tables, where rendering only a small fragment at the bottom of a page could negatively impact readability.
-By ensuring a minimum height, you can prevent undesired content fragmentation.
+Call `EnsureSpace` before any element and pass the minimum height in points; the default is 150.
+Unlike [KeepTogether](/api-reference/keep-together), it allows a split when the first part is tall enough.
 
+In the example below, only two products would fit under the text.
+Together they are shorter than the required minimum, so the whole list starts on the second page.
 
-```csharp{7}
-container.Column(column =>
-{
-    column.Item().Height(400).Background(Colors.Grey.Lighten3);
-    column.Item().Height(30); 
-    
-    column.Item()
-        .EnsureSpace(100)
-        .Table(table =>
-        {
-            table.ColumnsDefinition(columns =>
-            {
-                columns.ConstantColumn(40);
-                columns.RelativeColumn();
-            });
-
-            foreach (var i in Enumerable.Range(1, 12))
-            {
-                table.Cell().Text($"{i}.");
-                table.Cell().ShowEntire().Text(Placeholders.Sentence());
-            }
-        });
-});
-```
+<<< @/snippets/ensure-space/example.cs{10}
 
 #### Without EnsureSpace
 
-<object data="/api-reference/ensure-space-disabled.pdf" type="application/pdf" class="pdf-viewer" style="height: 700px">
-  <p>Unable to display PDF file. <a href="/api-reference/ensure-space-disabled.pdf">Download</a> instead.</p>
-</object>
+<div class="sheets">
+
+![The first page: Chapter 1 with its text, and only two items of the product list at the bottom.](/api-reference/ensure-space-without-0.webp){.example}
+![The second page: the remaining eight items of the list.](/api-reference/ensure-space-without-1.webp){.example}
+
+</div>
 
 #### With EnsureSpace
 
-<object data="/api-reference/ensure-space-enabled.pdf" type="application/pdf" class="pdf-viewer" style="height: 700px">
-  <p>Unable to display PDF file. <a href="/api-reference/ensure-space-enabled.pdf">Download</a> instead.</p>
-</object>
+<div class="sheets">
+
+![The first page: Chapter 1 with its text, and empty space at the bottom.](/api-reference/ensure-space-0.webp){.example}
+![The second page: the whole list of ten products.](/api-reference/ensure-space-1.webp){.example}
+
+</div>

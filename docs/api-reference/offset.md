@@ -1,25 +1,31 @@
+---
+outline: false
+---
+
+
 # Offset
 
-This container allows you to precisely position content by moving it horizontally and vertically relative to its original position, independent of layout constraints. 
+Moves content horizontally and vertically from its original position.
+The size and the surrounding layout do not change, so the moved content can overlap other elements.
 
-When you apply offset, the element maintains its original size constraints while shifting its visual position.
+| Method      | Negative value | Positive value |
+|-------------|----------------|----------------|
+| **OffsetX** | To the left    | To the right   |
+| **OffsetY** | Up             | Down           |
 
-| Method      | Description                                                                                                                                                      |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **OffsetX** | Moves content along the horizontal axis. A positive value moves content to the right; a negative value moves it to the left. Does not alter the available space. |
-| **OffsetY** | Moves content along the vertical axis. A positive value moves content downwards; a negative value moves it upwards. Does not alter the available space.          |
 
-```csharp{4-5}
-container
-    .Padding(50)
-    .Background(Colors.Blue.Lighten3)
-    .OffsetX(25)
-    .OffsetY(25)
-    .Border(4)
-    .BorderColor(Colors.Blue.Darken2)
-    .Padding(50)
-    .Text("Moved content")
-    .FontSize(25);
-```
+## Example
 
-![example](/api-reference/offset.webp)
+In the example below, the blue border marks the original position, and the grey background moves together with the text.
+
+<<< @/snippets/offset/example.cs{4,5}
+
+![An empty blue frame and a grey box of the same size with the text 'Moved content'; the box is moved to the right and slightly down from the frame.](/api-reference/offset.webp){.example}
+
+
+::: info Obsolete API in 2026.6
+| Obsolete                   | Use instead             |
+|----------------------------|-------------------------|
+| `container.TranslateX(30)` | `container.OffsetX(30)` |
+| `container.TranslateY(15)` | `container.OffsetY(15)` |
+:::

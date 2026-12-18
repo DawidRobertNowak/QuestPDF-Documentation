@@ -746,7 +746,7 @@ export const featureTree: FeatureArea[] = [
             name: "Scale to fit",
             note: "shrink content until it fits",
             keywords: "ScaleToFit auto-size autofit",
-            link: "/api-reference/scale-to-fit"
+            link: "/api-reference/scale#scale-to-fit"
           },
           {
             name: "Flip",
@@ -767,10 +767,10 @@ export const featureTree: FeatureArea[] = [
         items: [
           { name: "Page break", keywords: "PageBreak new page next page force", link: "/api-reference/page-break" },
           {
-            name: "Prevent page break",
+            name: "Keep together",
             note: "moved to the next page rather than split",
-            keywords: "PreventPageBreak keep together orphan widow",
-            link: "/api-reference/prevent-page-break"
+            keywords: "KeepTogether PreventPageBreak prevent page break orphan widow",
+            link: "/api-reference/keep-together"
           },
           {
             name: "Ensure space",
@@ -780,9 +780,9 @@ export const featureTree: FeatureArea[] = [
           },
           {
             name: "Show entire",
-            note: "never split across pages",
+            note: "never split, an error if taller than a page",
             keywords: "ShowEntire keep together unbreakable whole",
-            link: "/api-reference/show-entire"
+            link: "/api-reference/keep-together#show-entire"
           },
           {
             name: "Stop paging",
@@ -803,16 +803,16 @@ export const featureTree: FeatureArea[] = [
             link: "/api-reference/repeat"
           },
           {
-            name: "Show once",
+            name: "Show only first occurrence",
             note: "on the first page only",
-            keywords: "ShowOnce",
-            link: "/api-reference/show-once"
+            keywords: "ShowOnce Show once",
+            link: "/api-reference/show-only-first-occurrence"
           },
           {
-            name: "Skip once",
+            name: "Skip first occurrence",
             note: "on every page but the first",
-            keywords: "SkipOnce from the second page",
-            link: "/api-reference/skip-once"
+            keywords: "SkipOnce Skip once from the second page continued",
+            link: "/api-reference/skip-first-occurrence"
           },
           {
             name: "Show if",

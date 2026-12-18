@@ -5,37 +5,42 @@ outline: false
 
 # Stop paging
 
-Renders the element exclusively on the first page. 
-Any portion of the element that doesn't fit is omitted.
+Renders the content only on the first page where it appears. Any part that does not fit is omitted.
+Use it when the beginning is enough, for example in a preview of a long list.
 
-::: tip
-If your goal is to limit the content to a specific area, please consider using other approaches: [Text Clamp Lines](/api-reference/text/paragraph-style.md#clamp-line-with-ellipsis) and [Scale to Fit](/api-reference/scale-to-fit.md).
-:::
 
 ## Example
 
-```csharp{6}
-const string bookDescription = "\"Master Modern C# Development\" is a comprehensive guide that takes you from the basics to advanced concepts in C# programming. Perfect for beginners and intermediate developers looking to enhance their skills with practical examples and real-world applications. Covering object-oriented programming, LINQ, asynchronous programming, and the latest .NET features, this book provides step-by-step explanations to help you write clean, efficient, and scalable code. Whether you're building desktop, web, or cloud applications, this resource equips you with the knowledge and best practices to become a confident C# developer.";
+Call `StopPaging` before any element. To limit it to a smaller area, set a [height](/api-reference/width#height) first.
 
-container
-    .Width(400)
-    .Height(300)
-    .StopPaging()
-    .Decoration(decoration =>
-    {
-        decoration.Before().Text("Book description:").Bold();
-        decoration.Content().Text(bookDescription);
-    });
-```
+In the example below, the last three products do not fit on the first page, so they are left out.
 
-### Without StopPaging
+<<< @/snippets/stop-paging/example.cs{8}
 
-<object data="/api-reference/stop-paging-disabled.pdf" type="application/pdf" class="pdf-viewer" style="height: 700px">
-  <p>Unable to display PDF file. <a href="/api-reference/stop-paging-disabled.pdf">Download</a> instead.</p>
-</object>
+#### Without StopPaging
 
-### With StopPaging
+<div class="sheets">
 
-<object data="/api-reference/stop-paging-enabled.pdf" type="application/pdf" class="pdf-viewer" style="height: 700px">
-  <p>Unable to display PDF file. <a href="/api-reference/stop-paging-enabled.pdf">Download</a> instead.</p>
-</object>
+![The first page: Chapter 1 and a list with products 1 to 12.](/api-reference/stop-paging-without-0.webp){.example}
+![The second page: products 13 to 15, and Chapter 2 below them.](/api-reference/stop-paging-without-1.webp){.example}
+
+</div>
+
+#### With StopPaging
+
+<div class="sheets">
+
+![The first page: Chapter 1 and a list with products 1 to 12.](/api-reference/stop-paging-0.webp){.example}
+![The second page: Chapter 2 at the top, without the remaining products.](/api-reference/stop-paging-1.webp){.example}
+
+</div>
+
+::: warning
+The omitted part disappears without any error.
+If not even the beginning fits in the space left, nothing is displayed at all.
+:::
+
+::: tip
+To shorten a text to a given number of lines, use [ClampLines](/api-reference/text/paragraph-style#clamp-line-with-ellipsis).
+To make the whole content fit, use [ScaleToFit](/api-reference/scale#scale-to-fit).
+:::

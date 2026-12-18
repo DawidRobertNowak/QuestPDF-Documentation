@@ -341,3 +341,60 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
     border-right: none;
     padding: 8px 0;
 }
+
+/* no separator line between a table and the next heading: right under the table border it looks like a broken row.
+   The space stays the same */
+.vp-doc table + h2 {
+    border-top-color: transparent;
+}
+
+/* two-column tables placed directly under a subheading (e.g. Horizontal and Vertical on the Alignment page) take the
+   full width, so the tables of neighbouring groups line up */
+.vp-doc._api-reference_padding table td:last-child,
+.vp-doc h3 + table td:nth-child(2):last-child {
+    width: 100%;
+}
+
+/* trial (Padding page only): an extra first column with an icon that shows which sides get the space: blue is the
+   padding, grey is the content. The column exists only here, so the markdown table (also read by AI agents) stays the
+   same. The rules below follow the order of the rows in padding.md */
+.vp-doc._api-reference_padding table {
+    --side-blue: #0288d1;
+    --side-grey: #eeeeee;
+}
+
+.dark .vp-doc._api-reference_padding table {
+    --side-blue: #039be5;
+    --side-grey: #c8ced6;
+}
+
+.vp-doc._api-reference_padding table tr::before {
+    content: "";
+    display: table-cell;
+    box-sizing: border-box;
+    width: 62px;
+    min-width: 62px;
+    border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc._api-reference_padding table thead tr::before { background-color: var(--doc-pane); }
+
+.vp-doc._api-reference_padding table tbody tr::before {
+    --t: 1px; --r: 1px; --b: 1px; --l: 1px;
+    background-image: linear-gradient(var(--side-grey), var(--side-grey)), linear-gradient(var(--side-blue), var(--side-blue));
+    background-repeat: no-repeat;
+    background-size: calc(34px - var(--l) - var(--r)) calc(24px - var(--t) - var(--b)), 34px 24px;
+    background-position: calc(50% + (var(--l) - var(--r)) / 2) calc(50% + (var(--t) - var(--b)) / 2), center;
+}
+
+.vp-doc._api-reference_padding table tbody tr:nth-child(1)::before { --t: 6px; --r: 6px; --b: 6px; --l: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(2)::before { --l: 6px; --r: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(3)::before { --t: 6px; --b: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(4)::before { --t: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(5)::before { --b: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(6)::before { --l: 6px; }
+.vp-doc._api-reference_padding table tbody tr:nth-child(7)::before { --r: 6px; }
+
+@media (max-width: 640px) {
+    .vp-doc._api-reference_padding table tr::before { width: 46px; min-width: 46px; }
+}

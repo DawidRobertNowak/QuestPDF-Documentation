@@ -15,15 +15,13 @@ Multi-column layouts require significant computational resources, which may impa
 
 ## Example
 
-**The Content() method** provides access to the container where your primary content will be distributed across multiple columns.
-This container serves as the main content area for your multi-column layout and supports all available layout elements.
+**The Content() method** provides a container for everything that should be distributed across the columns.
+It supports all available layout elements.
 
-**The Columns() method** defines the number of vertical columns in your layout. 
-This setting establishes the basic structure of the grid layout.
+**The Columns() method** defines how many columns the layout has.
 
-**The Spacing() method** configures the horizontal space between adjacent columns. 
-This setting affects the visual presentation of your column arrangement. 
-Positive values increase separation between columns, while negative values may cause overlap (though this is rarely desirable).
+**The Spacing() method** configures the horizontal space between adjacent columns.
+A negative value may cause them to overlap, which is rarely desirable.
 
 <<< @/snippets/multi-column/example.cs
 
@@ -51,8 +49,7 @@ It supports all available layout elements.
 
 ## Balance height
 
-The BalanceHeight() method controls how content is distributed across columns. 
-This feature helps create a more aesthetically pleasing and professional layout by ensuring columns have similar heights.
+The BalanceHeight() method controls how content is distributed across columns.
 
 <<< @/snippets/multi-column/balance-height-with-example.cs{4}
 

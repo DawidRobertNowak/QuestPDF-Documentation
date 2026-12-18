@@ -8,7 +8,7 @@ container
             .Height(150)
             .Border(1, Colors.LightBlue.Darken3)
             .AspectRatio(2f, AspectRatioOption.Contain)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("2:1");
 
         row.AutoItem()
@@ -16,6 +16,6 @@ container
             .Height(150)
             .Border(1, Colors.LightBlue.Darken3)
             .AspectRatio(1f / 2f, AspectRatioOption.Contain)
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .Text("1:2");
     });

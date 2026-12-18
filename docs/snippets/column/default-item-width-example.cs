@@ -16,7 +16,7 @@ container
             .Text("The longest text in the column");
         
         static IContainer Label(IContainer container) => container
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .CornerRadius(15)
             .Padding(15);
     });

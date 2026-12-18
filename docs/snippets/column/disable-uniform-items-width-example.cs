@@ -17,7 +17,7 @@ container
         
         static IContainer Label(IContainer container) => container
             .ShrinkHorizontal()
-            .Background(Colors.Grey.Lighten3)
+            .Background(Colors.Grey.Lighten2)
             .CornerRadius(15)
             .Padding(15);
     });

@@ -5,22 +5,18 @@ outline: false
 
 # Row
 
-Draws a collection of elements horizontally.
+The Row element arranges content horizontally, placing items side by side.
 
-It supports paging functionality, allowing content to flow naturally across multiple pages when needed.
-When required, child items are split across pages, ensuring that the content is not cut off.
+It supports paging: when needed, child items are split between pages, so the content is not cut off.
 
 
 ## Item Types
 
-For a row element with a width of 100 points that has three items (a flex item of weight 1, a flex item of weight 5, and a fixed item of 10 points),
-the items will occupy sizes of 15 points, 75 points, and 10 points respectively.
-
-| Method        | Description                                                                                                                                                                                                                                                                                                        |
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **FixedItem** | Adds a new item to the row element with a specified constant size.                                                                                                                                                                                                                                                 |
-| **FlexItem**  | Adds a new item to the row element. This item occupies space proportionally to other flex items.                                                                                                                                                                                                                   |
-| **AutoItem**  | Adds a new item to the row element. It requests as much horizontal space as its content requires. **Warning**: It doesn't adjust its size based on other items and may frequently result in layout exceptions. It is recommended to use this API in conjunction with the [MaxWidth](/api-reference/width.md) element. |
+| Method        | Width in the row                                                                                                                                                                                                           |
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **FixedItem** | Exactly the specified size.                                                                                                                                                                                                |
+| **FlexItem**  | A share of the remaining space, proportional to its weight.                                                                                                                                                                |
+| **AutoItem**  | As much as the content needs. **Warning**: Other items are not taken into account, which may frequently result in layout exceptions. It is recommended to combine it with the [MaxWidth](/api-reference/width.md) element. |
 
 FixedItem takes its size in points. To use other units, convert the value with the `Mm`, `Cm` or `Inch` methods:
 
@@ -42,8 +38,8 @@ row.FixedItem(5.Cm());
 
 ## Basic usage
 
-The Row element uses a lambda function to define its content.
-Inside the lambda, you can add multiple items using the `FixedItem`, `FlexItem` and `AutoItem` methods.
+To build a Row, add items with the `FixedItem`, `FlexItem` and `AutoItem` methods.
+In the example below, the first one has a fixed width, and the other two share the remaining space: the last gets twice as much.
 
 <<< @/snippets/row/simple-example.cs{3,5,10,15}
 
@@ -71,7 +67,7 @@ row.Spacing(5.Mm());
 
 ## Custom spacing
 
-You can adjust the spacing between items individually by adding an empty FixedItem with a specific width.
+To adjust a single gap, add an empty FixedItem with a specific width.
 
 <<< @/snippets/row/custom-spacing-example.cs{6,8,10}
 
@@ -80,8 +76,8 @@ You can adjust the spacing between items individually by adding an empty FixedIt
 
 ## Uniform item height
 
-By default, all items in a Row match the height of the tallest item. 
-This ensures consistent visual alignment, but sometimes it can result in unwanted visual stretching.
+By default, all items in a Row match the height of the tallest one. 
+This ensures consistent alignment, but sometimes it can result in unwanted stretching.
 
 To disable this behavior, use the `ShrinkVertical` API:
 

@@ -1,17 +1,17 @@
 # Extend and shrink
 
-These elements control how much of the available space their content takes: `Extend` makes it fill the available space, `Shrink` makes it take only the space it needs.
-This matters where a parent decides the size of its items: a column stretches its items to its full width but gives each item only the height of its content, while a row stretches its items to its full height.
+These elements control how much space their content takes: `Extend` fills everything available, `Shrink` uses only what is needed.
+This matters where a parent decides the size of its items: a column stretches them to the full width, and a row to the full height.
 
-| Method               | Description                                                                              |
-|----------------------|------------------------------------------------------------------------------------------|
-| **Extend**           | Forces its content to occupy entire available space, maximizing both width and height.   |
-| **ExtendVertical**   | Forces its content to occupy entire available vertical space, maximizing height usage.   |
-| **ExtendHorizontal** | Expands its content to occupy entire available horizontal space, maximizing width usage. |
-|                      |                                                                                          |
-| **Shrink**           | Shrinks both vertically and horizontally.                                                |
-| **ShrinkVertical**   | Minimizes content height to the minimum, optimizing vertical space.                      |
-| **ShrinkHorizontal** | Minimizes content width to the minimum, optimizing horizontal space.                     |
+| Method               | Applies to       |
+|----------------------|------------------|
+| **Extend**           | Width and height |
+| **ExtendVertical**   | Height           |
+| **ExtendHorizontal** | Width            |
+|                      |                  |
+| **Shrink**           | Width and height |
+| **ShrinkVertical**   | Height           |
+| **ShrinkHorizontal** | Width            |
 
 
 ## Extend
@@ -42,8 +42,8 @@ In the example below, the notes box reaches the bottom of the page.
 
 ## Shrink
 
-In a row, each item takes the full height of the row.
-`ShrinkVertical` gives an item only the height its content needs, whatever that content is.
+In a row, each item takes the full height.
+`ShrinkVertical` gives an item only the height it needs, whatever its content is.
 In the example below, the status label stays as high as its text.
 
 <<< @/snippets/shrink/example.cs{10}

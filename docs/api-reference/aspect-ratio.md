@@ -5,13 +5,12 @@ outline: false
 
 # Aspect ratio
 
-Constrains its content to maintain a given width-to-height ratio.
-The ratio is the width divided by the height.
+Constrains its content to a given aspect ratio: the width divided by the height.
 
-Specify the ratio either as a number or as a division of two numbers:
+Specify the ratio either as a single number or as a division:
 
 ```csharp
-.AspectRatio(0.5f)      // a number
+.AspectRatio(1.5f)      // a number
 .AspectRatio(16f / 9f)  // a division of floating-point numbers
 ```
 
@@ -20,7 +19,8 @@ Note the `f` suffix: without it, `16 / 9` is an integer division equal to `1`.
 
 ## Example
 
-By default, the content takes the full available width and its height follows from the ratio, so the three row items below have the same width but different heights.
+By default, the content takes the full available width, and the ratio determines its height.
+The three row items below are equally wide but differ in height.
 
 <<< @/snippets/aspect-ratio/example.cs{7,12,17}
 
@@ -42,8 +42,8 @@ The second argument decides how the content fills the available space:
 
 ## Fitting into a fixed area
 
-The following example places content of two different ratios in two square frames, 150 points on each side.
-With the `Contain` option, the 2:1 content fills the width of its frame, while the 1:2 content fills the height.
+The following example places content of two different ratios in square frames, 150 points on each side.
+With the `Contain` option, the 2:1 content fills the width of its frame, while the 1:2 one fills the height.
 The content is placed in the top-left corner of the available space. To center it, use `AlignCenter` and `AlignMiddle`.
 
 <<< @/snippets/aspect-ratio/contain-example.cs{10,18}

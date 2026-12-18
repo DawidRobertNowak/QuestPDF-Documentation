@@ -7,14 +7,13 @@ outline: false
 
 The Column element arranges content vertically, stacking items one below another. 
 
-It supports paging functionality, allowing content to flow naturally across multiple pages when needed.
-When required, child items are split across pages, ensuring that the content is not cut off.
+It supports paging: when needed, child items are split between pages, so the content is not cut off.
 
 
 ## Basic usage
 
-The Column element uses a lambda function to define its content. 
-Inside the lambda, you can add multiple items using the `Item` method.
+To build a Column, add items with the `Item` method.
+In the example below, three of them, each with a different height, are stacked from top to bottom.
 
 <<< @/snippets/column/simple-example.cs{2-7}
 
@@ -48,7 +47,7 @@ column.Spacing(5.Mm());
 
 ## Custom spacing
 
-You can adjust the spacing between items individually by adding an empty item with a specific height.
+To adjust a single gap, add an empty item with a specific height.
 
 <<< @/snippets/column/custom-spacing-example.cs{5,7,9}
 
@@ -57,8 +56,8 @@ You can adjust the spacing between items individually by adding an empty item wi
 
 ## Uniform item width
 
-By default, every item in a Column takes the full width available to the column.
-This ensures consistent visual alignment, but sometimes it can result in unwanted visual stretching.
+By default, every item takes the full width of the Column.
+This ensures consistent alignment, but sometimes it can result in unwanted stretching.
 
 To disable this behavior, use the `ShrinkHorizontal` API:
 

@@ -1,5 +1,5 @@
 container
-    .Background(Colors.Grey.Lighten3)
+    .Background(Colors.Grey.Lighten2)
     .Padding(25)
     .Border(1)
     .Background(Colors.White)

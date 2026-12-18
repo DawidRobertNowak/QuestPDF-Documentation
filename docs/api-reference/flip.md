@@ -5,31 +5,21 @@ outline: false
 
 # Flip
 
-| Method             | Description                                                                                                                                                    |
-|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **FlipHorizontal** | Flips its content to create a mirror image along the Y axis, swapping elements from left to right. Elements on the left will appear on the right.              |
-| **FlipVertical**   | Flips its content to create a mirror image along the X axis, moving elements from the top to the bottom. Elements at the top will be positioned at the bottom. |
-| **FlipOver**       | Creates a mirror image of its content across both axes. Elements originally in the top-left corner will be positioned in the bottom-right corner.              |
+Flips its content to create a mirror image of the same size.
+
+| Method             | What is swapped                            |
+|--------------------|--------------------------------------------|
+| **FlipHorizontal** | The left side with the right               |
+| **FlipVertical**   | The top with the bottom                    |
+| **FlipOver**       | Both: left with right, and top with bottom |
 
 
 ## Example
 
-```csharp{12}
-container.Column(column =>
-{
-    column.Spacing(15);
+Flipping also changes the position of the content, so text aligned to the left moves to the right side.
 
-    column.Item()
-        .Text("Read the message below by putting a mirror on the right side of the screen.");
-    
-    column.Item()
-        .AlignLeft()
-        .Background(Colors.Red.Lighten5)
-        .Padding(10)
-        .FlipHorizontal()
-        .Text("This is a secret message.")
-        .FontColor(Colors.Red.Darken2);
-});
-```
+In the example below, the first box shows the original text. The next ones are flipped horizontally, vertically and in both directions.
 
-![example](/api-reference/flip.webp)
+<<< @/snippets/flip/example.cs{13,19,25}
+
+![Four grey boxes with the text 'Sample text', one below another: the original, mirrored from left to right, mirrored from top to bottom, and mirrored in both directions.](/api-reference/flip.webp){.example}
