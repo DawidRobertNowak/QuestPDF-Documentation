@@ -1,78 +1,42 @@
+---
+outline: false
+---
+
+
 # Section
 
-A **Section** defines a named fragment of a document that can span multiple pages. 
-It is useful for creating table of contents and document navigation.
+A **Section** is a named part of the document, which can span multiple pages.
+A **SectionLink** creates a clickable area that takes the reader to its beginning.
 
-A **SectionLink** creates a clickable area that allows users to navigate to a designated section. 
-This enhances document usability by enabling quick access to relevant content.
-
-It is also possible to display page numbers for each section, which is particularly useful when generating tables of contents or cross-referencing sections.
+It is also possible to [display page numbers](/api-reference/text/page-numbers.md#section-related) for each section, which is particularly useful when generating tables of contents or cross-referencing sections.
 
 
-### Example
+## Example
 
-```csharp{32,38,48}
-Document
-    .Create(document =>
-    {
-        document.Page(page =>
-        {
-            page.Size(PageSizes.A5.Landscape());
-            page.DefaultTextStyle(x => x.FontSize(20));
-            page.Margin(25);
+Use the same name in both methods: `Section` marks the target, and `SectionLink` leads to it.
 
-            page.Content()
-                .Column(column =>
-                {
-                    var terms = new[]
-                    {
-                        ("Bit", "The smallest unit of data in computing, representing either a 0 or a 1. Multiple bits are combined to form bytes, which are used to store larger data values."),
-                        ("Byte", "A unit of digital information that consists of 8 bits. A byte is commonly used to store a single character of text, such as a letter or a number, in computer memory."),
-                        ("Binary", "A number system that uses only two digits, 0 and 1, which are the fundamental building blocks of computer operations. Computers process and store all data in binary format, including text, images, and instructions."),
-                        ("Array", "A data structure that stores a fixed-size sequence of elements, all of the same type, in a contiguous block of memory. Arrays allow quick access to elements using an index and are commonly used to manage collections of data.")
-                    };
+In the example below, the first page lists all terms. Clicking one of them opens its definition.
 
-                    // title
-                    column.Item().Extend().AlignMiddle().AlignCenter().Text("Programming Glossary").FontSize(32).Bold();
-                    column.Item().PageBreak();
-                    
-                    // table of contents
-                    column.Item().PaddingBottom(25).Text("Table of Contents").FontSize(24).Bold().Underline();
-                    
-                    foreach (var term in terms)
-                    {
-                        column.Item()
-                            .PaddingBottom(10)
-                            .SectionLink($"term-{term}")
-                            .Text(text =>
-                            {
-                                text.Span("Term ");
-                                text.Span(term.Item1).Bold();
-                                text.Span(" on page ");
-                                text.BeginPageNumberOfSection($"term-{term}");
-                            });
-                    }
-                    
-                    // content
-                    foreach (var term in terms)
-                    {
-                        column.Item().PageBreak();
-                        
-                        column.Item()
-                            .Section($"term-{term}")
-                            .Text(text =>
-                            {
-                                text.Span(term.Item1).Bold().FontColor(Colors.Blue.Darken2);
-                                text.Span(" - ");
-                                text.Span(term.Item2);
-                            });
-                    }
-                });
-        });
-    })
-    .GeneratePdf("sections.pdf");
-```
+<<< @/snippets/section/example.cs{28,38}
 
-<object data="/api-reference/sections.pdf" type="application/pdf" class="pdf-viewer">
-  <p>Unable to display PDF file. <a href="/api-reference/sections.pdf">Download</a> instead.</p>
+<object data="/api-reference/section.pdf#toolbar=0&navpanes=0" type="application/pdf" class="pdf-viewer">
+
+![The first page, titled 'Glossary', with three blue, underlined links: Array, Bit and Byte.](/api-reference/section-0.webp){.example}
+
+<a href="/api-reference/section.pdf">Open the PDF file</a>
+
 </object>
+
+::: warning
+When no section has the given name, for example because of a typo, the link leads nowhere and no exception is thrown. When two sections share a name, it may open the wrong one.
+:::
+
+
+## Inside text
+
+The `Text` element has its own `SectionLink` method, which turns selected words into a link. The first argument is the displayed text, and the second is the section name:
+
+```csharp
+text.Span("This value is stored in a single ");
+text.SectionLink("byte", "Byte").Underline();
+```

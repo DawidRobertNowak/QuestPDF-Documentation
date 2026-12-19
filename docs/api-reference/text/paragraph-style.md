@@ -1,109 +1,74 @@
+---
+outline: false
+---
+
+
 # Paragraph Style
+
+Controls how blocks of text are arranged: their alignment, spacing, indentation and line limit.
+
+Unlike [text style](/api-reference/text/text-style.md), which can be different for each span, these settings always cover the entire `Text` element.
+
 
 ## Text Alignment
 
 Determines how text is positioned horizontally within its container.
 
-```csharp{3,10}
+The method can be called directly on the text:
+
+```csharp
 container
     .Text("Sample text")
     .AlignCenter();
-    
-// or
-
-container
-    .Text(text => 
-    {
-        text.AlignCenter();
-        text.Span(Placeholders.Paragraph());
-    });
 ```
+
+When the content consists of spans, call it anywhere inside the handler. It affects all of them:
+
+<<< @/snippets/paragraph-style/alignment-with-spans.cs
+
+![Two centered lines of text: 'Centering applies to both spans,' in regular weight and the shorter 'bold only to this one.' in bold.](/api-reference/text-paragraph-alignment-spans.webp){.example}
 
 Available alignment options:
 
-| Alignment Type  | Description                                                                                                                                                                                                                    |
-|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **AlignLeft**   | Aligns text horizontally to the left side.                                                                                                                                                                                     |
-| **AlignCenter** | Aligns text horizontally to the center, ensuring equal space on both left and right sides.                                                                                                                                     |
-| **AlignRight**  | Aligns content horizontally to the right side.                                                                                                                                                                                 |
-| **AlignStart**  | Aligns the text horizontally to the start of the container. <br><br> This method sets the horizontal alignment of the text to the start (left for left-to-right languages, right for right-to-left languages).                 |
-| **AlignEnd**    | Aligns the text horizontally to the end of the container. <br><br> This method sets the horizontal alignment of the text to the end (right for left-to-right languages, left for right-to-left languages).                     |
-| **Justify**     | Justifies the text within its container. This method sets the horizontal alignment of the text to be justified, meaning it aligns along both the left and right margins, creating a clean, block-like appearance for the text. |
+| Method          | Position of the lines                                                                                 |
+|-----------------|-------------------------------------------------------------------------------------------------------|
+| **AlignLeft**   | On the left side.                                                                                     |
+| **AlignCenter** | In the center, with equal space on both sides.                                                        |
+| **AlignRight**  | On the right side.                                                                                    |
+| **AlignStart**  | On the left for left-to-right languages, on the right for right-to-left ones. This is the default.    |
+| **AlignEnd**    | On the right for left-to-right languages, on the left for right-to-left ones.                         |
+| **Justify**     | Along both sides. The spaces between words are widened, except in the last line of each paragraph.    |
 
-Example:
+The library does not detect the language on its own. For right-to-left text, set the [content direction](/api-reference/content-direction.md).
 
-```csharp{8,13,18,23}
-.Column(column =>
-{
-    column.Spacing(20);
-    
-    column.Item()
-        .Element(CellStyle)
-        .Text("This is an example of left-aligned text, showcasing how the text starts from the left margin and continues naturally across the container.")
-        .AlignLeft();
+<<< @/snippets/paragraph-style/text-alignment.cs{10,17,23,30}
 
-    column.Item()
-        .Element(CellStyle)
-        .Text("This text is centered within its container, creating a balanced look, especially for titles or headers.")
-        .AlignCenter();
+![Four grey boxes with text: aligned to the left, centered, aligned to the right, and justified, where every line except the last reaches both edges.](/api-reference/text-paragraph-alignment.webp){.example}
 
-    column.Item()
-        .Element(CellStyle)
-        .Text("This example demonstrates right-aligned text, often used for dates, numbers, or aligning text to the right margin.")
-        .AlignRight();
-
-    column.Item()
-        .Element(CellStyle)
-        .Text("Justified text adjusts the spacing between words so that both the left and right edges of the text block are aligned, creating a clean, newspaper-like look.")
-        .Justify();
-
-    static IContainer CellStyle(IContainer container) 
-        => container.Background(Colors.Grey.Lighten3).Padding(10);
-});
-```
-
-![example](/api-reference/text-paragraph-alignment.webp)
+An [alignment](/api-reference/alignment.md) applied to the container, for example `.AlignCenter().Text("...")`, has the same effect only when `Text` directly follows it. Otherwise, the text moves as one block, and its lines stay aligned to the start.
 
 
 ## Default Text Style
 
-Applies a consistent style for the whole content within the Text element.
+Applies a consistent style for the whole content within the Text element. Individual spans can override it.
 
-```csharp{3}
-.Text(text =>
-{
-    text.DefaultTextStyle(x => x.Light().LetterSpacing(-0.1f).WordSpacing(0.1f));
+This method is available only inside the handler.
 
-    text.Span("Changing typography settings helps creating ");
-    text.Span("significant").LetterSpacing(0.2f).Black().BackgroundColor(Colors.Grey.Lighten2);
-    text.Span(" visual contrast.");
-});
-```
+<<< @/snippets/paragraph-style/default-text-style.cs{3-6}
 
-![example](/api-reference/text-paragraph-default-style.webp)
+![A sentence in a thin, tightly spaced font with one word, 'significant', in a very bold, widely spaced font on a grey background.](/api-reference/text-paragraph-default-style.webp){.example}
 
 
 ## Paragraph Spacing
 
-Adjusts the vertical gap between successive paragraphs (separated by line breaks),
-helping to visually separate blocks of text for improved readability.
+Adjusts the vertical gap between successive paragraphs for improved readability.
+A new paragraph starts after each line break, created with the `Line` method or the `\n` character.
 
-```csharp{3,10}
-container
-    .Text(Placeholders.Paragraphs())
-    .ParagraphFirstLineIndentation(40);
+<<< @/snippets/paragraph-style/spacing.cs{3}
 
-// or
+![Three paragraphs with a small vertical gap between them.](/api-reference/text-paragraph-spacing.webp){.example}
 
-container
-    .Text(text => 
-    {
-        text.ParagraphSpacing(20);
-        text.Span(Placeholders.Paragraphs());
-    });
-```
-
-![example](/api-reference/text-paragraph-spacing.webp)
+<!--@include: ../tip-unit.md-->
 
 
 ## First Line Indentation
@@ -111,66 +76,27 @@ container
 Specifies the horizontal offset of the first line in a paragraph.
 Commonly used to visually separate paragraphs in a block of text.
 
-```csharp{3,10}
-container
-    .Text(Placeholders.Paragraphs())
-    .ParagraphFirstLineIndentation(40);
+<<< @/snippets/paragraph-style/first-line-indentation.cs{3}
 
-// or
-
-container
-    .Text(text => 
-    {
-        text.ParagraphFirstLineIndentation(20);
-        text.Span(Placeholders.Paragraphs());
-    });
-```
-
-![example](/api-reference/text-paragraph-first-line-indentation.webp)
+![Three paragraphs without gaps between them; the first line of each one is moved to the right.](/api-reference/text-paragraph-first-line-indentation.webp){.example}
 
 
 ## Clamp Line With Ellipsis
 
-Limits the number of visible lines in a paragraph, truncating overflow text with an ellipsis or by hiding it to maintain layout consistency.
+Limits the number of visible lines, truncating overflow text with an ellipsis to maintain layout consistency. It applies to the entire `Text` element, not to each paragraph separately.
 
-```csharp{17,25}
-container
-    .Column(column =>
-    {
-        column.Spacing(10);
-    
-        var paragraph = Placeholders.Paragraph();
-    
-        column.Item()
-            .Background(Colors.Grey.Lighten3)
-            .Padding(5)
-            .Text(paragraph);
-        
-        column.Item()
-            .Background(Colors.Grey.Lighten3)
-            .Padding(5)
-            .Text(paragraph)
-            .ClampLines(3);
-    });
+In the example below, the same text is shown twice: in full and shortened.
 
-// or
+<<< @/snippets/paragraph-style/clamp-lines.cs{14}
 
-container
-    .Text(text => 
-    {
-        text.ClampLines(3);
-        text.Span(Placeholders.Paragraphs());
-    });
-```
-
-![example](/api-reference/text-paragraph-clamp-lines.webp)
+![Two grey boxes: the first contains the full text, the second only its first three lines, ending with an ellipsis.](/api-reference/text-paragraph-clamp-lines.webp){.example}
 
 It is also possible to customize the ellipsis:
 
-```csharp{3}
-container
-    .Text(Placeholders.Paragraph())
-    .ClampLines(3, " [...]");
-```
+<<< @/snippets/paragraph-style/clamp-lines-with-custom-ellipsis.cs{3}
 
-![example](/api-reference/text-paragraph-clamp-lines-custom-ellipsis.webp)
+![Three lines of text, the last one ending with three dots in square brackets.](/api-reference/text-paragraph-clamp-lines-custom-ellipsis.webp){.example}
+
+::: warning
+Each gap added by `ParagraphSpacing` uses up one line of the limit, so less text is visible than expected.
+:::

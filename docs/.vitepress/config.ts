@@ -302,7 +302,6 @@ export default defineConfig<ThemeConfig>({
                         items: [
                             { text: 'Text style', link: '/api-reference/text/text-style' },
                             { text: 'Paragraph style', link: '/api-reference/text/paragraph-style' },
-                            { text: 'Style inheritance', link: '/api-reference/text/style-inheritance' },
                             { text: 'Default text style', link: '/api-reference/default-text-style' },
                         ]
                     },

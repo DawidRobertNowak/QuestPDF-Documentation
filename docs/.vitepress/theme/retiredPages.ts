@@ -17,7 +17,8 @@ const retiredPages: Record<string, string> = {
   "/api-reference/prevent-page-break": "/api-reference/keep-together.html",
   "/api-reference/show-entire": "/api-reference/keep-together.html#show-entire",
   "/api-reference/show-once": "/api-reference/show-only-first-occurrence.html",
-  "/api-reference/skip-once": "/api-reference/skip-first-occurrence.html"
+  "/api-reference/skip-once": "/api-reference/skip-first-occurrence.html",
+  "/api-reference/text/style-inheritance": "/api-reference/default-text-style.html"
 };
 
 const replacementOf = (href: string) => retiredPages[new URL(href, location.origin).pathname.replace(/\.html$/, "")];

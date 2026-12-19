@@ -847,7 +847,7 @@ export const featureTree: FeatureArea[] = [
           {
             name: "Hyperlinks in text",
             keywords: "Hyperlink link url web clickable",
-            link: "/api-reference/text/basics#hyperlinks"
+            link: "/api-reference/hyperlink#inside-text"
           },
           {
             name: "Page numbers",
@@ -993,14 +993,9 @@ export const featureTree: FeatureArea[] = [
             ]
           },
           {
-            name: "Style inheritance",
-            keywords: "DefaultTextStyle cascade inherit parent override nested",
-            link: "/api-reference/text/style-inheritance"
-          },
-          {
             name: "Default text style",
             note: "one text style for everything inside",
-            keywords: "DefaultTextStyle TextStyle global shared",
+            keywords: "DefaultTextStyle TextStyle global shared style inheritance cascade inherit parent override nested",
             link: "/api-reference/default-text-style"
           }
         ]

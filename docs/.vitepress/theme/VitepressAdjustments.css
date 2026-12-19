@@ -143,6 +143,49 @@ html.dark .VPDoc img.example {
     padding: 16px 20px;
 }
 
+/* a clickable one-page PDF that looks like an example image. The browser's viewer leaves a few dark pixels around
+   the page, so the frame is clipped to the page itself; its aspect-ratio is the size of that page.
+   The extra height below the page is hidden too and keeps the viewer from adding a scrollbar. */
+.pdf-sample {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: 16px 0;
+
+    box-shadow: 0 13px 27px -5px rgb(50 50 93 / 15%), 0 8px 16px -8px rgb(0 0 0 / 10%), 0 -6px 16px -6px rgb(0 0 0 / 5%);
+    border-radius: 8px;
+}
+
+.pdf-sample > object {
+    position: absolute;
+    top: -4px;
+    left: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 40px);
+}
+
+html:not(.dark) .pdf-sample {
+    border: 1px solid #888;
+}
+
+html.dark .pdf-sample {
+    opacity: 0.85;
+}
+
+/* shown only when the browser has no PDF viewer: the same page as an image that opens the file */
+.VPDoc .pdf-sample p {
+    margin: 4px 6px;
+}
+
+.VPDoc .pdf-sample img.example {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    opacity: 1;
+}
+
 html.dark .light-only {
     display: none !important;
 }

@@ -125,7 +125,7 @@ document.Page(page =>
 
 You can apply a default text style to every text element within a page. 
 This is particularly helpful for setting consistent fonts, sizes, and colors across your document:
-[Learn more](/api-reference/text/style-inheritance.md)
+[Learn more](/api-reference/default-text-style.md)
 
 ```csharp
 document.Page(page =>

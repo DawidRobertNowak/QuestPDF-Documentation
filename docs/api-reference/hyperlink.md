@@ -1,45 +1,52 @@
+---
+outline: false
+---
+
+
 # Hyperlink
 
-The Hyperlink element creates a clickable area that redirects the user to a designated webpage.
+Creates a clickable area that redirects the user to a webpage.
 
-### Content
 
-Hyperlink can span any content, including text, images, or other elements.
+## Content
 
-```csharp{10}
-.Column(column =>
-{
-    column.Spacing(25);
-    
-    column.Item()
-        .Text("Clicking the NuGet logo will redirect you to the NuGet website.");
+Hyperlink can span any content, including text, images or other elements.
 
-    column.Item()
-        .Width(150)
-        .Hyperlink("https://www.nuget.org/")
-        .Svg("Resources/nuget-logo.svg");
-});
-```
+<<< @/snippets/hyperlink/element-example.cs{10}
 
-<object data="/api-reference/hyperlink-element.pdf" type="application/pdf" class="pdf-viewer" style="height: 230px">
-  <p>Unable to display PDF file. <a href="/api-reference/hyperlink-element.pdf">Download</a> instead.</p>
+<div class="pdf-sample" style="aspect-ratio: 520 / 144.75">
+<object data="/api-reference/hyperlink-element.pdf#toolbar=0&navpanes=0" type="application/pdf">
+
+[![The text 'Click the logo to open the NuGet website.' with the NuGet logo below it.](/api-reference/hyperlink-element.webp){.example}](/api-reference/hyperlink-element.pdf)
+
 </object>
+</div>
+
+::: tip
+The clickable area covers all the available space, even when the content is smaller. To limit it, call `Width` or `AlignLeft` before `Hyperlink`.
+:::
 
 
-### Inside text
+## Inside text
 
-Hyperlinks can also be placed inside text elements.
+Hyperlinks can also be placed inside text elements. By default, they look like regular text, so give them a distinct style.
 
-```csharp{5}
-container
-    .Text(text =>
-    {
-        text.Span("Click ");
-        text.Hyperlink("here", "https://www.nuget.org/").Underline().FontColor(Colors.Blue.Darken2);
-        text.Span(" to visit the official NuGet website.");
-    });
-```
+<<< @/snippets/hyperlink/inside-text-example.cs{5-7}
 
-<object data="/api-reference/hyperlink-text.pdf" type="application/pdf" class="pdf-viewer" style="height: 135px">
-  <p>Unable to display PDF file. <a href="/api-reference/hyperlink-text.pdf">Download</a> instead.</p>
+<div class="pdf-sample" style="aspect-ratio: 520 / 74">
+<object data="/api-reference/hyperlink-text.pdf#toolbar=0&navpanes=0" type="application/pdf">
+
+[![The sentence 'To learn more, visit the QuestPDF website.' The last two words are blue and underlined.](/api-reference/hyperlink-text.webp){.example}](/api-reference/hyperlink-text.pdf)
+
 </object>
+</div>
+
+
+## Email and phone number
+
+The address does not have to be a webpage. Use the `mailto:` prefix for an email and `tel:` for a phone number:
+
+```csharp
+text.Hyperlink("Send an email", "mailto:contact@example.com");
+text.Hyperlink("Call us", "tel:+15550100100");
+```

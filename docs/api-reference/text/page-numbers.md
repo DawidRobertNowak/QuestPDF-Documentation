@@ -1,111 +1,66 @@
+---
+outline: false
+---
+
 # Page Numbers
+
 
 ## Document related
 
 The following methods allow you to inject page numbers into any text container.
 
-| Method                       | Description                                                                                                                                                                                      |
-|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **CurrentPageNumber**        | Appends text showing the current page number.                                                                                                                                                    |
-| **TotalPages**               | Appends text showing the total number of pages in the document.                                                                                                                                  |
+| Method                | What it displays                           |
+|-----------------------|--------------------------------------------|
+| **CurrentPageNumber** | The current page number.                   |
+| **TotalPages**        | The total number of pages in the document. |
 
-```csharp{13-18}
-Document.Create(document =>
-{
-    document.Page(page =>
-    {
-        page.Size(PageSizes.A5);
-        page.Margin(25);
+<<< @/snippets/text-basic/page-number.cs{5,7}
 
-        // content
-        
-        page.Footer()
-            .PaddingTop(25)
-            .AlignCenter()
-            .Text(text =>
-            {
-                text.CurrentPageNumber();
-                text.Span(" / ");
-                text.TotalPages();
-            });
-    });
-});
-```
+<div class="sheets">
 
-![example](/api-reference/text-page-number.webp)
+![The first page of a chapter with '1 / 2' at the bottom.](/api-reference/text-page-number-0.webp){.example}
+![The second page with the rest of the chapter and '2 / 2' at the bottom.](/api-reference/text-page-number-1.webp){.example}
+
+</div>
 
 
 ## Section related
 
-The following methods allow you to display page numbers relative to a specific section of the document.
+The following methods allow you to display page numbers relative to a specific [section](/api-reference/section.md) of the document.
 
-::: tip
-[Section](/api-reference/section.md) defines part of the document that can be further referenced by name, e.g. for page numbering or linking.
+For example, a chapter takes pages 5 to 8. The last column shows the results when the reader is on page 6.
+
+| Method                       | What it displays                  | Result |
+|------------------------------|-----------------------------------|--------|
+| **BeginPageNumberOfSection** | Where the section starts.         | 5      |
+| **EndPageNumberOfSection**   | Where the section ends.           | 8      |
+| **PageNumberWithinSection**  | Which page of the section it is.  | 2      |
+| **TotalPagesWithinSection**  | How many pages the section takes. | 4      |
+
+In the example below, the first page is a table of contents. Each chapter is a separate section, so the listed numbers stay correct when the text gets longer.
+
+<<< @/snippets/text-basic/page-number-of-section.cs{15,24}
+
+<div class="sheets">
+
+![A table of contents with three chapters: Introduction on page 2, Research on page 3 and Summary on page 4.](/api-reference/text-page-number-of-section-0.webp){.example}
+![The chapter 'Introduction' on the second page of four.](/api-reference/text-page-number-of-section-1.webp){.example}
+
+</div>
+
+::: warning
+When no section has the given name, for example because of a typo, the document shows the number 123 and no exception is thrown.
 :::
 
-#### Available methods
-
-| Method                       | Description                                                                                                                                                                                      |
-|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **BeginPageNumberOfSection** | Appends text showing the number of the first page of the specified <see cref="ElementExtensions.Section">Section</see>.                                                                          |
-| **EndPageNumberOfSection**   | Appends text showing the number of the last page of the specified <see cref="ElementExtensions.Section">Section</see>.                                                                           |
-| **PageNumberWithinSection**  | Appends text showing the page number relative to the beginning of the given <see cref="ElementExtensions.Section">Section</see>. For a section spanning pages 20 to 50, page 35 will show as 15. |
-| **TotalPagesWithinSection**  | Appends text showing the total number of pages within the given <see cref="ElementExtensions.Section">Section</see>. For a section spanning pages 20 to 50, the total is 30 pages.               |
-
-#### Example
-
-First, define a section somewhere in the document:
-
-```csharp{2}
-container
-    .Section("customSection")
-    // content of custom section
-```
-
-Then, refer to this location position in your list of contents:
-
-```csharp
-container
-    .Text(text =>
-    {
-        // page number where section begins
-        text.BeginPageNumberOfSection("customSection");
-        
-        // page number where section ends
-        text.EndPageNumberOfSection("customSection");
-        
-        // page number relative to section beginning
-        // at section beginning page, method returns 1
-        text.PageNumberWithinSection("customSection");
-        
-        // how many pages section takes
-        text.TotalPagesWithinSection("customSection");
-    });
-```
 
 ## Custom formatting
 
-It is possible to format page numbers to a specified format, e.g. with leading zeros or as Roman numerals.
+Page numbers can be formatted, e.g. with leading zeros or as Roman numerals.
 
-```csharp{4}
-container
-    .Text(text =>
-    {
-        text.CurrentPageNumber().Format(FormatWithLeadingZeros);
-    });
+<<< @/snippets/text-basic/page-number-format.cs{4}
 
-// helper function
-static string FormatWithLeadingZeros(int? pageNumber)
-{
-    const int expectedLength = 3;
-    pageNumber ??= 1;
-    return pageNumber.Value.ToString($"D{expectedLength}");
-}
-```
+![The text 'Page 001'.](/api-reference/text-page-number-format.webp){.example}
 
 ::: warning
-Please note that the formatting function accepts a nullable integer (int?). 
-QuestPDF employs a two-pass rendering algorithm, meaning that page numbers are only determined during the second pass. 
-During the first pass, your formatting method will receive null, indicating that the page number has not yet been determined. 
-Please ensure that any text you return matches the expected output length.
+The formatting function can receive `null` instead of a section-related number. QuestPDF processes the document twice, and during the first pass the position of a section may not be known yet. Return a text of the expected length in that case.
 :::

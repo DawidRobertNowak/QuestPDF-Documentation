@@ -1,79 +1,54 @@
+---
+outline: false
+---
+
 # Injecting custom content
 
-It is possible to inject custom content into the document, e.g. images.
+The `Element` method places an image, an icon or any other layout element between words.
 
-::: warning
-The element must fit within one line and cannot span multiple pages.
+::: danger
+The element must fit within one line and cannot span multiple pages. Otherwise, an exception is thrown.
 :::
 
 
 ## Image
 
-The most common use-case is to inject images into the text.
+Always set the `Height` or `Width` of the image. Without either of them, it is too large for the line.
 
-```csharp{4,7}
-.Text(text =>
-{
-    text.Span("A unit test can either ");
-    text.Element().PaddingBottom(-4).Height(24).Image("unit-test-completed-icon.png");
-    text.Span(" pass").FontColor(Colors.Green.Medium);
-    text.Span(" or ");
-    text.Element().PaddingBottom(-4).Height(24).Image("unit-test-failed-icon.png");
-    text.Span(" fail").FontColor(Colors.Red.Medium);
-    text.Span(".");
-});
-```
+In the example below, a negative bottom padding lowers the icons, so they line up with the letters.
 
-![example](/api-reference/text-inject-image.webp)
+<<< @/snippets/text-inject-content/inject-image.cs{5-8,13-16 csharp}
+
+![A sentence with a green check mark icon before the word 'pass' and a red cross icon before 'fail'.](/api-reference/text-inject-image.webp){.example}
 
 
 ## SVG
 
-Another common use-case is to inject SVG icons into the text.
+Vector icons work the same way and stay sharp at any zoom level:
 
-```csharp{4}
-.Text(text =>
-{
-    text.Span("To synchronize your email inbox, please click the ");
-    text.Element().PaddingBottom(-4).Height(24).Svg("mail-synchronize-icon.svg");
-    text.Span(" icon.");
-});
-```
+<<< @/snippets/text-inject-content/inject-svg.cs{5-8 csharp}
 
-![example](/api-reference/text-inject-svg.webp)
+![A two-line sentence with a mail synchronization icon before its last word.](/api-reference/text-inject-svg.webp){.example}
 
 
 ## Position
 
 The injected element can be positioned in relation to the text baseline or font edges.
 
-| **Enum Value**    | **Description**                                                                                                                                                                  |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **AboveBaseline** | Aligns the bottom edge of the injected element with the text baseline. The injected element sits on top of the baseline.                                                         |
-| **BelowBaseline** | Aligns the top edge of the injected element with the text baseline. The injected element hangs below the baseline.                                                               |
-| **Top**           | Aligns the top edge of the injected element with the top edge of the font. If the injected element is very tall, the extra space will hang from the top and extend downward.     |
-| **Bottom**        | Aligns the bottom edge of the injected element with the top edge of the font. If the injected element is very tall, the extra space will rise from the bottom and extend upward. |
-| **Middle**        | Aligns the middle of the injected element with the middle of the text. If the injected element is very tall, the extra space will grow equally from the top and bottom.          |
+| `TextInjectedElementAlignment` | Position of the element                             |
+|--------------------------------|-----------------------------------------------------|
+| **AboveBaseline** | Bottom edge on the baseline (default)               |
+| **BelowBaseline** | Top edge on the baseline                            |
+| **Top**           | Top edge aligned with the top of the font           |
+| **Bottom**        | Bottom edge aligned with the bottom of the font     |
+| **Middle**        | Center halfway between the top and bottom of the font |
 
-#### Example:
+The example below shows all of them:
 
-```csharp{5,11}
-.Text(text =>
-{
-    text.Span("This ");
+<<< @/snippets/text-inject-content/inject-position.cs{13 csharp}
 
-    text.Element(TextInjectedElementAlignment.AboveBaseline)
-        .Width(12).Height(12)
-        .Background(Colors.Green.Medium);
+![Five lines of text, each with a blue square at a different height: on the baseline, below it, at the top, at the bottom and in the middle.](/api-reference/text-inject-position.webp){.example}
 
-    text.Span(" element is positioned above the baseline, while this ");
-
-    text.Element(TextInjectedElementAlignment.BelowBaseline)
-        .Width(12).Height(12)
-        .Background(Colors.Blue.Medium);
-
-    text.Span(" element is positioned below the baseline.");
-});
-```
-
-![example](/api-reference/text-inject-position.webp)
+::: warning
+`Top`, `Bottom` and `Middle` ignore the font size and always assume 14 points. In much smaller or larger text, the element is not aligned correctly.
+:::

@@ -15,7 +15,7 @@ It supports paging: when needed, child items are split between pages, so the con
 | Method        | Width in the row                                                                                                                                                                                                           |
 |---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **FixedItem** | Exactly the specified size.                                                                                                                                                                                                |
-| **FlexItem**  | A share of the remaining space, proportional to its weight.                                                                                                                                                                |
+| **FlexItem**  | A share of the remaining space, proportional to its weight. The default weight is 1, so items of equal width need no value.                                                                                                |
 | **AutoItem**  | As much as the content needs. **Warning**: Other items are not taken into account, which may frequently result in layout exceptions. It is recommended to combine it with the [MaxWidth](/api-reference/width.md) element. |
 
 FixedItem takes its size in points. To use other units, convert the value with the `Mm`, `Cm` or `Inch` methods:
