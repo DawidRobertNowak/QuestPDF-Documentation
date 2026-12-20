@@ -8,6 +8,7 @@ import {
 } from '@fortawesome/pro-light-svg-icons'
 import imageSizePlugin from "./markdownit-imagesize-plugin.ts";
 import {foldLocalFunctions} from "./codeFold.ts";
+import {addUsingsForLlms} from "./llmUsings.ts";
 import {getOgImageHead, writeOgImage} from "./ogImage.ts";
 import {statisticsPlugin} from "./statistics.ts";
 import type {ThemeConfig} from "./theme/themeConfig.ts";
@@ -79,7 +80,10 @@ export default defineConfig<ThemeConfig>({
 
     /* the preview image for shared links, with the homepage's NuGet and GitHub numbers (ogImage.ts) */
     transformHead: () => getOgImageHead(),
-    buildEnd: siteConfig => writeOgImage(siteConfig.outDir),
+    buildEnd: async siteConfig => {
+        addUsingsForLlms(siteConfig.outDir);
+        await writeOgImage(siteConfig.outDir);
+    },
 
     themeConfig: {
         logo: {
