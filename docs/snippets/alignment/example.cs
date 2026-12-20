@@ -1,6 +1,6 @@
 container
     .AlignCenter()
     .AlignMiddle()
-    .Background(Colors.Grey.Lighten2)
+    .Background(Colors.LightBlue.Lighten4)
     .Padding(10)
     .Text("Sample text");

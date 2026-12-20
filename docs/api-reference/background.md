@@ -4,99 +4,42 @@ outline: false
 
 # Background
 
-Background can be used to enhance the visual appearance of your document by providing a solid color or a gradient effect.
+Fills the space behind the content with a solid color or a gradient.
 
 <!--@include: tip-color.md-->
 
 
 ## Solid color
 
-Sets a solid background color behind its content.
+The color can be given as a HEX code or taken from the predefined palette:
 
 ```csharp
 .Background("#00FF00")
 .Background(Colors.Green.Lighten2)
 ```
 
-```csharp{30}
-using QuestPDF.Helpers;
+The order of methods matters: padding is colored only when it comes after the background.
 
-var colors = new[]
-{
-    Colors.LightBlue.Darken4,
-    Colors.LightBlue.Darken3,
-    Colors.LightBlue.Darken2,
-    Colors.LightBlue.Darken1,
+<<< @/snippets/background/solid-color.cs
 
-    Colors.LightBlue.Medium,
+![Two blue boxes: a wide one with space around its text, and a narrower one that ends right at the letters.](/api-reference/background-solid.webp){.example}
 
-    Colors.LightBlue.Lighten1,
-    Colors.LightBlue.Lighten2,
-    Colors.LightBlue.Lighten3,
-    Colors.LightBlue.Lighten4,
-    Colors.LightBlue.Lighten5,
+The background covers the full available width, even when the text is narrower. To limit it, call an [alignment](/api-reference/alignment.md) method first.
 
-    Colors.LightBlue.Accent1,
-    Colors.LightBlue.Accent2,
-    Colors.LightBlue.Accent3,
-    Colors.LightBlue.Accent4,
-};
-
-container
-    .Height(150)
-    .Width(420)
-    .Row(row =>
-    {
-        foreach (var color in colors)
-            row.RelativeItem().Background(color);
-    });
-```
-
-![example](/api-reference/background-solid.webp)
+Use [PageColor](/api-reference/page/settings.md#page-color) for a whole page and [BackgroundColor](/api-reference/text/text-style.md#background-color) for selected words.
 
 
 ## Gradient
 
-Applies a linear gradient background to the container with the specified angle and colors.
+`BackgroundLinearGradient` blends two or more colors, spread evenly.
 
-The first argument is the angle in degrees, and the second argument is an array of colors that define the gradient.
+The first argument is the angle in degrees, measured clockwise: 0 runs from left to right, 90 from top to bottom. The second is an array of colors.
 
-```csharp{6,10,14}
-.Column(column =>
-{
-    column.Spacing(25);
+<<< @/snippets/background/gradient.cs{9}
 
-    column.Item()
-        .BackgroundLinearGradient(0, [Colors.Red.Lighten2, Colors.Blue.Lighten2])
-        .AspectRatio(2);
-
-    column.Item()
-        .BackgroundLinearGradient(45, [Colors.Green.Lighten2, Colors.LightGreen.Lighten2, Colors.Yellow.Lighten2])
-        .AspectRatio(2);
-    
-    column.Item()
-        .BackgroundLinearGradient(90, [Colors.Yellow.Lighten2, Colors.Amber.Lighten2, Colors.Orange.Lighten2])
-        .AspectRatio(2);
-});
-```
-
-![example](/api-reference/background-gradient.webp)
+![Three squares that change from light blue to navy: from left to right, diagonally, and from top to bottom.](/api-reference/background-gradient.webp){.example}
 
 
-## Rounded Corners
+## Rounded corners
 
-Sets the corner radius for the background, creating rounded corners.
-
-::: tip
-Read more about [rounded corners](/api-reference/rounded-corners.md).
-:::
-
-```csharp{2-3}
-container
-    .Background(Colors.Grey.Lighten2)
-    .CornerRadius(25)
-    .Padding(25)
-    .Text("Content with rounded corners");
-```
-
-![example](/api-reference/background-rounded-corners.webp)
+Call `CornerRadius` directly before or after `Background`. See [all options and examples](/api-reference/rounded-corners.md).

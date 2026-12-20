@@ -8,7 +8,7 @@ outline: false
 A **Section** is a named part of the document, which can span multiple pages.
 A **SectionLink** creates a clickable area that takes the reader to its beginning.
 
-It is also possible to [display page numbers](/api-reference/text/page-numbers.md#section-related) for each section, which is particularly useful when generating tables of contents or cross-referencing sections.
+It is also possible to [display page numbers](/api-reference/text/page-numbers.md#section-related) for each section, which is particularly useful when generating tables of contents or cross-references.
 
 
 ## Example
@@ -28,13 +28,13 @@ In the example below, the first page lists all terms. Clicking one of them opens
 </object>
 
 ::: warning
-When no section has the given name, for example because of a typo, the link leads nowhere and no exception is thrown. When two sections share a name, it may open the wrong one.
+When the given name does not exist, for example because of a typo, the link leads nowhere instead of throwing an exception. If two sections share the same one, the reader may land in the wrong place.
 :::
 
 
 ## Inside text
 
-The `Text` element has its own `SectionLink` method, which turns selected words into a link. The first argument is the displayed text, and the second is the section name:
+The `Text` element has its own `SectionLink` method, which makes selected words clickable. The first argument is the visible content, the second the name of the target:
 
 ```csharp
 text.Span("This value is stored in a single ");

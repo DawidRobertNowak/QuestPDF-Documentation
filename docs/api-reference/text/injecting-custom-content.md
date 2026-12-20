@@ -4,7 +4,7 @@ outline: false
 
 # Injecting custom content
 
-The `Element` method places an image, an icon or any other layout element between words.
+The `Element` method places an image, an icon or any other content between words.
 
 ::: danger
 The element must fit within one line and cannot span multiple pages. Otherwise, an exception is thrown.
@@ -39,8 +39,8 @@ The injected element can be positioned in relation to the text baseline or font 
 |--------------------------------|-----------------------------------------------------|
 | **AboveBaseline** | Bottom edge on the baseline (default)               |
 | **BelowBaseline** | Top edge on the baseline                            |
-| **Top**           | Top edge aligned with the top of the font           |
-| **Bottom**        | Bottom edge aligned with the bottom of the font     |
+| **Top**           | Starts at the upper edge of the font                |
+| **Bottom**        | Ends at the lower edge of the font                  |
 | **Middle**        | Center halfway between the top and bottom of the font |
 
 The example below shows all of them:

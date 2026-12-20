@@ -19,7 +19,7 @@ In most cases, text content can be added using the following shorthand. It inher
 
 ## Customization
 
-The `Text` method returns a descriptor that allows further customization of the text style.
+The `Text` method returns a descriptor that allows further customization of the style.
 
 <<< @/snippets/text-basic/basic-with-style.cs{7-8,12-14,18-20}
 

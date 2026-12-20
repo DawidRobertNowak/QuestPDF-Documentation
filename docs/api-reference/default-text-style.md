@@ -4,9 +4,9 @@ outline: false
 
 # Default text style
 
-The `DefaultTextStyle` API allows you to define text styles that are automatically inherited by all child elements unless explicitly overridden.
+`DefaultTextStyle` defines formatting that all child elements inherit automatically, unless explicitly overridden.
 
-This hierarchical approach simplifies style management, ensuring consistency across document sections while enabling easy local customizations.
+This hierarchical approach ensures consistency across document sections while enabling easy local customizations.
 
 
 ## Style inheritance
@@ -30,7 +30,7 @@ In the example below, each level adds one property: the page sets the font size,
 Instead of a lambda expression, you can also pass a `TextStyle` object, such as `TextStyle.Default.FontSize(20)`.
 
 ::: warning
-Calling `DefaultTextStyle` again on the same `page` or `text` replaces the previous style instead of extending it.
+A second `DefaultTextStyle` call on the same `page` or `text` replaces the first one instead of extending it.
 :::
 
 
@@ -43,5 +43,5 @@ To turn off an inherited decoration or italic, pass `false` to its method. To re
 ![Three lines of text: bold and underlined, bold only, underlined only.](/api-reference/default-text-style-override.webp){.example}
 
 ::: warning
-`TextStyle.Default` is an empty style. Applying it does not reset inherited settings.
+`TextStyle.Default` is empty, so applying it does not reset inherited settings.
 :::

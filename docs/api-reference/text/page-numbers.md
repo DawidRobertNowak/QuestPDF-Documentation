@@ -26,7 +26,7 @@ The following methods allow you to inject page numbers into any text container.
 
 ## Section related
 
-The following methods allow you to display page numbers relative to a specific [section](/api-reference/section.md) of the document.
+Page numbers can also be relative to a specific [section](/api-reference/section.md) of the document.
 
 For example, a chapter takes pages 5 to 8. The last column shows the results when the reader is on page 6.
 
@@ -49,13 +49,15 @@ In the example below, the first page is a table of contents. Each chapter is a s
 </div>
 
 ::: warning
-When no section has the given name, for example because of a typo, the document shows the number 123 and no exception is thrown.
+When the given name does not exist, for example because of a typo, the document shows the number 123 instead of throwing an exception.
 :::
 
 
 ## Custom formatting
 
-Page numbers can be formatted, e.g. with leading zeros or as Roman numerals.
+Page numbers accept the same [style methods](/api-reference/text/text-style.md) as regular text, such as `Bold` or `FontColor`.
+
+They can also be formatted, e.g. with leading zeros or as Roman numerals.
 
 <<< @/snippets/text-basic/page-number-format.cs{4}
 

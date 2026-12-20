@@ -29,7 +29,7 @@ Horizontal and vertical methods can be used independently or combined.
 
 Without alignment, the content is given all the available space.
 Alignment gives it only the space it needs: `AlignCenter` limits the width and `AlignMiddle` the height.
-In the example below, the grey background marks the space given to the text.
+In the example below, the blue background marks the space given to the text.
 
 <<< @/snippets/alignment/example.cs{2,3}
 
@@ -38,14 +38,14 @@ In the example below, the grey background marks the space given to the text.
 
 #### Without alignment
 
-![A large grey box that fills all the available space, with the text 'Sample text' in the top left corner.](/api-reference/alignment-without.webp){.example}
+![A large blue box that fills all the available space, with the text 'Sample text' in the top left corner.](/api-reference/alignment-without.webp){.example}
 
 </div>
 <div>
 
 #### With alignment
 
-![A small grey box in the center of the available space, only as large as the text 'Sample text' and its padding.](/api-reference/alignment.webp){.example}
+![A small blue box in the center of the available space, only as large as the text 'Sample text' and its padding.](/api-reference/alignment.webp){.example}
 
 </div>
 </div>

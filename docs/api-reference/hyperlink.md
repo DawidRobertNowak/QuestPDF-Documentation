@@ -29,7 +29,7 @@ The clickable area covers all the available space, even when the content is smal
 
 ## Inside text
 
-Hyperlinks can also be placed inside text elements. By default, they look like regular text, so give them a distinct style.
+Hyperlinks can also be placed inside text elements. By default, they do not stand out, so give them a distinct style.
 
 <<< @/snippets/hyperlink/inside-text-example.cs{5-7}
 

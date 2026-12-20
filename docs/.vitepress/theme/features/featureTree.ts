@@ -1045,6 +1045,12 @@ export const featureTree: FeatureArea[] = [
             link: `${fonts}#missing-font-families`
           },
           {
+            name: "Simulated bold and italic",
+            note: "when the font file is missing",
+            keywords: "synthetic fake weight bold italic font file",
+            link: `${fonts}#missing-bold-and-italic`
+          },
+          {
             name: "Missing glyph detection",
             keywords: "ThrowOnMissingTextGlyphs DocumentDrawingException missing characters squares tofu",
             link: `${fonts}#missing-text-glyphs`

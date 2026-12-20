@@ -1,9 +1,9 @@
 # Text Style
 
-The methods below apply to the `Text` element, a single span and the [default text style](/api-reference/default-text-style.md).
+The methods below work on a whole `Text` element, a single span and the [default style](/api-reference/default-text-style.md).
 
 
-To reuse the same look, store it in a `TextStyle` and apply it with `Style`:
+To reuse the same look, store it in a `TextStyle` object:
 
 ```csharp
 var important = TextStyle.Default.Bold().FontColor(Colors.Red.Medium);
@@ -13,9 +13,9 @@ text.Span("Important").Style(important);
 
 ## Font Size
 
-Font size measures the height of text characters, determining how large or small the text appears.
+Measures the height of characters, determining how large or small the text appears.
 
-It's worth noting that different fonts may render text with different visual sizes, even when assigned the same numerical font size.
+It's worth noting that fonts may differ in visual size, even when assigned the same numerical value.
 
 <<< @/snippets/text-style/font-size.cs{7,11,15}
 
@@ -24,9 +24,9 @@ It's worth noting that different fonts may render text with different visual siz
 
 ## Font Family
 
-A font family is a collection of related fonts that share a consistent design style but may vary in weight, style, or width.
+A font family is a collection of related typefaces that share a consistent design but may vary in weight, slant or width.
 
-Examples of font families include Lato, Noto Serif and JetBrains Mono. Fonts other than the built-in Lato must be available to your application, see [font management](/api-reference/text/font-management.md).
+Examples include Noto Serif, JetBrains Mono and Lato, which is built into the library. Any other family must be available to your application, see [font management](/api-reference/text/font-management.md).
 
 <<< @/snippets/text-style/font-family.cs{10,14}
 
@@ -35,15 +35,15 @@ Examples of font families include Lato, Noto Serif and JetBrains Mono. Fonts oth
 
 ## Font Fallback
 
-The Font Fallback option is a list of alternative fonts that are used when specific glyphs are unavailable in the primary font. This ensures that text is displayed correctly across different systems and environments.
+Defines a list of alternative families, used when the primary font does not contain a specific glyph. This ensures that text is displayed correctly across different systems and environments.
 
-A common example is the display of non-Latin characters, such as Arabic or Chinese, which may not be supported by all fonts.
+A common example is non-Latin characters, such as Arabic or Chinese, which many fonts do not support.
 
 <<< @/snippets/text-style/font-fallback.cs{3}
 
 ![An English sentence that ends with an Arabic word.](/api-reference/text-font-fallback.webp){.example}
 
-It's also useful for displaying emojis, which are not universally supported by all fonts.
+It's also useful for emojis:
 
 <<< @/snippets/text-style/font-fallback-emoji.cs{3}
 
@@ -52,16 +52,16 @@ It's also useful for displaying emojis, which are not universally supported by a
 By default, an exception is thrown when no font on the list contains a given glyph.
 
 ::: tip
-Rather than repeating the fallback list on every text element, configure it once in the [default text style](/api-reference/default-text-style.md) of the page or document.
+Rather than repeating the list on every element, configure it once in the [default text style](/api-reference/default-text-style.md) of the page or document.
 Learn more in the [font management](/api-reference/text/font-management.md#covering-additional-languages) section.
 :::
 
 
 ## Font Color
 
-The font color determines the color applied to text characters, affecting their visual appearance.
+Determines the color of the characters.
 
-It also influences the default color of text decorations, such as underlines.
+Decorations, such as underlines, also use it by default.
 
 <<< @/snippets/text-style/font-color.cs
 
@@ -72,9 +72,7 @@ It also influences the default color of text decorations, such as underlines.
 
 ## Background Color
 
-Sets a solid background color for the text.
-
-This color fills the area behind the text, enhancing contrast and providing visual emphasis. To color a whole container, use [Background](/api-reference/background.md).
+Fills the area behind the text with a solid color. To cover a whole container, use [Background](/api-reference/background.md).
 
 <<< @/snippets/text-style/background-color.cs{6}
 
@@ -83,9 +81,9 @@ This color fills the area behind the text, enhancing contrast and providing visu
 
 ## Font Weight
 
-Determines the thickness of the text characters, ranging from light to bold, to create visual hierarchy or emphasis.
+Determines the thickness of the text characters, ranging from light to bold.
 
-Please note that not all fonts support every weight. If the specified weight isn't available, the library selects another one. For `SemiBold` and above, it prefers a heavier weight, even when a lighter one is closer.
+Please note that not all fonts support every weight. If the specified one isn't available, the library selects another. For `SemiBold` and above, it prefers heavier variants, even when a lighter one is closer.
 
 | Name          | CSS Value | Example Text                                   |
 |---------------|-----------|------------------------------------------------|
@@ -105,15 +103,13 @@ Please note that not all fonts support every weight. If the specified weight isn
 ![A sentence in which the words 'bold', 'normal', 'light' and 'thin' are written with these weights.](/api-reference/text-font-weight.webp){.example}
 
 ::: warning
-QuestPDF does not currently support variable fonts, where a single file covers a range of weights. Use a separate file for each weight instead.
+QuestPDF does not currently support variable fonts, which cover a range of weights with a single file. Deploy a separate one for each variant instead.
 :::
 
 
 ## Italic
 
 Renders text with an italic effect, where letters are slightly slanted to the right.
-
-Commonly used for emphasis or to distinguish specific words.
 
 <<< @/snippets/text-style/italic.cs{4}
 
@@ -122,7 +118,7 @@ Commonly used for emphasis or to distinguish specific words.
 
 ## Decorations
 
-Applies decorative lines on text. Commonly used to emphasize specific words or phrases.
+Applies decorative lines on text.
 
 ### Positions
 
@@ -142,17 +138,17 @@ It is also possible to customize the decoration line style:
 
 ### Styling
 
-By default, the decoration line color is the same as the text color, and the decoration thickness is determined by the font.
-However, these properties can be customized.
+By default, the line has the color of the text, and the font determines how thick it is.
+However, both properties can be customized.
 
-`DecorationThickness` is a multiplier: 2 makes the line twice as thick as the default.
+`DecorationThickness` is a multiplier: 2 doubles the default value.
 
 <<< @/snippets/text-style/decorations-advanced.cs{6-9}
 
 ![A sentence with a misspelled word marked with a red wavy underline.](/api-reference/text-decoration-advanced.webp){.example}
 
 ::: warning
-Calling `DecorationColor` before `FontColor` has no effect: the line takes the color of the text.
+`DecorationColor` has no effect when followed by `FontColor`.
 :::
 
 
@@ -163,8 +159,6 @@ Calling `DecorationColor` before `FontColor` has no effect: the line takes the c
 
 Subscript displays text slightly below the baseline, and superscript above it. Both use a smaller font size.
 
-Subscript is commonly used for chemical formulas or mathematical notations, while superscript suits exponents, footnotes and ordinal indicators.
-
 <<< @/snippets/text-style/subscript-and-superscript.cs{4,6}
 
 ![The sentence '1 m3 of H2O weighs about 1000 kg.' The digit 3 is written as a superscript, and the digit 2 as a subscript.](/api-reference/text-subscript-and-superscript.webp){.example}
@@ -172,8 +166,8 @@ Subscript is commonly used for chemical formulas or mathematical notations, whil
 
 ## Line Height
 
-Adjusts the vertical spacing between lines of text, affecting readability and overall text layout.
-The added space is proportional to the text size.
+Adjusts the vertical spacing between lines.
+The gap is proportional to the text size.
 
 By default, the value comes from the font itself. For Lato, it is 1.2.
 
@@ -184,9 +178,9 @@ By default, the value comes from the font itself. For Lato, it is 1.2.
 
 ## Letter Spacing
 
-Adjusts the horizontal spacing between characters in the text, affecting readability and overall visual style. Commonly increased in uppercase labels and reduced in large headings.
+Adjusts the horizontal spacing between characters. Commonly increased in uppercase labels and reduced in large headings.
 
-The value is proportional to the text size. For example, 0.1 adds 2 points at font size 20. A negative value brings the letters closer together.
+The value is proportional to the font size: at 20 points, 0.1 adds 2. Use a negative number to bring the letters closer together.
 
 <<< @/snippets/text-style/letter-spacing.cs{10,14}
 
@@ -195,9 +189,9 @@ The value is proportional to the text size. For example, 0.1 adds 2 points at fo
 
 ## Word Spacing
 
-Adjusts the horizontal spacing between words, while the gaps inside them stay the same. Helps separate words more clearly, for example in text with reduced [letter spacing](#letter-spacing).
+Adjusts the horizontal gaps between words, but not inside them. This improves legibility, for example in text with reduced [letter spacing](#letter-spacing).
 
-The value is proportional to the text size. For example, 0.5 adds 10 points at font size 20. A negative value moves the words closer together.
+The value is proportional to the font size: at 20 points, 0.5 adds 10. Use a negative number to move the words closer together.
 
 <<< @/snippets/text-style/word-spacing.cs{10,14}
 
@@ -206,11 +200,9 @@ The value is proportional to the text size. For example, 0.5 adds 10 points at f
 
 ## Hyphenation
 
-QuestPDF supports hyphenation by breaking words at soft hyphen characters `U+00AD` and rendering a hyphen at the break.
+QuestPDF can split words at the `U+00AD` character, called a soft hyphen. It is invisible unless the line breaks at that position. This behavior is always enabled and requires no configuration.
 
-It does not hyphenate text automatically. Please use a dedicated hyphenation library to insert soft hyphens for you.
-
-A soft hyphen is invisible and is rendered only when the line actually breaks at that position. This behavior is always enabled and requires no configuration.
+The library does not insert these characters automatically. Please use a dedicated hyphenation tool for that purpose.
 
 <<< @/snippets/text-hyphenation/soft-hyphen.cs
 
@@ -219,28 +211,25 @@ A soft hyphen is invisible and is rendered only when the line actually breaks at
 
 ## Font Features
 
-Font features are a set of typographic features that can be applied to text to enhance its appearance.
-They are used to control various aspects of text rendering.
+Font features are typographic options that enhance the appearance of text.
 
-Font features are always encoded as 4-character long strings. For example, the ligatures feature is encoded as `liga`, while the kerning feature as `kern`.
-For a list of available features, refer to the `QuestPDF.Helpers.FontFeatures` class.
+Each one is encoded as a 4-character string, for example `liga` for ligatures. The available names are listed in the `QuestPDF.Helpers.FontFeatures` class.
 
 To switch them on or off, use the `EnableFontFeature` and `DisableFontFeature` methods.
 
-The example below uses the `StandardLigatures` font feature, which replaces specific pairs of letters (such as 'fi' or 'fl') with a single, combined glyph to enhance aesthetics.
+The example below uses `StandardLigatures`, which replaces specific pairs of letters (such as 'fi' or 'fl') with a single, combined glyph.
 
 <<< @/snippets/text-style/text-font-features.cs{12}
 
 ![The words 'fly and fight' twice. In the second line, the letters 'fl' and 'fi' are joined.](/api-reference/text-font-features.webp){.example}
 
 ::: info
-QuestPDF disables the `StandardLigatures` feature by default. Enable it explicitly whenever you want ligatures in your document.
+QuestPDF disables `StandardLigatures` by default. To use them, enable this feature explicitly.
 :::
 
 ::: tip
-Please note that fonts usually support only a subset of font features.
-If you try to enable a feature that is not supported by the font, it will be ignored.
-Moreover, some fonts have features enabled by default, and you may not see any difference when enabling them.
+Please note that fonts usually support only a subset of features, and the others are ignored.
+Some may already be active by default, so switching them on makes no visible difference.
 :::
 
 

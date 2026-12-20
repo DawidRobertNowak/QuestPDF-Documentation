@@ -7,7 +7,7 @@ outline: false
 
 Controls how blocks of text are arranged: their alignment, spacing, indentation and line limit.
 
-Unlike [text style](/api-reference/text/text-style.md), which can be different for each span, these settings always cover the entire `Text` element.
+Unlike [text style](/api-reference/text/text-style.md), which can be different for each span, these settings always cover the entire element.
 
 
 ## Text Alignment
@@ -35,8 +35,8 @@ Available alignment options:
 | **AlignLeft**   | On the left side.                                                                                     |
 | **AlignCenter** | In the center, with equal space on both sides.                                                        |
 | **AlignRight**  | On the right side.                                                                                    |
-| **AlignStart**  | On the left for left-to-right languages, on the right for right-to-left ones. This is the default.    |
-| **AlignEnd**    | On the right for left-to-right languages, on the left for right-to-left ones.                         |
+| **AlignStart**  | On the side where reading begins: left in English, right in Arabic. This is the default.              |
+| **AlignEnd**    | On the opposite side to `AlignStart`.                                                                 |
 | **Justify**     | Along both sides. The spaces between words are widened, except in the last line of each paragraph.    |
 
 The library does not detect the language on its own. For right-to-left text, set the [content direction](/api-reference/content-direction.md).
@@ -45,7 +45,7 @@ The library does not detect the language on its own. For right-to-left text, set
 
 ![Four grey boxes with text: aligned to the left, centered, aligned to the right, and justified, where every line except the last reaches both edges.](/api-reference/text-paragraph-alignment.webp){.example}
 
-An [alignment](/api-reference/alignment.md) applied to the container, for example `.AlignCenter().Text("...")`, has the same effect only when `Text` directly follows it. Otherwise, the text moves as one block, and its lines stay aligned to the start.
+An [alignment](/api-reference/alignment.md) applied to the container, for example `.AlignCenter().Text("...")`, has the same effect only when `Text` directly follows it. Otherwise, all lines move as one block and stay aligned to the start.
 
 
 ## Default Text Style
@@ -62,7 +62,7 @@ This method is available only inside the handler.
 ## Paragraph Spacing
 
 Adjusts the vertical gap between successive paragraphs for improved readability.
-A new paragraph starts after each line break, created with the `Line` method or the `\n` character.
+A new one starts after each `\n` character or a call to the `Line` method.
 
 <<< @/snippets/paragraph-style/spacing.cs{3}
 
@@ -74,7 +74,7 @@ A new paragraph starts after each line break, created with the `Line` method or 
 ## First Line Indentation
 
 Specifies the horizontal offset of the first line in a paragraph.
-Commonly used to visually separate paragraphs in a block of text.
+Commonly used to visually separate blocks of text.
 
 <<< @/snippets/paragraph-style/first-line-indentation.cs{3}
 
@@ -83,7 +83,7 @@ Commonly used to visually separate paragraphs in a block of text.
 
 ## Clamp Line With Ellipsis
 
-Limits the number of visible lines, truncating overflow text with an ellipsis to maintain layout consistency. It applies to the entire `Text` element, not to each paragraph separately.
+Limits the number of visible lines, truncating overflow text with an ellipsis to maintain layout consistency. It covers the entire element, not each paragraph separately.
 
 In the example below, the same text is shown twice: in full and shortened.
 
