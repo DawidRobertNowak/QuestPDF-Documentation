@@ -1,7 +1,3 @@
----
-outline: false
----
-
 # Border
 
 Draws a line around the content, on all sides or only on selected ones.
@@ -79,7 +75,9 @@ In the example below, all grey boxes have the same size, and the half-transparen
 
 ## Rounded corners
 
-Call `CornerRadius` directly before or after `Border`. See [all options and examples](/api-reference/rounded-corners.md).
+::: tip
+Place `CornerRadius` right next to `Border`, in any order. See [Rounded corners](/api-reference/rounded-corners.md) for examples.
+:::
 
 
 <div id="examples"></div>

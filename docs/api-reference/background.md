@@ -42,4 +42,6 @@ The first argument is the angle in degrees, measured clockwise: 0 runs from left
 
 ## Rounded corners
 
-Call `CornerRadius` directly before or after `Background`. See [all options and examples](/api-reference/rounded-corners.md).
+::: tip
+Place `CornerRadius` right next to `Background`, in any order. See [Rounded corners](/api-reference/rounded-corners.md) for examples.
+:::

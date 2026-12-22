@@ -360,6 +360,7 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
    sides a method applies to, in blue; grey is the content. The column exists only here, so the markdown table (also
    read by AI agents) stays the same. The rules below follow the order of the rows, which is the same on both pages */
 :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) {
+    --icon-cell: 62px;
     --side: 6px;
     --rest: 1px;
     --side-blue: #0288d1;
@@ -381,29 +382,37 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
     content: "";
     display: table-cell;
     box-sizing: border-box;
-    width: 62px;
-    min-width: 62px;
+    width: var(--icon-cell);
+    min-width: var(--icon-cell);
     border: 1px solid var(--vp-c-divider);
 }
 
 :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) thead tr::before { background-color: var(--doc-pane); }
 
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr::before {
-    --t: var(--rest); --r: var(--rest); --b: var(--rest); --l: var(--rest);
-    background-image: linear-gradient(var(--side-grey), var(--side-grey)), linear-gradient(var(--side-blue), var(--side-blue));
-    background-repeat: no-repeat;
-    background-size: calc(34px - var(--l) - var(--r)) calc(24px - var(--t) - var(--b)), 34px 24px;
-    background-position: calc(50% + (var(--l) - var(--r)) / 2) calc(50% + (var(--t) - var(--b)) / 2), center;
+/* the icon is drawn with real borders: browsers round them to whole screen pixels, so opposite sides stay equal at any zoom */
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody td:first-child { position: relative; }
+
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody td:first-child::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 12px);
+    left: calc(var(--icon-cell) / -2 - 17px);
+    box-sizing: border-box;
+    width: 34px;
+    height: 24px;
+    border: solid var(--side-blue);
+    border-width: var(--t, var(--rest)) var(--r, var(--rest)) var(--b, var(--rest)) var(--l, var(--rest));
+    background: var(--side-grey) padding-box;
 }
 
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(1)::before { --t: var(--side); --r: var(--side); --b: var(--side); --l: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(2)::before { --l: var(--side); --r: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(3)::before { --t: var(--side); --b: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(4)::before { --t: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(5)::before { --b: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(6)::before { --l: var(--side); }
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(7)::before { --r: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(1) { --t: var(--side); --r: var(--side); --b: var(--side); --l: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(2) { --l: var(--side); --r: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(3) { --t: var(--side); --b: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(4) { --t: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(5) { --b: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(6) { --l: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(7) { --r: var(--side); }
 
 @media (max-width: 640px) {
-    :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tr::before { width: 46px; min-width: 46px; }
+    :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) { --icon-cell: 46px; }
 }
