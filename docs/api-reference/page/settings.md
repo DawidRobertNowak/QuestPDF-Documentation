@@ -23,9 +23,7 @@ document.Page(page =>
 ## Page Size
 
 QuestPDF offers multiple ways to define the dimensions of a page. 
-You can set exact sizes in various units, choose from standard presets, or allow the library to adapt the page size dynamically based on your content.
-
-<!--@include: ../tip-unit.md-->
+You can set exact sizes in [various units](/concepts/length-unit-types.md), choose from standard presets, or allow the library to adapt the page size dynamically based on your content.
 
 ### Specific Page Size
 

@@ -18,13 +18,11 @@ It supports paging: when needed, child items are split between pages, so the con
 | **FlexItem**  | A share of the remaining space, proportional to its weight. The default weight is 1, so items of equal width need no value.                                                                                                |
 | **AutoItem**  | As much as the content needs. **Warning**: Other items are not taken into account, which may frequently result in layout exceptions. It is recommended to combine it with the [MaxWidth](/api-reference/width.md) element. |
 
-FixedItem takes its size in points. To use other units, convert the value with the `Mm`, `Cm` or `Inch` methods:
+FixedItem takes its size in points. To use [other units](/concepts/length-unit-types.md), convert the value with the `Mm`, `Cm` or `Inch` methods:
 
 ```csharp
 row.FixedItem(5.Cm());
 ```
-
-<!--@include: tip-unit.md--> 
 
 ::: info Obsolete API in 2026.12
 | Obsolete                               | Use instead             |
@@ -56,13 +54,11 @@ You can adjust the horizontal spacing between items using the `Spacing` method.
 
 <br>
 
-The spacing is given in points. To use other units, convert the value:
+The spacing is given in points. To use [other units](/concepts/length-unit-types.md), convert the value:
 
 ```csharp
 row.Spacing(5.Mm());
 ```
-
-<!--@include: tip-unit.md--> 
 
 
 ## Custom spacing

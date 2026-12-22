@@ -1,8 +1,3 @@
----
-outline: false
----
-
-
 # Paragraph Style
 
 Controls how blocks of text are arranged: their alignment, spacing, indentation and line limit.

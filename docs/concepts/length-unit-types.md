@@ -3,7 +3,7 @@ outline: false
 ---
 
 
-# Length units
+# Units
 
 All sizes and distances in QuestPDF are given in points, following the PDF specification (72 per inch).
 A plain number always means points and needs no conversion.

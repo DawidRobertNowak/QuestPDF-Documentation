@@ -242,7 +242,7 @@ export default defineConfig<ThemeConfig>({
                             { text: 'Aspect ratio', link: '/api-reference/aspect-ratio' },
                             { text: 'Extend and shrink', link: '/api-reference/extend' },
                             { text: 'Unconstrained', link: '/api-reference/unconstrained' },
-                            { text: 'Length units', link: '/concepts/length-unit-types' },
+                            { text: 'Units', link: '/concepts/length-unit-types' },
                         ]
                     },
                     {

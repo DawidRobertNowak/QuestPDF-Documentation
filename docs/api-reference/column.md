@@ -30,13 +30,11 @@ You can adjust the vertical spacing between items using the `Spacing` method.
 
 <br>
 
-The spacing is given in points. To use other units, convert the value:
+The spacing is given in points. To use [other units](/concepts/length-unit-types.md), convert the value:
 
 ```csharp
 column.Spacing(5.Mm());
 ```
-
-<!--@include: tip-unit.md--> 
 
 ::: info Obsolete API in 2026.12
 | Obsolete                             | Use instead               |

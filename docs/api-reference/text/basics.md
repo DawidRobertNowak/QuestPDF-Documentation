@@ -1,8 +1,3 @@
----
-outline: false
----
-
-
 # Text
 
 Draws text. Long content is wrapped into lines and continues on the next page when needed.

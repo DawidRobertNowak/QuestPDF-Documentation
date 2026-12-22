@@ -691,7 +691,7 @@ export const featureTree: FeatureArea[] = [
             link: "/api-reference/unconstrained"
           },
           {
-            name: "Length units",
+            name: "Units",
             note: "points, millimeters, inches and more",
             keywords: "Unit Point Inch Feet Mil Meter Centimetre Millimetre mm cm pt",
             link: "/concepts/length-unit-types"
