@@ -352,14 +352,16 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
    full width, so the tables of neighbouring groups line up */
 .vp-doc._api-reference_padding table td:last-child,
 .vp-doc._api-reference_border table td:last-child,
+.vp-doc._api-reference_rounded-corners table td:last-child,
 .vp-doc h3 + table td:nth-child(2):last-child {
     width: 100%;
 }
 
-/* trial (Padding page and the Sides and thickness table on the Border page): an extra first column with an icon that shows which
+/* trial (Padding page, the Sides and thickness table on the Border page and the Selected corners table on the Rounded
+   corners page): an extra first column with an icon that shows which
    sides a method applies to, in blue; grey is the content. The column exists only here, so the markdown table (also
-   read by AI agents) stays the same. The rules below follow the order of the rows, which is the same on both pages */
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) {
+   read by AI agents) stays the same. The rules below follow the order of the rows, which is the same on Padding and Border */
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) {
     --icon-cell: 62px;
     --side: 6px;
     --rest: 1px;
@@ -373,12 +375,12 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
     --rest: 0px;
 }
 
-.dark :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) {
+.dark :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) {
     --side-blue: #039be5;
     --side-grey: #c8ced6;
 }
 
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tr::before {
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) tr::before {
     content: "";
     display: table-cell;
     box-sizing: border-box;
@@ -387,12 +389,12 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
     border: 1px solid var(--vp-c-divider);
 }
 
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) thead tr::before { background-color: var(--doc-pane); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) thead tr::before { background-color: var(--doc-pane); }
 
 /* the icon is drawn with real borders: browsers round them to whole screen pixels, so opposite sides stay equal at any zoom */
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody td:first-child { position: relative; }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) tbody td:first-child { position: relative; }
 
-:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody td:first-child::before {
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) tbody td:first-child::before {
     content: "";
     position: absolute;
     top: calc(50% - 12px);
@@ -413,6 +415,43 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
 :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(6) { --l: var(--side); }
 :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(7) { --r: var(--side); }
 
+/* corners: a grey outline whose rounded corners are blue. The blue outline lies on top of the grey one and is masked
+   down to the corners; a corner is as big as its radius */
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table { --rest: 3px; --corner: 10px; --side-grey: #bdbdbd; }
+
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody td:first-child::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 12px);
+    left: calc(var(--icon-cell) / -2 - 17px);
+    box-sizing: border-box;
+    width: 34px;
+    height: 24px;
+    border: var(--rest) solid var(--side-blue);
+    --part: linear-gradient(#000, #000) no-repeat;
+    mask:
+        var(--part) left top / var(--tl, 0px) var(--tl, 0px),
+        var(--part) right top / var(--tr, 0px) var(--tr, 0px),
+        var(--part) right bottom / var(--br, 0px) var(--br, 0px),
+        var(--part) left bottom / var(--bl, 0px) var(--bl, 0px);
+}
+
+:is(.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) tbody td:first-child::before {
+    border-color: var(--side-grey);
+    background: none;
+}
+
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody td:first-child::before,
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody td:first-child::after {
+    border-radius: var(--tl, 0px) var(--tr, 0px) var(--br, 0px) var(--bl, 0px);
+}
+
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody tr:nth-child(1) { --tl: var(--corner); --tr: var(--corner); --br: var(--corner); --bl: var(--corner); }
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody tr:nth-child(2) { --tl: var(--corner); }
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody tr:nth-child(3) { --tr: var(--corner); }
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody tr:nth-child(4) { --bl: var(--corner); }
+.vp-doc._api-reference_rounded-corners [id="selected-corners"] + table tbody tr:nth-child(5) { --br: var(--corner); }
+
 @media (max-width: 640px) {
-    :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) { --icon-cell: 46px; }
+    :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table, .vp-doc._api-reference_rounded-corners [id="selected-corners"] + table) { --icon-cell: 46px; }
 }

@@ -1,115 +1,69 @@
-# Rounded Corners
+---
+outline: false
+---
 
-Rounded corners can be applied to containers to create visually appealing designs. 
+# Rounded corners
 
-This feature allows you to specify the radius of the corners, giving a softer look to the edges of the container.
+Rounds the corners of the background, border and shadow. The content is clipped to the same shape, so add `Padding` to keep text away from the edges.
 
-| Method                      | Description                                                                                            |
-|-----------------------------|--------------------------------------------------------------------------------------------------------|
-| **CornerRadius**            | Applies a uniform corner radius to all corners of the container with the specified value and unit.     |
-| **CornerRadiusTopLeft**     | Applies a corner radius to the top-left corner of the container with the specified value and unit.     |
-| **CornerRadiusTopRight**    | Applies a corner radius to the top-right corner of the container with the specified value and unit.    |
-| **CornerRadiusBottomLeft**  | Applies a border radius to the bottom-left corner of the container with the specified value and unit.  |
-| **CornerRadiusBottomRight** | Applies a corner radius to the bottom-right corner of the container with the specified value and unit. |
+<div id="consistent-corner-radius"></div>
 
+<<< @/snippets/rounded-corners/consistent.cs{4}
 
-## Consistent Corner Radius
+![The text 'Container with rounded corners' in a light blue box with a blue border and all corners equally rounded.](/api-reference/rounded-corners-consistent.webp){.example}
 
-In the vast majority of cases, you will want to apply the same corner radius to all corners of a container.
+Keep `CornerRadius`, `Background`, `Border` and `Shadow` side by side in the chain, in any order. Separated by another method, they no longer work together.
 
-```csharp{4}
-container
-    .Border(1, Colors.Black)
-    .Background(Colors.Grey.Lighten3)
-    .CornerRadius(25)
-    .Padding(25)
-    .Text("Container with consistently rounded corners");
-```
+A radius too large for the box gives fully rounded ends.
 
-![example](/api-reference/rounded-corners-consistent.webp)
+<!--@include: tip-unit.md-->
 
 
-## Various Corner Radius
+<div id="various-corner-radius"></div>
 
-It is also possible to apply different corner radii to each corner of a container, allowing for more complex designs.
+## Selected corners
 
-```csharp{4-7}
-container
-    .Border(1, Colors.Black)
-    .Background(Colors.Grey.Lighten3)
-    .CornerRadiusTopLeft(5)
-    .CornerRadiusTopRight(10)
-    .CornerRadiusBottomRight(20)
-    .CornerRadiusBottomLeft(40)
-    .Padding(25)
-    .Text("Container with rounded corners");
-```
+| Method                      | Corners      |
+|-----------------------------|--------------|
+| **CornerRadius**            | All          |
+| **CornerRadiusTopLeft**     | Top left     |
+| **CornerRadiusTopRight**    | Top right    |
+| **CornerRadiusBottomLeft**  | Bottom left  |
+| **CornerRadiusBottomRight** | Bottom right |
 
-![example](/api-reference/rounded-corners-various.webp)
+These methods can be chained. If two of them set the same corner, the last one is used.
 
+<<< @/snippets/rounded-corners/various.cs{3-4}
 
-## Image Example
-
-Rounded corners can also be applied to images, enhancing their appearance in documents.
-
-```csharp{2}
-container
-    .CornerRadius(25)
-    .Image("Resources/landscape.jpg");
-```
-
-![example](/api-reference/rounded-corners-image.webp)
+![The text 'Speech bubble with one square corner' in a light blue box; only its bottom-left corner is not rounded.](/api-reference/rounded-corners-various.webp){.example}
 
 
-## Complex Example
+## Border on one side
 
-Rounded corners can be used in more complex layouts, such as tables, to create a polished look.
+A [border](/api-reference/border.md) set only on selected sides follows the rounded shape too:
 
-```csharp{3}
-container
-    .Border(1, Colors.Black)
-    .CornerRadius(15)
-    .Table(table =>
-    {
-        table.ColumnsDefinition(columns =>
-        {
-            columns.ConstantColumn(100);
-            columns.RelativeColumn();
-            columns.ConstantColumn(150);
-        });
-        
-        table.Header(header =>
-        {
-            header.Cell().Element(Style).Text("Index");
-            header.Cell().Element(Style).Text("Label");
-            header.Cell().Element(Style).Text("Price");
+<<< @/snippets/rounded-corners/left-border.cs{2-3}
 
-            IContainer Style(IContainer container)
-            {
-                return container
-                    .Border(1, Colors.Grey.Darken2)
-                    .Background(Colors.Grey.Lighten3)
-                    .PaddingVertical(10)
-                    .PaddingHorizontal(15)
-                    .DefaultTextStyle(x => x.Bold());
-            }
-        });
+![The text 'The invoice has been paid in full.' in a light green box with rounded corners and a thick dark green line on the left.](/api-reference/rounded-corners-left-border.webp){.example}
 
-        foreach (var index in Enumerable.Range(1, 5))
-        {
-            table.Cell().Element(Style).Text(index.ToString());
-            table.Cell().Element(Style).Text(Placeholders.Label());
-            table.Cell().Element(Style).Text(Placeholders.Price());
-            
-            IContainer Style(IContainer container)
-            {
-                return container
-                    .Border(1, Colors.Grey.Darken2)
-                    .PaddingVertical(10)
-                    .PaddingHorizontal(15);
-            }
-        }
-    });
-```
 
-![example](/api-reference/rounded-corners-complex.webp)
+<div id="image-example"></div>
+
+## Image
+
+Clipping works for images as well. To get a circle, use a square image and a radius equal to half its side.
+
+<<< @/snippets/rounded-corners/image.cs{2}
+
+![A mountain landscape photo with rounded corners.](/api-reference/rounded-corners-image.webp){.example}
+
+
+<div id="complex-example"></div>
+
+## Table
+
+The outer cells are clipped together with the table, so they need no corner settings of their own.
+
+<<< @/snippets/rounded-corners/complex.cs{3}
+
+![A table of products and prices with a grey header; its four outer corners are rounded.](/api-reference/rounded-corners-complex.webp){.example}
