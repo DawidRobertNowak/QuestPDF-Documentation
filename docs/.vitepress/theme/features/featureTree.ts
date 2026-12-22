@@ -1132,12 +1132,12 @@ export const featureTree: FeatureArea[] = [
               {
                 name: "HEX colors with transparency",
                 keywords: "#RRGGBB #AARRGGBB alpha opacity RGB ARGB shorthand",
-                link: "/concepts/colors#hex-colors"
+                link: "/concepts/colors#hex-codes"
               },
               {
                 name: "Material Design palette",
                 keywords: "Lighten Darken Accent Medium Google predefined named",
-                link: "/concepts/colors#material-design-colors"
+                link: "/concepts/colors#predefined-palette"
               }
             ]
           }

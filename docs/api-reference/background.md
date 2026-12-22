@@ -6,12 +6,10 @@ outline: false
 
 Fills the space behind the content with a solid color or a gradient.
 
-<!--@include: tip-color.md-->
-
 
 ## Solid color
 
-The color can be given as a HEX code or taken from the predefined palette:
+The [color](/concepts/colors.md) can be given as a HEX code or taken from the predefined palette:
 
 ```csharp
 .Background("#00FF00")

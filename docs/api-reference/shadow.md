@@ -12,7 +12,7 @@ The shadow takes no extra space, so leave some room around the box.
 
 | Property    | Description                                             | Default              |
 |-------------|---------------------------------------------------------|----------------------|
-| **Color**   | Solid or [semi-transparent](/concepts/colors.md#alpha-channel) | `Colors.Grey.Medium` |
+| **Color**   | Solid or [semi-transparent](/concepts/colors.md#transparency) | `Colors.Grey.Medium` |
 | **Blur**    | Softness of the edges                                   | 0                    |
 | **Spread**  | Extra size on all sides, negative makes it smaller      | 0                    |
 | **OffsetX** | Shift to the right, negative to the left                | 0                    |

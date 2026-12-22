@@ -1,3 +1,3 @@
 ::: tip
-Learn more about supported color formats and predefined color palettes in the [Colors](/concepts/colors.md) section.
+Use a HEX code or the predefined palette. See [Colors](/concepts/colors.md) for other options.
 :::

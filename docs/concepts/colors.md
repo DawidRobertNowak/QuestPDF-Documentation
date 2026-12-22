@@ -10,96 +10,64 @@ import MaterialColorList from '../.vitepress/theme/MaterialColorList.vue';
 
 # Colors
 
-QuestPDF supports multiple color formats.
+Wherever a color is needed, use a HEX code, the predefined palette or RGB values. In the example below, all three give the same result:
 
-```csharp{6,7,11,14}
-using QuestPDF.Helpers;
+<<< @/snippets/colors/formats.cs{6,11,16}
 
-container
-    .Padding(20)
-    .Border(1)
-    .BorderColor("#03A9F4")
-    .Background(Colors.LightBlue.Lighten5)
-    .Padding(20)
-    .Text("Blue text")
-    .Bold()
-    .FontColor(Colors.LightBlue.Darken4)
-    .Underline()
-    .DecorationWavy()
-    .DecorationColor(0xFF0000);
-```
-
-![example](/patterns-and-practices/colors.webp)
-
-## Color definitions
-
-### HEX Colors
-
-A hexadecimal color is specified with: `#RRGGBB`, where the RR (red), GG (green) and BB (blue) hexadecimal integers specify the components of the color.
-All values range from 00 to FF, and are case-insensitive.
+![Three identical light blue bars labelled 'HEX code', 'Predefined palette' and 'RGB values'.](/api-reference/colors-formats.webp){.example}
 
 
-### Alpha channel
+<div id="color-definitions"></div>
+<div id="hex-colors"></div>
+<div id="shorthand-hex"></div>
+<div id="examples"></div>
 
-To specify an alpha channel, add two more hexadecimal digits in front of the color code: `#AARRGGBB` where AA is the alpha channel.
-The alpha channel defines the transparency of a color and ranges from 00 (fully transparent) to FF (fully opaque).
+## HEX codes
 
+| Format      | Example     | Meaning                                       |
+|-------------|-------------|-----------------------------------------------|
+| `#RRGGBB`   | `#FF8800`   | Red, green and blue, each from 00 to FF       |
+| `#AARRGGBB` | `#80FF8800` | Transparency first: 00 is invisible, FF solid |
+| `#RGB`      | `#F80`      | Short form of `#FF8800`                       |
+| `#ARGB`     | `#8F80`     | Short form of `#88FF8800`                     |
 
-### Shorthand HEX
-
-You can use shorthand HEX codes with 3 or 4 digits. The library will automatically expand them to the full 6 or 8-digit format.
-For example, `#123` will be expanded to `#112233` and `#89AB` to `#8899AABB`.
-
-You can also omit the hash sign (`#`) at the beginning of the color code.
-
+The hash sign is optional, and letter case does not matter.
 
 ::: warning
-Please be aware that in some software the alpha channel is specified at the end of the color code, e.g. `#RRGGBBAA`. This includes the SVG renderer used by QuestPDF: in SVG markup, use `fill-opacity` instead (see [SVG Support](/api-reference/image/svg.md#limitations)).
+Some programs write transparency at the end: `#RRGGBBAA`. The same applies to colors inside SVG images: use `fill-opacity` there. See [SVG Support](/api-reference/image/svg.md#limitations) for details.
 :::
 
-## Examples
 
-<div class="documentation-color-examples">
-    <div v-for="color of ['#FF0000', '#0000FF', '#3CB371', '#EE82EE', '#FFA500', '#6A5ACD']" :style="{ backgroundColor: color }">{{ color }}</div>
-</div>
+<div id="alpha-channel"></div>
 
+## Transparency
 
-## Material Design colors
+`WithAlpha` sets how transparent a color is. It takes a fraction from 0 (invisible) to 1 (solid), or an integer from 0 to 255.
 
-For your convenience, QuestPDF provides a list of colors from the Google Material Design palette.
+<<< @/snippets/colors/transparency.cs{7}
 
-| Variant                 | Recommended Use                                                                     |
-|-------------------------|-------------------------------------------------------------------------------------|
-| **Medium Shade (Base)** | Base color for the palette                                                          |
-| **Lighter Shades**      | Large background areas or surfaces                                                  |
-| **Darker Shades**       | Text, headlines, or elements requiring higher contrast against a lighter background |
-| **Accent Swatches**     | Small elements where user attention is needed                                       |
+![A mountain landscape photo with a dark see-through strip at the bottom and a white caption on it.](/api-reference/colors-transparency.webp){.example}
 
 
-<br>
+<div id="material-design-colors"></div>
+
+## Predefined palette
+
+The `Colors` class contains the Google Material Design palette. Each name consists of a color and its shade.
+
+| Shade                       | Recommended use                                           |
+|-----------------------------|-----------------------------------------------------------|
+| **Medium**                  | Base color                                                |
+| **Lighten1** – **Lighten5** | Large areas and backgrounds, 5 is the lightest            |
+| **Darken1** – **Darken4**   | Text and headings on a light background, 4 is the darkest |
+| **Accent1** – **Accent4**   | Small elements that need attention                        |
+
+`Brown`, `Grey` and `BlueGrey` have no accents. `Colors.Black`, `Colors.White` and `Colors.Transparent` are used without a shade.
+
+<llm-only>
+
+Available colors: `Red`, `Pink`, `Purple`, `DeepPurple`, `Indigo`, `Blue`, `LightBlue`, `Cyan`, `Teal`, `Green`, `LightGreen`, `Lime`, `Yellow`, `Amber`, `Orange`, `DeepOrange`, `Brown`, `Grey`, `BlueGrey`. Example: `Colors.DeepPurple.Lighten3`.
+
+</llm-only>
 
 <MaterialColorList />
-
-
-<style>
-.documentation-color-examples {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.documentation-color-examples > div {
-  width: 150px;
-  height: 75px;
-
-  border-radius: 8px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-weight: 600;
-  color: white;
-}
-</style>
