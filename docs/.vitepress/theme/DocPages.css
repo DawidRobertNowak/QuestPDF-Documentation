@@ -351,24 +351,33 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
 /* two-column tables placed directly under a subheading (e.g. Horizontal and Vertical on the Alignment page) take the
    full width, so the tables of neighbouring groups line up */
 .vp-doc._api-reference_padding table td:last-child,
+.vp-doc._api-reference_border table td:last-child,
 .vp-doc h3 + table td:nth-child(2):last-child {
     width: 100%;
 }
 
-/* trial (Padding page only): an extra first column with an icon that shows which sides get the space: blue is the
-   padding, grey is the content. The column exists only here, so the markdown table (also read by AI agents) stays the
-   same. The rules below follow the order of the rows in padding.md */
-.vp-doc._api-reference_padding table {
+/* trial (Padding page and the Sides and thickness table on the Border page): an extra first column with an icon that shows which
+   sides a method applies to, in blue; grey is the content. The column exists only here, so the markdown table (also
+   read by AI agents) stays the same. The rules below follow the order of the rows, which is the same on both pages */
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) {
+    --side: 6px;
+    --rest: 1px;
     --side-blue: #0288d1;
     --side-grey: #eeeeee;
 }
 
-.dark .vp-doc._api-reference_padding table {
+/* a border is a line: thinner than the padding, and the other sides stay clear */
+.vp-doc._api-reference_border [id="sides-and-thickness"] + table {
+    --side: 4px;
+    --rest: 0px;
+}
+
+.dark :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) {
     --side-blue: #039be5;
     --side-grey: #c8ced6;
 }
 
-.vp-doc._api-reference_padding table tr::before {
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tr::before {
     content: "";
     display: table-cell;
     box-sizing: border-box;
@@ -377,24 +386,24 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
     border: 1px solid var(--vp-c-divider);
 }
 
-.vp-doc._api-reference_padding table thead tr::before { background-color: var(--doc-pane); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) thead tr::before { background-color: var(--doc-pane); }
 
-.vp-doc._api-reference_padding table tbody tr::before {
-    --t: 1px; --r: 1px; --b: 1px; --l: 1px;
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr::before {
+    --t: var(--rest); --r: var(--rest); --b: var(--rest); --l: var(--rest);
     background-image: linear-gradient(var(--side-grey), var(--side-grey)), linear-gradient(var(--side-blue), var(--side-blue));
     background-repeat: no-repeat;
     background-size: calc(34px - var(--l) - var(--r)) calc(24px - var(--t) - var(--b)), 34px 24px;
     background-position: calc(50% + (var(--l) - var(--r)) / 2) calc(50% + (var(--t) - var(--b)) / 2), center;
 }
 
-.vp-doc._api-reference_padding table tbody tr:nth-child(1)::before { --t: 6px; --r: 6px; --b: 6px; --l: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(2)::before { --l: 6px; --r: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(3)::before { --t: 6px; --b: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(4)::before { --t: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(5)::before { --b: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(6)::before { --l: 6px; }
-.vp-doc._api-reference_padding table tbody tr:nth-child(7)::before { --r: 6px; }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(1)::before { --t: var(--side); --r: var(--side); --b: var(--side); --l: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(2)::before { --l: var(--side); --r: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(3)::before { --t: var(--side); --b: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(4)::before { --t: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(5)::before { --b: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(6)::before { --l: var(--side); }
+:is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tbody tr:nth-child(7)::before { --r: var(--side); }
 
 @media (max-width: 640px) {
-    .vp-doc._api-reference_padding table tr::before { width: 46px; min-width: 46px; }
+    :is(.vp-doc._api-reference_padding table, .vp-doc._api-reference_border [id="sides-and-thickness"] + table) tr::before { width: 46px; min-width: 46px; }
 }

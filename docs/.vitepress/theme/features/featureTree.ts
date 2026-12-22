@@ -1087,7 +1087,7 @@ export const featureTree: FeatureArea[] = [
               {
                 name: "Thickness of each side",
                 keywords: "BorderLeft BorderTop BorderRight BorderBottom BorderVertical BorderHorizontal width",
-                link: "/api-reference/border#thickness"
+                link: "/api-reference/border#sides-and-thickness"
               },
               { name: "Solid color", keywords: "BorderColor", link: "/api-reference/border#solid-color" },
               { name: "Linear gradient", keywords: "BorderLinearGradient", link: "/api-reference/border#gradient" },

@@ -21,7 +21,7 @@ A negative value does the opposite: it lets the content extend beyond the edges 
 
 ## Example
 
-These methods can be chained, each adding space on its own sides.
+These methods can be chained. If two of them apply to the same side, their values add up.
 In the example below, the blue border marks the outer edge, and the grey background shows the space left for the text.
 
 <<< @/snippets/padding/simple-example.cs{4-6}
