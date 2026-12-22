@@ -34,7 +34,7 @@ Wherever a color is needed, use a HEX code, the predefined palette or RGB values
 The hash sign is optional, and letter case does not matter.
 
 ::: warning
-Some programs write transparency at the end: `#RRGGBBAA`. The same applies to colors inside SVG images: use `fill-opacity` there. See [SVG Support](/api-reference/image/svg.md#limitations) for details.
+Some programs write transparency at the end: `#RRGGBBAA`. Colors inside [SVG](/api-reference/image/svg.md) files use this order too.
 :::
 
 

@@ -1,28 +1,34 @@
-# SVG Support
+---
+outline: false
+---
 
-QuestPDF supports SVG images, allowing you to integrate scalable vector graphics just as you would with raster images. 
-You can either load and parse an SVG image on demand or preload it to improve performance when the same image is used multiple times.
+# SVG
 
+Places a vector graphic in the document. It stays sharp at any size, which makes it a good choice for logos and icons.
 
-## Basic Usage
+<<< @/snippets/image/svg-support.cs{5-7}
 
-There are two ways to add an SVG image to your document:
+![The QuestPDF icon in three sizes, from small to large, all equally sharp.](/api-reference/image-svg.webp){.example}
 
-```csharp{11-12}
-// 1) with a text containing SVG content
-var svgContent = File.ReadAllText("pdf-icon.svg");
+<div id="basic-usage"></div>
+
+The graphic can come from a file or from text with SVG content:
+
+```csharp
+// a file
+container.Svg("logo.svg");
+
+// text
+var svgContent = File.ReadAllText("logo.svg");
 container.Svg(svgContent);
-
-// 2) with a file path
-container.Svg("pdf-icon.svg")
 ```
 
 ::: details How to fix **FileNotFoundException**
-When loading files using relative paths, please ensure that your files are published along with your application, so it can load them during runtime. The recommended approach is to configure the file to be copied to the build output directory. It can be done by adding the following configuration to your `.csproj` file:
+A relative path works only when the file is copied to the folder with the built application. To do so, add this to your `.csproj` file:
 
 ```xml
 <ItemGroup>
-    <None Update="assets/pdf-icon.svg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="assets/logo.svg" CopyToOutputDirectory="PreserveNewest" />
 </ItemGroup>
 ```
 
@@ -37,80 +43,56 @@ You can also target an entire folder:
 The same setting is also available via the GUI in your preferred IDE.
 :::
 
-:::tip
-SVG content supports the `FitWidth`, `FitHeight` and `FitArea` scaling options and always keeps its aspect ratio. `FitUnproportionally` is available only for raster images. [Learn more](/api-reference/image/basics.html#image-scaling)
-
-For example:
-```csharp{4}
-container
-  .Width(200)
-  .Svg("pdf-icon.svg")
-  .FitArea();
-```
-:::
-
-
-## Example
-
-```csharp{5}
-container.Column(column =>
-{
-    column.Item().Text("The classic PDF icon looks like this:").Bold();
-    column.Item().Height(15);
-    column.Item().Svg(svgContent);
-});
-```
-
-![example](/api-reference/image-svg.webp)
+Size and scaling work the same as in [Image](/api-reference/image/basics.md#image-size), but `Stretch` is not available.
 
 
 ## Preloading
 
-For better performance, especially when reusing the same image, you can preload the SVG image. 
-This ensures that the image is loaded and parsed only once:
+When the same graphic appears many times, load it once to speed up generation:
 
-```csharp{1-2,14-15}
-// in global or static context
-var image = SvgImage.FromFile("pdf-icon.svg");
+```csharp
+// load once, e.g. in a static field
+var logo = SvgImage.FromFile("logo.svg");
 
-Document
-    .Create(document =>
-    {
-        document.Page(page =>
-        {
-            page.Size(PageSizes.A7.Landscape());
-            page.Margin(25);
-            
-            page.Content()
-                .Padding(25)
-                .Svg(image))
-                .FitArea();
-        });
-    })
-    .GeneratePdfAndShow();
+// use many times
+container.Svg(logo);
 ```
 
-## Font Support
+To load the graphic from text, use `SvgImage.FromText`.
 
-Text inside an SVG image uses the same fonts as the rest of the document: the bundled `Lato` font, files deployed along with the application (see [automatic local font registration](/api-reference/text/font-management.md#automatic-local-font-registration)), and fonts registered via the `FontManager` class.
-Fonts installed in the operating system are available only when the `QuestPDF.Settings.UseSystemFonts` setting is enabled.
+
+## Font support
+
+Text inside an SVG uses the same fonts as the rest of the document. Fonts installed in the operating system work only when `QuestPDF.Settings.UseSystemFonts` is enabled. See [Font management](/api-reference/text/font-management.md) for other options.
 
 ::: warning
-The `QuestPDF.Settings.ThrowOnMissingFontFamilies` and `QuestPDF.Settings.ThrowOnMissingTextGlyphs` settings do not apply to SVG content. A missing font family or glyph inside an SVG image does not raise an exception.
+A missing font is replaced with another one without an exception, even when `ThrowOnMissingFontFamilies` or `ThrowOnMissingTextGlyphs` is enabled.
 :::
-
-Learn more in the [font management](/api-reference/text/font-management.md) section.
 
 
 ## Limitations
 
-The SVG module displays SVGs as images with high capabilities and compliance.
-Most SVG files are expected to render correctly, particularly those from popular design tools.
-However, there are some limitations to be aware of.
-If an SVG file does not render as expected after considering the following points, please file an issue.
+Some SVG features are ignored without an error:
 
-Learn more on [the Shopify page](https://shopify.github.io/react-native-skia/docs/images-svg/#svg-support).
+| Not supported                        | In the PDF           | Use instead                                  |
+|--------------------------------------|----------------------|----------------------------------------------|
+| CSS classes and variables, `<style>` | Shapes turn black    | Attributes such as `fill`, or inline `style` |
+| `<symbol>`                           | Element missing      | A `<g>` inside `<defs>`                      |
+| `<marker>`                           | No arrowheads        | A separate `<path>`                          |
+| `<foreignObject>`                    | HTML content missing | A plain `<text>`                             |
+| `feDropShadow`                       | No shadow            | A second shape with `feGaussianBlur`         |
+
+Many design tools write CSS classes by default. If the colors are lost, choose presentation attributes in the export settings.
+
+Shapes with a filter, such as blur, are saved as pixels. They lose sharpness when enlarged and make the file bigger.
 
 ::: warning
-QuestPDF uses transparent colors written as `#AARRGGBB`, while SVG expects `#RRGGBBAA`.
+An SVG needs a `viewBox`, or both `width` and `height`. Otherwise nothing is drawn.
+:::
+
+
+::: info Obsolete API in 2026.12
+| Obsolete                              | Use instead                           |
+|---------------------------------------|---------------------------------------|
+| `container.Svg("logo.svg").FitArea()` | `container.Svg("logo.svg").Contain()` |
 :::
