@@ -1,216 +1,73 @@
 # Shadow
 
-Shadows can enhance the visual depth and separation of elements in a document.
+Draws a shadow behind the box. Add `Background`, otherwise it shows through under the content.
 
-```csharp{3-10}
-container
-    .Border(1, Colors.Black)
-    .Shadow(new BoxShadowStyle
-    {
-        Color = Colors.Grey.Medium, 
-        Blur = 5, 
-        Spread = 5,
-        OffsetX = 5, 
-        OffsetY = 5
-    })
-    .Background(Colors.White)
-    .Padding(15)
-    .Text("Important content");
-```
+<<< @/snippets/shadow/simple.cs{2}
 
-![example](/api-reference/shadow-simple.webp)
+![The text 'Important content' in a white box with a soft grey shadow on the right and at the bottom.](/api-reference/shadow-simple.webp){.example}
+
+The shadow takes no extra space, so leave some room around the box.
+
+<div id="color"></div>
+
+| Property    | Description                                             | Default              |
+|-------------|---------------------------------------------------------|----------------------|
+| **Color**   | Solid or [semi-transparent](/concepts/colors.md#alpha-channel) | `Colors.Grey.Medium` |
+| **Blur**    | Softness of the edges                                   | 0                    |
+| **Spread**  | Extra size on all sides, negative makes it smaller      | 0                    |
+| **OffsetX** | Shift to the right, negative to the left                | 0                    |
+| **OffsetY** | Shift down, negative up                                 | 0                    |
+
+<!--@include: tip-unit.md-->
 
 
 ## Blur
 
-Gets or sets the blur radius of the shadow in points.
-Higher values produce a more diffused shadow with softer edges.
+The higher the value, the softer and wider the shadow.
 
-A value of 0 results in a sharp, unblurred shadow.
+<<< @/snippets/shadow/blur.cs{11}
+
+![Three white boxes labelled 'Blur: 4', 'Blur: 10' and 'Blur: 25', each with a softer and wider shadow.](/api-reference/shadow-blur.webp){.example}
 
 ::: tip
-Values different from 0 may significantly impact performance and enlarge the output file size.
-Use with caution, especially in large documents or when rendering complex shadows.
+Blurred shadows slow down generation and enlarge the file, so avoid them in long documents. A [sharp shadow](#sharp-shadow) has almost no cost.
 :::
-
-```csharp{12}
-.Row(row =>
-{
-    row.Spacing(50);
-
-    foreach (var blur in new[] { 5, 10, 20 })
-    {
-        row.ConstantItem(100)
-            .AspectRatio(1)
-            .Shadow(new BoxShadowStyle
-            {
-                Color = Colors.Grey.Darken1,
-                Blur = blur
-            })
-            .Background(Colors.White);
-    }
-});
-```
-
-![example](/api-reference/shadow-blur.webp)
 
 
 ## Spread
 
-Gets or sets the spread radius of the shadow in points.
+Makes the shadow larger than the box without softening its edges.
 
-Positive values cause the shadow to expand, negative values cause it to contract.
+<<< @/snippets/shadow/spread.cs{12}
 
-```csharp{13}
-.Row(row =>
-{
-    row.Spacing(50);
-
-    foreach (var spread in new[] { 0, 5, 10 })
-    {
-        row.ConstantItem(100)
-            .AspectRatio(1)
-            .Shadow(new BoxShadowStyle
-            {
-                Color = Colors.Grey.Darken1,
-                Blur = 5,
-                Spread = spread
-            })
-            .Background(Colors.White);
-    }
-});
-```
-
-![example](/api-reference/shadow-spread.webp)
+![Three white boxes labelled 'Spread: 0', 'Spread: 5' and 'Spread: 10', each with a wider dark band around it.](/api-reference/shadow-spread.webp){.example}
 
 
-## Offset X
+<div id="offset-x"></div>
+<div id="offset-y"></div>
 
-Gets or sets the horizontal offset of the shadow in points.
+## Offset
 
-Positive values move the shadow to the right, negative values move it to the left.
+Moves the shadow away from the center of the box.
 
-```csharp{13}
-.Row(row =>
-{
-    row.Spacing(50);
-    
-    foreach (var offsetX in new[] { -10, 0, 10 })
-    {
-        row.ConstantItem(100)
-            .AspectRatio(1)
-            .Shadow(new BoxShadowStyle
-            {
-                Color = Colors.Grey.Darken1,
-                Blur = 10,
-                OffsetX = offsetX
-            })
-            .Background(Colors.White);
-    }
-});
-```
+<<< @/snippets/shadow/offset.cs{12-13}
 
-![example](/api-reference/shadow-offset-x.webp)
+![Three white boxes labelled 'Offset: -8', 'Offset: 0' and 'Offset: 8': the shadow is moved up and to the left, centered, and moved down and to the right.](/api-reference/shadow-offset.webp){.example}
 
 
-## Offset Y
+<div id="without-blur-fast"></div>
 
-Gets or sets the vertical offset of the shadow in points.
+## Sharp shadow
 
-Positive values move the shadow downward, negative values move it upward.
+Without blur, the shadow is a plain shape, so it needs an offset or a spread to be visible.
 
-```csharp{13}
-.Row(row =>
-{
-    row.Spacing(50);
-    
-    foreach (var offsetY in new[] { -10, 0, 10 })
-    {
-        row.ConstantItem(100)
-            .AspectRatio(1)
-            .Shadow(new BoxShadowStyle
-            {
-                Color = Colors.Grey.Darken2,
-                Blur = 10,
-                OffsetY = offsetY
-            })
-            .Background(Colors.White);
-    }
-});
-```
+<<< @/snippets/shadow/no-blur.cs{5}
 
-![example](/api-reference/shadow-offset-y.webp)
+![The text 'Sharp shadow' in a white box with a thin blue border and a light blue shadow with hard edges, moved down and to the right.](/api-reference/shadow-no-blur.webp){.example}
 
 
-## Color
+## Rounded corners
 
-Gets or sets the color of the shadow.
-
-```csharp{18}
-.Row(row =>
-{
-    row.Spacing(50);
-    
-    var colors = new[]
-    {
-        Colors.Red.Darken2,
-        Colors.Green.Darken2,
-        Colors.Blue.Darken2
-    };
-    
-    foreach (var color in colors)
-    {
-        row.ConstantItem(100)
-            .AspectRatio(1)
-            .Shadow(new BoxShadowStyle
-            {
-                Color = color,
-                Blur = 10
-            })
-            .Background(Colors.White);
-    }
-});
-```
-
-![example](/api-reference/shadow-color.webp)
-
-
-## Without Blur (Fast)
-
-Shadows can be applied without any blur effect for a sharper appearance.
-
-This approach is faster and results in significantly smaller file sizes, making it suitable for performance-sensitive applications.
-
-```csharp{10,22}
-.Row(row =>
-{
-    row.Spacing(50);
-
-    row.ConstantItem(100)
-        .AspectRatio(1)
-        .Shadow(new BoxShadowStyle
-        {
-            Color = Colors.Grey.Lighten1,
-            Blur = 0, 
-            OffsetX = 8,
-            OffsetY = 8
-        })
-        .Border(1, Colors.Black)
-        .Background(Colors.White);
-    
-    row.ConstantItem(100)
-        .AspectRatio(1)
-        .Shadow(new BoxShadowStyle
-        {
-            Color = Colors.Grey.Lighten1,
-            Blur = 0,
-            OffsetX = 8,
-            OffsetY = 8
-        })
-        .Border(1, Colors.Black)
-        .CornerRadius(16)
-        .Background(Colors.White);
-});
-```
-
-![example](/api-reference/shadow-no-blur.webp)
+::: tip
+Place `CornerRadius` right next to `Shadow`, in any order. See [Rounded corners](/api-reference/rounded-corners.md) for examples.
+:::

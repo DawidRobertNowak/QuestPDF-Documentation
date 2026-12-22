@@ -1119,7 +1119,7 @@ export const featureTree: FeatureArea[] = [
               {
                 name: "Offset",
                 keywords: "OffsetX OffsetY distance direction",
-                link: "/api-reference/shadow#offset-x"
+                link: "/api-reference/shadow#offset"
               },
               { name: "Color", keywords: "transparency", link: "/api-reference/shadow#color" }
             ]
