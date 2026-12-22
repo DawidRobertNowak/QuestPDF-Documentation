@@ -1154,13 +1154,13 @@ export const featureTree: FeatureArea[] = [
             items: [
               {
                 name: "Scaling and fitting",
-                keywords: "FitWidth FitHeight FitArea FitUnproportionally stretch",
+                keywords: "FitWidth FitHeight Contain Cover Stretch crop FitArea FitUnproportionally",
                 link: "/api-reference/image/basics#image-scaling"
               },
               {
                 name: "Size limit",
                 keywords: "Width Height maximum constrain physical size",
-                link: "/api-reference/image/basics#limiting-image-size"
+                link: "/api-reference/image/basics#image-size"
               }
             ]
           },

@@ -1,28 +1,30 @@
+---
+outline: false
+---
+
 # Image
 
-Use this element to embed images into your document. By default, it preserves the image's original aspect ratio, ensuring that your visuals remain undistorted.
+Places an image in the document. It can come from a file, a byte array or a stream.
 
-Supported image format: JPEG, PNG, BMP, WEBP.
-
-## Usage
-
-There are several ways to add an image to your document:
+<div id="usage"></div>
 
 ```csharp
-// 1) a binary array
-byte[] imageData = File.ReadAllBytes("path/to/logo.png")
-container.Image(imageData)
+// a file
+container.Image("logo.png");
 
-// 2) a fileName
-container.Image("path/myFile.png")
+// a byte array, such as an image from a database
+byte[] imageData = File.ReadAllBytes("logo.png");
+container.Image(imageData);
 
-// 3) a stream
-using var stream = new FileStream("logo.png", FileMode.Open);
+// a stream
+using var stream = File.OpenRead("logo.png");
 container.Image(stream);
 ```
 
+Supported formats: JPEG, PNG, BMP and WEBP. For vector graphics, see [SVG](/api-reference/image/svg.md).
+
 ::: details How to fix **FileNotFoundException**
-When loading files using relative paths, please ensure that your files are published along with your application, so it can load them during runtime. The recommended approach is to configure the file to be copied to the build output directory. It can be done by adding the following configuration to your `.csproj` file:
+A relative path works only when the file is copied to the folder with the built application. To do so, add this to your `.csproj` file:
 
 ```xml
 <ItemGroup>
@@ -41,128 +43,48 @@ You can also target an entire folder:
 The same setting is also available via the GUI in your preferred IDE.
 :::
 
+
+<div id="limiting-image-size"></div>
+
+## Image size
+
+By default, an image fills the available width, even a small icon. Set the [width or height](/api-reference/width.md), and the other side adjusts. With both, the whole image fits inside the given area.
+
+<<< @/snippets/image/image-size.cs{14}
+
+![The same checkbox icon twice: without a size it is large and fills its half of the page, with a set width it is small.](/api-reference/image-size.webp){.example}
+
 ::: tip
-Please note that there is a significant difference between image resolution (number of pixels vertically and horizontally) and its physical size described in points.
-Therefore, the resolution of an image is not used for determining its physical size on the document.
+The number of pixels does not determine the size in the document, only the sharpness. The more an image is enlarged, the blurrier it gets.
 :::
-
-#### Example
-
-```csharp{8-11}
-.Column(column =>
-{
-    column.Spacing(10);
-
-    column.Item().Text("My photo gallery:").Bold();
-
-    column.Item().Row(row =>
-    {
-        row.Spacing(10);
-        row.RelativeItem().Image("photo-gallery-1.jpg");
-        row.RelativeItem().Image("photo-gallery-2.jpg");
-    });
-
-    column.Item().Row(row =>
-    {
-        row.Spacing(10);
-        row.RelativeItem().Image("photo-gallery-3.jpg");
-        row.RelativeItem().Image("photo-gallery-4.jpg");
-    });
-});
-```
-
-![example](/api-reference/image-example.webp)
 
 
 ## Image scaling
 
-When working with the Image element, controlling how it adjusts to available space is crucial for achieving the desired layout. 
-By default, the image scales to fill the full width of its container while maintaining its aspect ratio.
+These methods decide what happens when the image and its area have different proportions:
 
-#### Fitting options
+| Method        | Description                                      |
+|---------------|--------------------------------------------------|
+| **FitWidth**  | Fills the width, the height adjusts              |
+| **FitHeight** | Fills the height, the width adjusts              |
+| **Contain**   | Shows everything, some space may stay empty      |
+| **Cover**     | Fills the area, cuts off what extends beyond it  |
+| **Stretch**   | Fills the area, distorts the image               |
 
-| Method                  | Description                                                                                                                                                                                    |
-|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **FitWidth**            | Scales the image to fill the full width of its container. This is the default behavior.                                                                                                        |
-| **FitHeight**           | Stretches the image vertically to fit the full available height. Often used with height-constraining elements like `Height`, `MaxHeight`, etc.                                                 |
-| **FitArea**             | Combines `FitWidth` and `FitHeight`. Resizes the image to utilize all available space, preserving its aspect ratio. Fills width or height based on container size. An optimal and safe choice. |
-| **FitUnproportionally** | Adjusts the image to fill all available space, disregarding original proportions. This can lead to distorted scaling and is generally not recommended for most cases.                          |
+`Cover` and `Stretch` need an area with a set width and height, otherwise the image may not appear.
 
-<!--@include: ../tip-layout-constraints.md-->
+<<< @/snippets/image/image-scaling.cs{12,22,32,42,52,62}
 
-#### Example
+![The same mountain photo in six blue frames, two per row: 'FitWidth' leaves space at the bottom, 'FitHeight' on the right, 'Contain' shows the whole photo in both frames, 'Cover' cuts off the top and bottom, 'Stretch' flattens the photo.](/api-reference/image-scaling.webp){.example}
 
-```csharp{10,21,32,43,54}
-.Column(column =>
-{
-    column.Item().PaddingBottom(5).Text("FitWidth").Bold();
-    column.Item()
-        .Width(200)
-        .Height(150)
-        .Border(4)
-        .BorderColor(Colors.Red.Medium)
-        .Image("photo.jpg")
-        .FitWidth();
-
-    column.Item().Height(15);
-
-    column.Item().PaddingBottom(5).Text("FitHeight").Bold();
-    column.Item()
-        .Width(200)
-        .Height(100)
-        .Border(4)
-        .BorderColor(Colors.Red.Medium)
-        .Image("photo.jpg")
-        .FitHeight();
-    
-    column.Item().Height(15);
-
-    column.Item().PaddingBottom(5).Text("FitArea 1").Bold();
-    column.Item()
-        .Width(200)
-        .Height(100)
-        .Border(4)
-        .BorderColor(Colors.Red.Medium)
-        .Image("photo.jpg")
-        .FitArea();
-    
-    column.Item().Height(15);
-    
-    column.Item().PaddingBottom(5).Text("FitArea 2").Bold();
-    column.Item()
-        .Width(200)
-        .Height(150)
-        .Border(4)
-        .BorderColor(Colors.Red.Medium)
-        .Image("photo.jpg")
-        .FitArea();
-    
-    column.Item().Height(15);
-
-    column.Item().PaddingBottom(5).Text("FitUnproportionally").Bold();
-    column.Item()
-        .Width(200)
-        .Height(50)
-        .Border(4)
-        .BorderColor(Colors.Red.Medium)
-        .Image("photo.jpg")
-        .FitUnproportionally();
-});
-```
-
-![example](/api-reference/image-scaling.webp)
+::: danger
+When another method stands between the size and `Image`, choose the scaling yourself. By default, the image then fills the width, and if it is too tall for the area, a layout exception is thrown.
+:::
 
 
-## Limiting image size
-
-The PDF standard uses points to describe size, where there are 72 points in 1 inch. `Image` uses pixels to describe content. However, pixel does not have any meaningful size. Only when you specify DPI (dots per inch), is it possible to determine a pixel's size. The QuestPDF library always scales an image, because determining physical image size based on its resolution does not make sense.
-
-To force an image to take a specified area, you can use any of the constraining elements. The simplest ones are `Width` and `Height`, e.g.:
-
-```csharp
-container
-    .Width(1, Unit.Inch)
-    .Image(ImageElement.Image)
-```
-
-Please note that because the `Image` element uses a proper scaling setting by default, you do not need to use both `Width` and `Height` (the image aspect ratio is preserved).
+::: info Obsolete API in 2026.12
+| Obsolete                                            | Use instead                             |
+|-----------------------------------------------------|-----------------------------------------|
+| `container.Image("logo.png").FitArea()`             | `container.Image("logo.png").Contain()` |
+| `container.Image("logo.png").FitUnproportionally()` | `container.Image("logo.png").Stretch()` |
+:::
