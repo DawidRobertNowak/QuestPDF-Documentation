@@ -1,87 +1,89 @@
+---
+outline: false
+---
+
 # Maps
 
-QuestPDF provides seamless integration with Mapbox Static Maps API, allowing you to embed high-quality, customizable maps into your PDF documents. 
-This integration offers a reliable and efficient way to include geographical visualizations in your reports, documents, or any PDF output.
+QuestPDF can display maps from any service that returns them as images. The example below uses the [Mapbox Static Images API](https://docs.mapbox.com/api/maps/static-images/), a paid service with a [free tier](https://www.mapbox.com/pricing).
 
-::: info
-This section provides examples of how to integrate the Mapbox service with QuestPDF.
-This service is paid but provides a generous free tier, including commercial usage.
+<div id="example"></div>
 
-- [Mapbox official homepage](https://www.mapbox.com)
-- [Mapbox pricing](https://www.mapbox.com/pricing)
-- [Static images API](https://docs.mapbox.com/api/maps/static-images/)
-- [Static images API Playground](https://docs.mapbox.com/playground/static/)
-:::
-
-
-# Example
-
-The code below presents a simple helper class that fetches a map image based on the provided coordinates, zoom level, and dimensions.
+## Download the map
 
 ::: warning
-Please generate your own access token via your Mapbox account before deploying.
+You need your own access token. [Generate it](https://console.mapbox.com/account/access-tokens/) in your Mapbox account and save it in the `MAPBOX_ACCESS_TOKEN` environment variable, not in the code.
 :::
 
-```csharp
-static class MapboxStaticMapRenderer
+Add this class to your project:
+
+```csharp{15-16}
+static class MapboxClient
 {
+    private const string BaseUrl =
+        "https://api.mapbox.com/styles/v1/mapbox/streets-v12/static";
+
     private static readonly HttpClient HttpClient = new();
 
-    private const string MapboxBaseUrl = "https://api.mapbox.com/styles/v1/mapbox/streets-v12/static";
-    private const string AccessToken = "<MAPBOX_TOKEN>";
-
-    public static async Task<byte[]?> FetchStaticMapAsync(double longitude, double latitude, float zoom, int width, int height)
+    public static Task<byte[]> FetchMapAsync(
+        double longitude,
+        double latitude,
+        double zoom,
+        int width,
+        int height)
     {
-        var longitudeString = longitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        var latitudeString = latitude.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        var url = $"{MapboxBaseUrl}/{longitudeString},{latitudeString},{zoom},0,0/{width}x{height}@2x?access_token={AccessToken}";
+        var token = Environment
+            .GetEnvironmentVariable("MAPBOX_ACCESS_TOKEN");
 
-        try
-        {
-            var response = await HttpClient.GetAsync(url);
-            return await response.Content.ReadAsByteArrayAsync();
-        }
-        catch (Exception ex)
-        {
-            return null;
-        }
+        // decimal numbers need a dot in every system language
+        var position = FormattableString.Invariant(
+            $"{longitude},{latitude},{zoom}");
+        var size = $"{width}x{height}@2x";
+
+        return HttpClient.GetByteArrayAsync(
+            $"{BaseUrl}/{position}/{size}?access_token={token}");
     }
 }
 ```
 
-You can use the helper class implemented above to fetch a map image and embed it in your document.
+Width and height can be up to 1280 each. The `@2x` suffix doubles the number of pixels, so the map is sharper.
 
-```csharp{1,18-21}
-var map = await MapboxStaticMapRenderer.FetchStaticMapAsync(19.9376052f, 50.0616087f, 10, 500, 400);
+An invalid token or a connection problem causes an `HttpRequestException`.
+
+
+## Add it to the document
+
+Download the map first, then create the document. The layout code cannot wait for a response from the server.
+
+```csharp{1-6,22}
+var map = await MapboxClient.FetchMapAsync(
+    longitude: 19.9376,
+    latitude: 50.0616,
+    zoom: 10,
+    width: 500,
+    height: 400);
 
 Document
-    .Create(document =>
+    .Create(document => document.Page(page =>
     {
-        document.Page(page =>
+        page.ContinuousSize(550);
+        page.Margin(25);
+
+        page.Content().Column(column =>
         {
-            page.ContinuousSize(550);
-            page.Margin(25);
+            column.Item().Text("Map of Kraków").FontSize(20).Bold();
+            column.Item()
+                .Text("Capital of Lesser Poland Voivodeship")
+                .FontSize(16)
+                .Light();
 
-            page.Content()
-                .Column(column =>
-                {
-                    column.Item().Text("Map of Kraków").FontSize(20).Bold();
-                    column.Item().Text("Capital of Lesser Poland Voivodeship").FontSize(16).Light();
-                    column.Item().Height(15);
-
-                    column.Item()
-                        .Background(Colors.Grey.Lighten3)
-                        .ShowIf(map != null)
-                        .Image(map);
-                });
+            column.Item().PaddingTop(15).Image(map);
         });
-    })
+    }))
     .GeneratePdf("map.pdf");
 ```
 
-![example](/api-reference/map.webp)
+![A document with the heading 'Map of Kraków' and a map of the city with its surroundings; the Mapbox logo and the copyright notice are at the bottom of the map.](/api-reference/map.webp){.example}
 
 ::: warning
-Always fetch the map before starting PDF generation. 
-The map retrieval is an asynchronous operation and should not be performed during document generation.
+Keep the Mapbox logo and the "© Mapbox © OpenStreetMap" notice visible. See [Attribution](https://docs.mapbox.com/help/dive-deeper/attribution/) for the rules on printed maps.
 :::
