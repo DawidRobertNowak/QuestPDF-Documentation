@@ -1,182 +1,95 @@
 # Line
 
-The Line component allows you to render simple yet customizable vertical and horizontal lines within your layout. 
+Draws a vertical or horizontal line of the given thickness. Its length comes from the layout: all the available height or width.
 
-These lines can serve as visual dividers, helping to structure and improve the readability of your content. 
-You can specify the thickness of the line and optionally customize its color.
 
 ## Vertical
 
-Renders a vertical line with a specified thickness.
+<<< @/snippets/line/vertical-line-example.cs{6}
 
-```csharp{8-9}
-container
-    .Row(row =>
-    {
-        row.AutoItem().Text("Text on the left");
-        
-        row.AutoItem()
-            .PaddingHorizontal(15)
-            .LineVertical(3)
-            .LineColor(Colors.Blue.Medium); // optional
-        
-        row.AutoItem().Text("Text on the right");
-    });
-```
-
-![example](/api-reference/line-vertical.webp)
+![Two texts next to each other with a black vertical line between them.](/api-reference/line-vertical.webp){.example}
 
 
 ## Horizontal
 
-Renders a horizontal line with a specified thickness.
+<<< @/snippets/line/horizontal-line-example.cs{6}
 
-```csharp{8-9}
-container
-    .Column(column =>
-    {
-        column.Item().Text("Text above the line");
-        
-        column.Item()
-            .PaddingVertical(10)
-            .LineHorizontal(2)
-            .LineColor(Colors.Blue.Medium); // optional
-        
-        column.Item().Text("Text below the line");
-    });
+![Two texts, one above the other, with a black horizontal line between them.](/api-reference/line-horizontal.webp){.example}
+
+::: warning
+A line without length is not visible, and no error is reported. Set the missing size in these cases:
+
+| Line           | Not visible                               | Add      |
+|----------------|-------------------------------------------|----------|
+| **Vertical**   | Directly in a column item                 | `Height` |
+| **Horizontal** | In `AutoItem`, after `AlignCenter` or `Shrink` | `Width`  |
+:::
+
+::: tip
+To draw a slanted line, add `Rotate`:
+
+```csharp
+container.Width(100).Rotate(30).LineHorizontal(2);
 ```
 
-![example](/api-reference/line-horizontal.webp)
+It does not reserve extra space, so the line can overlap other content. See [Rotate](/api-reference/rotate.md) for details.
+:::
 
 
 ## Thickness
 
-It is possible to modify how pronounced the line appears by adjusting its thickness.
+<<< @/snippets/line/thickness.cs{6}
 
-```csharp{10}
-container
-    .Column(column =>
-    {
-        column.Spacing(20);
+![Four black horizontal lines, each twice as thick as the previous one.](/api-reference/line-thickness.webp){.example}
 
-        foreach (var thickness in new[] { 1, 2, 4, 8 })
-        {
-            column.Item()
-                .Width(200)
-                .LineHorizontal(thickness);
-        }
-    });
-```
+<!--@include: tip-unit.md-->
 
-![example](/api-reference/line-thickness.webp)
+::: tip
+Lines much thinner than 1 point may look uneven on the screen, depending on the zoom level. For a delicate line, choose a lighter color instead.
+
+Thickness 0 does not hide the line: PDF viewers still draw it, as thin as they can.
+:::
 
 
-## Solid Color
+## Solid color
 
-Specifies the color for the line.
+The default color is black. Use `LineColor` to change it:
 
-```csharp{18}
-container
-    .Column(column =>
-    {
-        var colors = new[]
-        {
-            Colors.Red.Medium,
-            Colors.Green.Medium,
-            Colors.Blue.Medium,
-        };
-        
-        column.Spacing(20);
+<<< @/snippets/line/solid-color.cs{4}
 
-        foreach (var color in colors)
-        {
-            column.Item()
-                .Width(200)
-                .LineHorizontal(5)
-                .LineColor(color);
-        }
-    });
-```
+![A blue horizontal line.](/api-reference/line-color-solid.webp){.example}
 
-![example](/api-reference/line-color-solid.webp)
+<!--@include: tip-color.md-->
 
 
 ## Gradient
 
-Applies a linear gradient to a line using the specified colors.
+`LineGradient` blends two or more colors, spread evenly from left to right or from top to bottom. It takes precedence over `LineColor`.
 
-```csharp{9,14,19}
-container
-    .Column(column =>
-    {
-        column.Spacing(20);
+<<< @/snippets/line/gradient.cs{4}
 
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineGradient([Colors.Red.Medium, Colors.Orange.Medium]);
-
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineGradient([Colors.Orange.Medium, Colors.Yellow.Medium, Colors.Lime.Medium]);
-
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineGradient([Colors.Blue.Lighten2, Colors.LightBlue.Lighten1, Colors.Cyan.Medium, Colors.Teal.Darken1, Colors.Green.Darken2]);
-    });
-```
-
-![example](/api-reference/line-color-gradient.webp)
+![A horizontal line that changes from light blue to navy.](/api-reference/line-color-gradient.webp){.example}
 
 
-## Dash Pattern
+## Dash pattern
 
-Configures a dashed pattern for the line.
+`LineDashPattern` accepts the lengths of dashes and gaps in turn. For example, `[2, 3]` creates a dash of 2 points followed by a 3-point gap. The pattern repeats along the whole line.
 
-For example, a pattern of `[2, 3]` creates a dash of 2 units followed by a gap of 3 units.
+<<< @/snippets/line/dash-pattern.cs{5-7}
+
+![Three dashed lines: with short dashes, with long dashes, and with short and long dashes in turn.](/api-reference/line-dash-pattern.webp){.example}
 
 ::: warning
-The length of the pattern array must be even.
+The number of values must be even. Otherwise, an exception is thrown.
 :::
 
-```csharp{9,14,19}
-container
-    .Column(column =>
-    {
-        column.Spacing(20);
 
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineDashPattern([4f, 4f]);
+<div id="complex-example"></div>
 
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineDashPattern([12f, 12f]);
+## Combining styles
 
-        column.Item()
-            .Width(200)
-            .LineHorizontal(5)
-            .LineDashPattern([4f, 4f, 12f, 4f]);
-    });
-```
+A dash pattern works with both a solid color and a gradient:
 
-![example](/api-reference/line-dash-pattern.webp)
+<<< @/snippets/line/complex.cs{4-5}
 
-
-## Complex Example
-
-It is possible to combine multiple options to create a more complex line style.
-
-```csharp
-container
-    .Width(300)
-    .LineHorizontal(8)
-    .LineDashPattern([4, 4, 8, 8, 12, 12])
-    .LineGradient([Colors.Red.Medium, Colors.Orange.Medium, Colors.Yellow.Medium]);
-```
-
-![example](/api-reference/line-example.webp)
+![A dashed line with dashes of three lengths that change from light blue to navy.](/api-reference/line-example.webp){.example}
