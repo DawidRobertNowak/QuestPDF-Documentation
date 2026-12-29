@@ -51,7 +51,7 @@ Size and scaling work the same as in [Image](/api-reference/image/basics.md#imag
 When the same graphic appears many times, load it once to speed up generation:
 
 ```csharp
-// load once, e.g. in a static field
+// load once
 var logo = SvgImage.FromFile("logo.svg");
 
 // use many times
@@ -87,7 +87,7 @@ Many design tools write CSS classes by default. If the colors are lost, choose p
 Shapes with a filter, such as blur, are saved as pixels. They lose sharpness when enlarged and make the file bigger.
 
 ::: warning
-An SVG needs a `viewBox`, or both `width` and `height`. Otherwise nothing is drawn.
+An SVG needs a `viewBox`, or both `width` and `height`. Otherwise it takes no space, so it disappears or covers other content.
 :::
 
 
