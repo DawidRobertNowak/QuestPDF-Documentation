@@ -158,7 +158,7 @@ export const featureTree: FeatureArea[] = [
           {
             name: "Document structure",
             note: "one class, a method per section",
-            keywords: "organize private methods Element readable modular",
+            keywords: "organize private methods Compose Element readable modular",
             link: "/concepts/code-patterns/document-structure"
           },
           {

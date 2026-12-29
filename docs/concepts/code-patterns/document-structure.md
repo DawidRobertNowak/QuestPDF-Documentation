@@ -1,129 +1,54 @@
-# Code pattern: document code structure
+---
+outline: false
+---
 
-Organizing your code effectively is crucial for maintainability and readability. 
-A recommended approach is to encapsulate your document generation within a single class, while breaking down the document structure into well-named private methods.
+# Document structure
 
-This pattern allows you to separate the overall document structure from the implementation details of individual sections, making your code more modular and easier to maintain as your documents grow in complexity.
+Organizing your code effectively is crucial for maintainability and readability.
+A recommended approach is to encapsulate the document generation within a single class, and divide it into well-named private methods.
 
-```csharp{16-25}
-public class MyReport
-{
-    public byte[] GenerateReport()
-    {
-        return Document
-            .Create(document =>
-            {
-                document.Page(page =>
-                {
-                    page.Size(PageSizes.A5);
-                    page.DefaultTextStyle(x => x.FontSize(20));
-                    page.Margin(25);
+This pattern separates the overall structure from the implementation details of individual sections, making your code more modular as the document grows in complexity.
 
-                    page.Content()
-                        .PaddingBottom(15)
-                        .Column(column =>
-                        {
-                            column.Item().Element(ReportTitle);
-                            column.Item().PageBreak();
-                            column.Item().Element(RedSection);
-                            column.Item().PageBreak();
-                            column.Item().Element(GreenSection);
-                            column.Item().PageBreak();
-                            column.Item().Element(BlueSection);
-                        });
 
-                    page.Footer().AlignCenter().Text(text => text.CurrentPageNumber());
-                });
-            })
-            .GeneratePdf();
-    }
+## Example
 
-    private void ReportTitle(IContainer container)
-    {
-        container.Extend()
-            .AlignCenter()
-            .AlignMiddle()
-            .Text("Multi-section report")
-            .FontSize(48)
-            .Bold();
-    }
-    
-    // dumb implementation of different document sections
-    
-    private void RedSection(IContainer container)
-    {
-        container.Column(column =>
-        {
-            column.Spacing(15);
+`Compose` takes a method and places its content inside the container. In the example below, `CreateDocument` reads like a table of contents, while each section is described separately and can take any number of pages:
 
-            column.Item().Text("Red section")
-                .FontColor(Colors.Red.Darken2).FontSize(32).Bold();
+<<< @/snippets/code-pattern-document-structure/example.cs{13,15,17,20}
 
-            column.Item().Text(Placeholders.Paragraph()).Light();
+<div class="sheets">
 
-            foreach (var rowNumber in Enumerable.Range(0, 2))
-            {
-                column.Item().Row(row =>
-                {
-                    row.Spacing(15);
+![Page 1: the title 'Annual report' in the center.](/patterns-and-practices/code-pattern-document-structure-0.webp){.example}
+![Page 2: the section 'Summary' on a blue background.](/patterns-and-practices/code-pattern-document-structure-1.webp){.example}
 
-                    foreach (var columnNumber in Enumerable.Range(0, 3))
-                        row.RelativeItem().AspectRatio(4 / 3f).Background(Colors.Red.Lighten4);
-                });
-            }
-        });
-    }
-    
-    private void GreenSection(IContainer container)
-    {
-        container.Column(column =>
-        {
-            column.Spacing(15);
+</div>
+<div class="sheets">
 
-            column.Item().Text("Green section")
-                .FontColor(Colors.Green.Darken2).FontSize(32).Bold();
+![Page 3: the beginning of the section 'Details', with the parts 'Winter' and 'Spring'.](/patterns-and-practices/code-pattern-document-structure-2.webp){.example}
+![Page 4: the rest of the section 'Details', with the parts 'Summer' and 'Autumn'.](/patterns-and-practices/code-pattern-document-structure-3.webp){.example}
 
-            column.Item().Text(Placeholders.Paragraph()).Light();
+</div>
 
-            foreach (var rowNumber in Enumerable.Range(0, 4))
-            {
-                column.Item().Row(row =>
-                {
-                    row.Spacing(15);
+The class can then be used anywhere in the project:
 
-                    foreach (var columnNumber in Enumerable.Range(0, 3))
-                        row.RelativeItem().AspectRatio(4 / 3f).Background(Colors.Green.Lighten4);
-                });
-            }
-        });
-    }
-    
-    private void BlueSection(IContainer container)
-    {
-        container.Column(column =>
-        {
-            column.Spacing(15);
-
-            column.Item().Text("Blue section")
-                .FontColor(Colors.Blue.Darken2).FontSize(32).Bold();
-
-            column.Item().Text(Placeholders.Paragraph()).Light();
-
-            foreach (var rowNumber in Enumerable.Range(0, 6))
-            {
-                column.Item().Row(row =>
-                {
-                    row.Spacing(15);
-
-                    foreach (var columnNumber in Enumerable.Range(0, 3))
-                        row.RelativeItem().AspectRatio(4 / 3f).Background(Colors.Blue.Lighten4);
-                });
-            }
-        });
-    }
-}
+```csharp
+new AnnualReport()
+    .CreateDocument()
+    .GeneratePdf("annual-report.pdf");
 ```
 
-<object data="/patterns-and-practices/code-pattern-document-structure.pdf" type="application/pdf" class="pdf-viewer">
-  <p>Unable to display PDF file. <a href="/patterns-and-practices/code-pattern-document-structure.pdf">Download</a> instead.</p>
-</object>
+
+## Parameters
+
+To reuse one method with different data, call it inside a lambda expression:
+
+<<< @/snippets/code-pattern-document-structure/parameters.cs{4,7}
+
+![Two addresses side by side: 'From', 12 Long Street, Kraków and 'To', 5 Garden Square, London.](/patterns-and-practices/code-pattern-document-structure-parameters.webp){.example}
+
+
+::: info Obsolete API in 2026.12
+| Obsolete                     | Use instead                  |
+|------------------------------|------------------------------|
+| `container.Element(Summary)` | `container.Compose(Summary)` |
+:::
