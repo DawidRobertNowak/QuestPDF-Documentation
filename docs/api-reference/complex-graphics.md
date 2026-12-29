@@ -1,79 +1,38 @@
-# Complex Graphics
+---
+outline: false
+---
 
-QuestPDF supports various built-in drawing capabilities, but there may be times when you need to include more sophisticated or custom graphics in your PDF. 
-One powerful way to achieve this is by embedding SVG content dynamically. 
-This allows you to draw custom shapes, gradients, and other visual elements that go beyond available functionalities.
+# Complex graphics
 
+Shapes without a built-in method, such as arrows or slanted edges, can be drawn as [SVG](/api-reference/image/svg.md). Write a function that receives the available size and returns the image, so it always fits the content.
 
-## Rounded Rectangle
+<div id="rounded-rectangle"></div>
+<div id="dotted-line"></div>
 
-This example shows how to draw a custom rectangle behind the text. 
-It fills the available space, has rounded corners, and a gradient fill.
-
-```csharp{3-17}
-.Layers(layers =>
-{
-    layers.Layer().Svg(size =>
-    {
-        return $"""
-                <svg width="{size.Width}" height="{size.Height}" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop stop-color="#00E5FF" offset="0%"/>
-                        <stop stop-color="#2979FF" offset="100%"/>
-                      </linearGradient>
-                    </defs>
-                
-                    <rect x="0" y="0" width="{size.Width}" height="{size.Height}" rx="{size.Height / 2}" ry="{size.Height / 2}" fill="url(#backgroundGradient)" />
-                </svg>
-                """;
-    });
-
-    layers.PrimaryLayer()
-        .PaddingVertical(10)
-        .PaddingHorizontal(20)
-        .Text("QuestPDF")
-        .FontColor(Colors.White)
-        .FontSize(32)
-        .ExtraBlack();
-});
-```
-
-![example](/api-reference/complex-graphics-rounded-rectangle-with-gradient.webp)
+::: tip
+Some effects do not need SVG: [gradients](/api-reference/background.md#gradient), [rounded corners](/api-reference/rounded-corners.md), [shadows](/api-reference/shadow.md) and [dotted lines](/api-reference/line.md#dash-pattern).
+:::
 
 
-## Dotted Line
+## Slanted header
 
-This example creates structure similar to a table of contents with dotted lines connecting the page numbers to the titles.
+The shape is drawn in `BackgroundLayer`, so it is as large as the text with its padding.
 
-```csharp{15-22}
-.Column(column =>
-{
-    column.Spacing(5);
-    
-    foreach (var i in Enumerable.Range(1, 5))
-    {
-        var pageNumber = i * 7 + 4;
-        
-        column.Item().Row(row =>
-        {
-            row.AutoItem().Text($"{i}.");
-            row.ConstantItem(10);
-            row.AutoItem().Text(Placeholders.Label());
+<<< @/snippets/complex-graphics/slanted-header.cs{2,4}
 
-            row.RelativeItem().PaddingHorizontal(3).OffsetY(20).Height(2).Svg(size =>
-            {
-                return $"""
-                        <svg width="{size.Width}" height="{size.Height}" xmlns="http://www.w3.org/2000/svg">
-                            <line x1="0" y1="0" x2="{size.Width}" y2="0" fill="none" stroke="black" stroke-width="2" stroke-dasharray="2 6" />
-                        </svg>
-                        """;
-            });
+![The white title 'Annual report' on a blue background with a slanted bottom edge.](/api-reference/complex-graphics-slanted-header.webp){.example}
 
-            row.AutoItem().Text($"{pageNumber}");
-        });
-    }
-});
-```
+::: warning
+Always use `FormattableString.Invariant`. Some system languages write decimal numbers with a comma, which makes the shape disappear without an error.
+:::
 
-![example](/api-reference/complex-graphics-dotted-line.webp)
+
+## Order status
+
+One function can draw the same shape in different colors and sizes:
+
+<<< @/snippets/complex-graphics/order-status.cs{10-11,19}
+
+![Three arrows in a row: 'Ordered' and 'Shipped' in blue, 'Delivered' in grey.](/api-reference/complex-graphics-order-status.webp){.example}
+
+To draw with code instead of SVG text, see [SkiaSharp integration](/api-reference/skiasharp-integration.md).

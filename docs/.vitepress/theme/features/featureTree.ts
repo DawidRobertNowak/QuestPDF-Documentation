@@ -1263,7 +1263,7 @@ export const featureTree: FeatureArea[] = [
           {
             name: "Complex graphics",
             note: "custom shapes drawn as SVG",
-            keywords: "Svg drawing dotted leader line rounded rectangle gradient vector",
+            keywords: "Svg drawing path arrow polygon slanted edge vector",
             link: "/api-reference/complex-graphics"
           },
           {
