@@ -1,94 +1,56 @@
+---
+outline: false
+---
+
 # Optimization
 
-Images can be a significant factor in the file size of your PDF documents.
-QuestPDF provides several options to help you optimize images for the best balance between quality and file size.
+Before an image is placed in a PDF file, QuestPDF scales it down to the size it takes on the page and compresses the result. The default settings suit most documents. Change them when the file is too large or the images are not sharp enough.
 
 
 ## Image compression
 
-Image compression is a setting that controls the balance between an image's file size and its visual fidelity during compression.
-Higher quality values preserve more detail with larger file sizes, while lower values reduce file size at the cost of potential image degradation, such as blurriness or artifacts.
+Compression reduces the file size at the cost of visual quality. The default level is `High`.
 
-::: tip
-Opaque images are JPEG-encoded based on this setting, while images with an alpha channel default to PNG format, disregarding this option.
+<<< @/snippets/image/compression-setting.cs{7,11}
+
+Each photo has a close-up on its right.
+
+![The same mountain landscape twice, each time with a close-up of the sky and a peak. The top close-up is blocky and has distorted colors, while the bottom one is smooth.](/api-reference/image-compression.webp){.example}
+
+The last column shows how much space the photo from this example takes. The original file has 1266 KB.
+
+| ImageCompressionQuality | JPEG quality (out of 100) | Size in the PDF |
+|-------------------------|---------------------------|-----------------|
+| **Best**                | 100                       | 925 KB          |
+| **VeryHigh**            | 90                        | 282 KB          |
+| **High**                | 75                        | 127 KB          |
+| **Medium**              | 50                        | 80 KB           |
+| **Low**                 | 25                        | 47 KB           |
+| **VeryLow**             | 10                        | 22 KB           |
+
+::: warning
+This setting does not change images with an alpha channel (transparency), because they are saved as PNG. To make them smaller, lower the DPI.
 :::
-
-#### Available compression quality settings:
-
-| Enum Value                           | JPEG Quality (out of 100) |
-|--------------------------------------|---------------------------|
-| ImageCompressionQuality.**Best**     | 100                       |
-| ImageCompressionQuality.**VeryHigh** | 90                        |
-| ImageCompressionQuality.**High**     | 75                        |
-| ImageCompressionQuality.**Medium**   | 50                        |
-| ImageCompressionQuality.**Low**      | 25                        |
-| ImageCompressionQuality.**VeryLow**  | 10                        |
-
-#### Example:
-
-```csharp{9,15}
-.Column(column =>
-{
-    column.Spacing(10);
-    
-    // low quality = smaller output file
-    column
-        .Item()
-        .Image("photo.jpg")
-        .WithCompressionQuality(ImageCompressionQuality.VeryLow);
-        
-    // high quality / fidelity = larger output file
-    column
-        .Item()
-        .Image("photo.jpg")
-        .WithCompressionQuality(ImageCompressionQuality.High);
-});
-```
-
-![example](/api-reference/image-compression.webp)
 
 
 ## Image DPI
 
-Image DPI (dots-per-inch) is a measure of an image's resolution that indicates how many individual dots (or pixels) fit into one inch of a printed image.
-Higher DPI values result in greater detail and sharpness, making images appear clearer when printed, while lower DPI values can cause images to look blurry or pixelated.
+DPI (dots per inch) describes the density of pixels on the page. A higher value gives a sharper image and a larger file.
 
-#### Calculation
+For example, an image that takes 3×4 inches on the page is scaled down to 900×1200 pixels at 300 DPI. A smaller original is never enlarged.
 
-The target resolution is computed by multiplying the DPI with the physical image size on the document.
-Consider an image of dimensions 3x4 inches. Using a DPI value of 300, the final resolution translates to 900x1200 pixels.
+The default is 288. When the value is too low, the image becomes blurry:
 
-If the input image has lower resolution that the one calculated from the DPI setting, it will NOT be rescaled.
+<<< @/snippets/image/dpi-setting.cs{7,11}
 
-#### Example
-
-```csharp{9,15}
-.Column(column =>
-{
-    column.Spacing(10);
-    
-    // lower raster dpi = lower resolution, pixelation
-    column
-        .Item()
-        .Image("photo.jpg")
-        .WithRasterDpi(16);
-    
-    // higher raster dpi = higher resolution
-    column
-        .Item()
-        .Image("photo.jpg")
-        .WithRasterDpi(72);
-});
-```
-
-![example](/api-reference/image-dpi.webp)
+![The same mountain landscape twice. The left photo is blurry with visible pixels, while the right one is sharp.](/api-reference/image-dpi.webp){.example}
 
 
 ## Global settings
 
-It is possible to globally alter the default image compression quality and raster DPI for all images in the document.
+Both values can be set for the entire document. Settings of a single image take priority.
 
-```csharp{9-16}
+```csharp{9-13}
 Document
     .Create(document =>
     {
@@ -99,22 +61,25 @@ Document
     })
     .WithSettings(new DocumentSettings
     {
-        // default: ImageCompressionQuality.High;
         ImageCompressionQuality = ImageCompressionQuality.Medium,
-
-        // default: 288
-        ImageRasterDpi = 14
+        ImageRasterDpi = 144
     })
-    .GeneratePdf("image-global-settings.pdf");
+    .GeneratePdf("document.pdf");
 ```
+
+`ImageRasterDpi` also controls the quality of other elements that PDF cannot store as vector graphics, such as blurred shadows.
 
 
 ## Using original image
 
-When enabled, the library does not resize the image to achieve the target DPI, nor compress it with target image quality.
+The `UseOriginalImage` method skips both scaling and compression. Use it for images that are already optimized or have to keep their full quality.
 
 ```csharp{3}
 container
     .Image("photo.jpg")
     .UseOriginalImage();
 ```
+
+::: info
+The [GenerateImages](/concepts/generating-output.md) method always uses original images, so the settings from this page do not affect its results.
+:::
