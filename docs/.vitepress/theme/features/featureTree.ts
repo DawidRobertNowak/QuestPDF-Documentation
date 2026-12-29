@@ -1251,7 +1251,7 @@ export const featureTree: FeatureArea[] = [
           {
             name: "Barcodes and QR codes",
             note: "with ZXing.Net",
-            keywords: "EAN-8 EAN-13 UPC Code 39 Code 93 Code 128 Codabar ITF Data Matrix Aztec PDF 417 MaxiCode 1D 2D scan",
+            keywords: "EAN-8 EAN-13 UPC Code 39 Code 93 Code 128 Codabar ITF Data Matrix Aztec PDF 417 1D 2D scan",
             link: "/api-reference/barcodes"
           },
           {
