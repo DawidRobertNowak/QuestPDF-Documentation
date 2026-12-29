@@ -1,9 +1,8 @@
 container.Text(text =>
 {
-    text.Line("Delivery address").Bold();
-    text.Line("Emma Brown");
-    text.Line("12 Garden Street");
-    text.Line("London");
-    text.EmptyLine();
+    text.Span("Delivery address\n").Bold();
+    text.Span("Emma Brown\n");
+    text.Span("12 Garden Street\n");
+    text.Span("London\n\n");
     text.Span("Please leave the parcel at the reception.");
 });

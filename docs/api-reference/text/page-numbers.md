@@ -48,10 +48,6 @@ In the example below, the first page is a table of contents. Each chapter is a s
 
 </div>
 
-::: warning
-When the given name does not exist, for example because of a typo, the document shows the number 123 instead of throwing an exception.
-:::
-
 
 ## Custom formatting
 

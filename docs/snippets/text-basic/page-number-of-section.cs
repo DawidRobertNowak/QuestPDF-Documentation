@@ -23,7 +23,7 @@ container.Column(column =>
 
         column.Item().Section(chapter).Text(text =>
         {
-            text.Line(chapter).FontSize(60);
+            text.Span(chapter + "\n").FontSize(60);
             text.Span(Placeholders.LoremIpsum());
         });
     }

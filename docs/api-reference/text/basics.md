@@ -32,11 +32,7 @@ It is also possible to format specific parts of the text content using spans:
 
 ## Multiple lines
 
-| Method        | What it adds                                                       |
-|---------------|--------------------------------------------------------------------|
-| **Span**      | Text that stays on the current line, next to the previous content. |
-| **Line**      | Text followed by a line break.                                     |
-| **EmptyLine** | A line break only. Called after `Line`, it leaves a blank line.    |
+Consecutive spans stay on the same line. Put `\n` where a new line should start. Two in a row leave a blank line:
 
 <<< @/snippets/text-basic/lines.cs
 
@@ -84,4 +80,11 @@ text.Hyperlink("QuestPDF website", "https://www.questpdf.com");
 
 ::: tip
 Learn more about links in text and around other content in the [Hyperlinks](/api-reference/hyperlink.md) section.
+:::
+
+::: info Obsolete API in 2026.12
+| Obsolete                   | Use instead                  |
+|----------------------------|------------------------------|
+| `text.Line("First line")`  | `text.Span("First line\n")`  |
+| `text.EmptyLine()`         | `text.Span("\n")`            |
 :::

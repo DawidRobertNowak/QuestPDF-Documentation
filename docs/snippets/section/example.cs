@@ -37,7 +37,7 @@ container.Column(column =>
 
         column.Item().Section(term.Name).Text(text =>
         {
-            text.Line(term.Name).FontSize(32);
+            text.Span(term.Name + "\n").FontSize(32);
             text.Span(term.Meaning);
         });
     }

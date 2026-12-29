@@ -57,7 +57,7 @@ This method is available only inside the handler.
 ## Paragraph Spacing
 
 Adjusts the vertical gap between successive paragraphs for improved readability.
-A new one starts after each `\n` character or a call to the `Line` method.
+A new one starts after each `\n` character.
 
 <<< @/snippets/paragraph-style/spacing.cs{3}
 

@@ -42,7 +42,7 @@ Some programs write transparency at the end: `#RRGGBBAA`. Colors inside [SVG](/a
 
 ## Transparency
 
-`WithAlpha` sets how transparent a color is. It takes a fraction from 0 (invisible) to 1 (solid), or an integer from 0 to 255.
+`WithOpacity` makes a color transparent, from 0 (invisible) to 1 (solid).
 
 <<< @/snippets/colors/transparency.cs{7}
 
@@ -71,3 +71,9 @@ Available colors: `Red`, `Pink`, `Purple`, `DeepPurple`, `Indigo`, `Blue`, `Ligh
 </llm-only>
 
 <MaterialColorList />
+
+::: info Obsolete API in 2026.12
+| Obsolete                       | Use instead                      |
+|--------------------------------|----------------------------------|
+| `Colors.Black.WithAlpha(0.5f)` | `Colors.Black.WithOpacity(0.5f)` |
+:::

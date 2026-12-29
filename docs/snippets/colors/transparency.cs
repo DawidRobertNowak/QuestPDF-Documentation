@@ -4,7 +4,7 @@ container.Layers(layers =>
 
     layers.Layer()
         .AlignBottom()
-        .Background(Colors.Black.WithAlpha(0.5f))
+        .Background(Colors.Black.WithOpacity(0.5f))
         .Padding(15)
         .Text("Caption on a half-transparent background")
         .FontColor(Colors.White);
