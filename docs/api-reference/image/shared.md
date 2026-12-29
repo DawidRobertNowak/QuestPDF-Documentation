@@ -1,62 +1,39 @@
+---
+outline: false
+---
+
 # Shared Images
 
-When generating a PDF with multiple items that use the same image, processing the image repeatedly can negatively affect both performance and the final file size. 
+A repeated image, such as an icon or a logo, can be loaded once and shared. Without sharing, QuestPDF scales and compresses it again for each use, and the PDF file contains many copies.
 
-Consider the following scenario: you want to create a list of items, each displaying the same image. 
-In the naive approach, for each item, the following steps occur:
-1) Load the image file from the file system.
-2) Parse the file into an image object.
-3) Scale and compress the image using the specified settings.
-4) Embed the processed image as a separate resource in the PDF document.
+Create an `Image` object and pass it wherever the image is needed:
 
-Because these steps are repeated for every list item, the overall process becomes inefficient, and the PDF may end up including multiple copies of the same image.
+<<< @/snippets/image/shared-images.cs{6,13}
 
-:::info
-Starting with the 2025.4.0 version, the library automatically detects when static assets (images loaded via local file paths) are used, and enhances performance by caching them to avoid redundant processing.
+![A list of three travel tasks, each with the same checkbox icon on the left.](/api-reference/image-shared.webp){.example}
+
+For a photo repeated 20 times, sharing reduces the PDF size from 418 KB to 22 KB and makes generation about 20 times faster.
+
+
+## Sharing between documents
+
+The same object can be used in many documents, also when they are generated at the same time. Load it once and keep it for the lifetime of the application:
+
+```csharp{3,7}
+public static class Assets
+{
+    public static readonly Image Logo = Image.FromFile("logo.png");
+}
+
+// in any document
+container.Image(Assets.Logo);
+```
+
+
+## Automatic sharing
+
+Files up to 1 MB provided as a path are shared automatically, so they do not need an `Image` object. Larger files, byte arrays and streams are loaded again for each use.
+
+::: warning
+An automatically shared file is kept in memory until the application is closed. When it changes on the disk, documents still show the old version. To always use the current one, provide the content instead of the path: `container.Image(File.ReadAllBytes("chart.png"))`.
 :::
-
-
-#### Example: inefficient image processing
-
-Below is an example where the image is loaded and processed for each item:
-
-```csharp{9}
-.Column(column =>
-{
-    column.Spacing(15);
-
-    foreach (var i in Enumerable.Range(0, 5))
-    {
-        column.Item().Row(row =>
-        {
-            row.AutoItem().Width(24).Image("checkbox.png");
-            row.RelativeItem().PaddingLeft(8).AlignMiddle().Text(Placeholders.Label()).FontSize(16);
-        });
-    }
-});
-```
-
-![example](/api-reference/image-shared.png)
-
-#### Solution: shared image resources
-
-To avoid redundant processing, load the image once and reuse it across all items. 
-This approach improves performance and reduces the final PDF file size:
-
-```csharp{5,11}
-.Column(column =>
-{
-    column.Spacing(15);
-
-    var image = Image.FromFile("checkbox.png");
-    
-    foreach (var i in Enumerable.Range(0, 5))
-    {
-        column.Item().Row(row =>
-        {
-            row.AutoItem().Width(24).Image(image);
-            row.RelativeItem().PaddingLeft(8).AlignMiddle().Text(Placeholders.Label()).FontSize(16);
-        });
-    }
-});
-```
