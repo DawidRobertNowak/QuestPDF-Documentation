@@ -1,52 +1,46 @@
+---
+outline: false
+---
+
 # Dynamic Images
 
-QuestPDF provides flexible layouts, which means the optimal image resolution cannot always be determined in advance. 
-To ensure the best clarity, especially when generating maps or charts, it's important to produce images at a specific resolution (or a multiple of that resolution for retina displays).
+Images created in code, such as maps or charts, look best when their resolution matches the size on the page. A dynamic image does this for you: provide a function, and QuestPDF calls it with the required width and height in pixels.
 
-This dynamic image element behaves similarly to static images. 
-However, instead of accepting a preloaded image, it expects a function that receives the available space and returns the image as a binary array.
+<<< @/snippets/image/dynamic-image.cs{13,16}
 
-```csharp{15,19}
-container
-    .Column(column =>
-    {
-        column.Spacing(10);
+![A sentence about the flag of Poland with a sharp drawing of it below: a white stripe above a red one.](/api-reference/image-dynamic.webp){.example}
 
-        column.Item().Text(text =>
-        {
-            text.Span("The national flag of Poland").Bold();
-            text.Span(" consists of two horizontal stripes of equal width, the upper one white and the lower one red.");
-        });
-        
-        column.Item()
-            .AspectRatio(80 / 50f)
-            .Border(2)
-            .Image(GenerateNationalFlagOfPoland);
-    });
+QuestPDF calculates `size` from the layout. Here, the flag takes 300 × 187.5 points, which gives 1200 × 750 pixels at the default 288 DPI.
 
-// using SkiaSharp for custom image generation
-byte[]? GenerateNationalFlagOfPoland(GenerateDynamicImageDelegatePayload context)
+The function returns a PNG, JPEG or WEBP file as a byte array, so any drawing library can be used. See [SkiaSharp integration](/api-reference/skiasharp-integration.md) to install the one from this example.
+
+::: warning
+A dynamic image fills all available space. Limit its height, for example with `Height` or `AspectRatio`. Otherwise, it takes the rest of the page and moves the following content to the next one.
+:::
+
+::: tip
+Graphics made of shapes and text are better generated as SVG: `container.Svg(size => ...)`. They stay sharp at any zoom level. See [Charts](/api-reference/charts.md) for examples.
+:::
+
+
+## DPI and size in points
+
+A line drawn with the same number of pixels becomes thinner as the DPI grows. To keep its thickness, calculate the number of pixels from it:
+
+```csharp
+container.Image(payload =>
 {
-    using var whitePaint = new SKPaint
-    {
-        Color = SKColors.White,
-    };
-                
-    using var redPaint = new SKPaint
-    {
-        Color = SKColor.Parse("#BB0A30"),
-    };
+    // 1 point in pixels
+    var lineThickness = 1 * payload.Dpi / 72f;
 
-    using var bitmap = new SKBitmap(context.ImageSize.Width, context.ImageSize.Height);
-    using var canvas = new SKCanvas(bitmap);
-                
-    canvas.DrawRect(0, 0, context.ImageSize.Width, context.ImageSize.Height / 2, whitePaint);
-    canvas.DrawRect(0, context.ImageSize.Height / 2, context.ImageSize.Width, context.ImageSize.Height, redPaint);
-    canvas.Flush();
-
-    using var content = bitmap.Encode(SKEncodedImageFormat.Png, 100);
-    return content.ToArray();
-}
+    return DrawMap(payload.ImageSize, lineThickness);
+});
 ```
 
-![example](/api-reference/image-dynamic.webp)
+| Property           | Description                 |
+|--------------------|-----------------------------|
+| **ImageSize**      | Size to draw, in pixels     |
+| **AvailableSpace** | Size on the page, in points |
+| **Dpi**            | Density of pixels           |
+
+See [Optimization](/api-reference/image/optimization.md#image-dpi) to change the DPI.

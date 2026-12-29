@@ -16,6 +16,7 @@ const commonUsings = [
 const rareUsings = [
     { types: /\bFontManager\b/, using: 'using QuestPDF.Drawing; // FontManager' },
     { types: /\b(DynamicContext|GenerateDynamicImageDelegatePayload)\b/, using: 'using QuestPDF.Elements; // DynamicContext, GenerateDynamicImageDelegatePayload' },
+    { types: /\bSK(Canvas|Bitmap|Paint|Color)\b/, using: 'using SkiaSharp; // SKCanvas, SKBitmap, SKPaint, from the SkiaSharp NuGet package' },
 ];
 
 const csharpBlock = /^ *```(?:cs|csharp)\b.*\n[\s\S]*?^ *```/gm;
