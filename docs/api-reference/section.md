@@ -8,8 +8,6 @@ outline: false
 A **Section** is a named part of the document, which can span multiple pages.
 A **SectionLink** creates a clickable area that takes the reader to its beginning.
 
-It is also possible to [display page numbers](/api-reference/text/page-numbers.md#section-related) for each section, which is particularly useful when generating tables of contents or cross-references.
-
 
 ## Example
 
@@ -30,6 +28,17 @@ In the example below, the first page lists all terms. Clicking one of them opens
 ::: warning
 When the given name does not exist, for example because of a typo, the link leads nowhere instead of throwing an exception. If two sections share the same one, the reader may land in the wrong place.
 :::
+
+
+## Table of contents
+
+Sections also provide [page numbers](/api-reference/text/page-numbers.md#section-related), which stay correct when the content changes. In the example below, each row is a link to a chapter:
+
+<<< @/snippets/section/table-of-contents.cs{9,23,31}
+
+![Three chapter titles connected by dotted lines with their page numbers: Introduction 2, Research 3 and Summary 4.](/api-reference/section-table-of-contents-0.webp){.example}
+
+`MaxWidth` breaks long titles into lines. Without it, a title wider than the page causes an exception.
 
 
 ## Inside text
