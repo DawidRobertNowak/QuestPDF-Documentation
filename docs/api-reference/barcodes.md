@@ -15,7 +15,7 @@ dotnet add package ZXing.Net
 
 ## Barcode
 
-<<< @/snippets/barcode/barcode-example.cs{24,36}
+<<< @/snippets/barcode/barcode-example.cs{24-37}
 
 ![A product name and ID on a grey background, with a barcode on a white box to the right and the number 1234 5670 under it.](/api-reference/barcode.webp){.example}
 
@@ -24,7 +24,7 @@ EAN-8 accepts exactly 7 digits. The eighth, used to detect scanning errors, is a
 
 ## QR code
 
-<<< @/snippets/barcode/qrcode-example.cs{22,34}
+<<< @/snippets/barcode/qrcode-example.cs{22-35}
 
 ![A text with a link to the QuestPDF website and a QR code on a white box to the right.](/api-reference/qrcode.webp){.example}
 
