@@ -146,20 +146,20 @@ export const featureTree: FeatureArea[] = [
     icon: faCode,
     items: [
       {
-        name: "Code patterns",
-        keywords: "best practices conventions maintainable",
+        name: "Execution order",
+        note: "the order of chained calls changes the result",
+        keywords: "fluent API method chaining sequence",
+        link: "/concepts/code-patterns/execution-order"
+      },
+      {
+        name: "Reusable content",
+        keywords: "code patterns",
         items: [
           {
-            name: "Execution order",
-            note: "the order of chained calls changes the result",
-            keywords: "fluent API method chaining sequence",
-            link: "/concepts/code-patterns/execution-order"
-          },
-          {
-            name: "Document structure",
-            note: "one class, a method per section",
-            keywords: "organize private methods Compose Element readable modular",
-            link: "/concepts/code-patterns/document-structure"
+            name: "Which pattern to choose",
+            note: "from the simplest to the most powerful",
+            keywords: "overview compare reuse helper style method component DRY duplicate best practices conventions maintainable",
+            link: "/concepts/code-patterns/reusable-content"
           },
           {
             name: "Local helpers",
@@ -174,18 +174,57 @@ export const featureTree: FeatureArea[] = [
             link: "/concepts/code-patterns/content-styling"
           },
           {
+            name: "Document structure",
+            note: "one class, a method per section",
+            keywords: "organize private methods Compose Element readable modular",
+            link: "/concepts/code-patterns/document-structure"
+          },
+          {
             name: "Extension methods",
             note: "your own Fluent API methods",
             keywords: "custom static class reuse across documents",
             link: "/concepts/code-patterns/extension-methods"
+          },
+          {
+            name: "Components",
+            note: "reusable building blocks",
+            keywords: "IComponent Component Compose EmptyContainer encapsulate class module widget slots",
+            link: "/concepts/code-patterns/components"
           }
         ]
       },
       {
-        name: "Components",
-        note: "reusable building blocks",
-        keywords: "IComponent Component Compose EmptyContainer encapsulate class module widget slots",
-        link: "/concepts/code-patterns/components",
+        name: "Data-driven content",
+        keywords: "dynamic composition runtime",
+        items: [
+          {
+            name: "Conditional formatting",
+            keywords: "highlight threshold rules color-code negative values red green value-based depends on data",
+            link: "/concepts/dynamic-composition/conditional-formatting"
+          },
+          {
+            name: "Configurable tables",
+            note: "columns chosen at runtime",
+            keywords: "dynamic columns configuration report builder user-defined JSON generic export",
+            link: "/concepts/dynamic-composition/configurable-tables"
+          },
+          {
+            name: "Mixed content blocks",
+            note: "headings, paragraphs and images in any order",
+            keywords: "polymorphic pattern matching switch CMS rich content quotes block types",
+            link: "/concepts/dynamic-composition/mixed-content-blocks"
+          },
+          {
+            name: "Nested content",
+            note: "trees of any depth",
+            keywords: "recursion recursive hierarchy tree categories organization structure bill of materials indentation",
+            link: "/concepts/dynamic-composition/nested-content"
+          }
+        ]
+      },
+      {
+        name: "Per-page content",
+        keywords: "page number dynamic",
         items: [
           {
             name: "Dynamic components",
@@ -219,38 +258,15 @@ export const featureTree: FeatureArea[] = [
         ]
       },
       {
-        name: "Dynamic composition",
-        keywords: "data-driven runtime",
+        name: "Draft and debug",
+        keywords: "prototyping prototype mock sample fake dummy test data debugging troubleshoot diagnose",
         items: [
           {
-            name: "Mixed content blocks",
-            note: "headings, paragraphs and images in any order",
-            keywords: "polymorphic pattern matching switch CMS rich content quotes block types",
-            link: "/concepts/dynamic-composition/mixed-content-blocks"
+            name: "Placeholder element",
+            note: "box that stands in for unfinished content",
+            keywords: "wireframe mockup gray label icon",
+            link: "/api-reference/placeholder"
           },
-          {
-            name: "Conditional formatting",
-            keywords: "highlight threshold rules color-code negative values red green value-based depends on data",
-            link: "/concepts/dynamic-composition/conditional-formatting"
-          },
-          {
-            name: "Configurable tables",
-            note: "columns chosen at runtime",
-            keywords: "dynamic columns configuration report builder user-defined JSON generic export",
-            link: "/concepts/dynamic-composition/configurable-tables"
-          },
-          {
-            name: "Nested content",
-            note: "trees of any depth",
-            keywords: "recursion recursive hierarchy tree categories organization structure bill of materials indentation",
-            link: "/concepts/dynamic-composition/nested-content"
-          }
-        ]
-      },
-      {
-        name: "Prototyping",
-        keywords: "prototype mock sample fake dummy test data",
-        items: [
           {
             name: "Placeholder text",
             note: "lorem ipsum, names, emails, dates, numbers",
@@ -267,18 +283,6 @@ export const featureTree: FeatureArea[] = [
             keywords: "Placeholders Image random picture gradient",
             link: "/concepts/prototyping#image"
           },
-          {
-            name: "Placeholder element",
-            note: "box that stands in for unfinished content",
-            keywords: "wireframe mockup gray label icon",
-            link: "/api-reference/placeholder"
-          }
-        ]
-      },
-      {
-        name: "Debugging",
-        keywords: "troubleshoot diagnose",
-        items: [
           {
             name: "Debug area",
             note: "labeled outline around content",

@@ -136,43 +136,39 @@ export default defineConfig<ThemeConfig>({
                 icon: faCode,
                 collapsed: true,
                 items: [
+                    { text: 'Execution order', link: '/concepts/code-patterns/execution-order' },
                     {
-                        text: 'Code patterns',
+                        text: 'Reusable content',
                         items: [
-                            { text: 'Execution order', link: '/concepts/code-patterns/execution-order' },
-                            { text: 'Document structure', link: '/concepts/code-patterns/document-structure' },
+                            { text: 'Overview', link: '/concepts/code-patterns/reusable-content' },
                             { text: 'Local helpers', link: '/concepts/code-patterns/local-helpers' },
                             { text: 'Content styling', link: '/concepts/code-patterns/content-styling' },
+                            { text: 'Document structure', link: '/concepts/code-patterns/document-structure' },
                             { text: 'Extension methods', link: '/concepts/code-patterns/extension-methods' },
+                            { text: 'Components', link: '/concepts/code-patterns/components' },
                         ]
                     },
                     {
-                        text: 'Components',
+                        text: 'Data-driven content',
                         items: [
-                            { text: 'Components', link: '/concepts/code-patterns/components' },
+                            { text: 'Conditional formatting', link: '/concepts/dynamic-composition/conditional-formatting' },
+                            { text: 'Configurable tables', link: '/concepts/dynamic-composition/configurable-tables' },
+                            { text: 'Mixed content blocks', link: '/concepts/dynamic-composition/mixed-content-blocks' },
+                            { text: 'Nested content', link: '/concepts/dynamic-composition/nested-content' },
+                        ]
+                    },
+                    {
+                        text: 'Per-page content',
+                        items: [
                             { text: 'Dynamic components', link: '/concepts/code-patterns/dynamic-components' },
                             { text: 'Capture content position', link: '/concepts/code-patterns/capture-content-position' },
                         ]
                     },
                     {
-                        text: 'Dynamic composition',
+                        text: 'Draft and debug',
                         items: [
-                            { text: 'Mixed content blocks', link: '/concepts/dynamic-composition/mixed-content-blocks' },
-                            { text: 'Conditional formatting', link: '/concepts/dynamic-composition/conditional-formatting' },
-                            { text: 'Configurable tables', link: '/concepts/dynamic-composition/configurable-tables' },
-                            { text: 'Nested content', link: '/concepts/dynamic-composition/nested-content' },
-                        ]
-                    },
-                    {
-                        text: 'Prototyping',
-                        items: [
-                            { text: 'Placeholder content', link: '/concepts/prototyping' },
                             { text: 'Placeholder element', link: '/api-reference/placeholder' },
-                        ]
-                    },
-                    {
-                        text: 'Debugging',
-                        items: [
+                            { text: 'Placeholder content', link: '/concepts/prototyping' },
                             { text: 'Debug area', link: '/api-reference/debug-area' },
                             { text: 'Debug pointer', link: '/api-reference/debug-pointer' },
                         ]

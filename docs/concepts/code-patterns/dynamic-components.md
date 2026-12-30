@@ -9,7 +9,7 @@ Unlike standard components that render once for the entire document, dynamic com
 
 This page-specific rendering gives you access to crucial context information like the current page number, total page count, and available space.
 
-To only show or hide content on selected pages, use the simpler [ShowIf](/api-reference/show-if.md) method.
+To only show or hide content on selected pages, use the simpler [ShowIf](/api-reference/show-if.md) method. When nothing depends on the page, an ordinary [component](/concepts/code-patterns/components.md) is enough.
 
 
 <div id="alternating-side-of-page-numbers"></div>

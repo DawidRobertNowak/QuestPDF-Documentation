@@ -62,6 +62,9 @@ The first four pages stay the same, followed by the new ones:
 </div>
 
 
+When a section is needed in many documents, turn it into a [component](/concepts/code-patterns/components.md).
+
+
 ::: info Obsolete API in 2026.12
 | Obsolete                       | Use instead                    |
 |--------------------------------|--------------------------------|

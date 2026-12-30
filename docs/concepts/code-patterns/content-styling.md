@@ -27,6 +27,8 @@ The `StyleIf` method applies a style only when the condition is met, without bre
 
 See [Conditional formatting](/concepts/dynamic-composition/conditional-formatting.md) for other options.
 
+When the same style is needed in many documents, turn it into an [extension method](/concepts/code-patterns/extension-methods.md).
+
 
 ::: info Obsolete API in 2026.12
 | Obsolete                       | Use instead                  |
