@@ -196,12 +196,12 @@ export const featureTree: FeatureArea[] = [
               {
                 name: "Page numbers on alternating sides",
                 keywords: "odd even left right book duplex",
-                link: `${dynamicComponents}#alternating-side-of-page-numbers`
+                link: `${dynamicComponents}#page-numbers-on-alternating-sides`
               },
               {
                 name: "Progress bar",
                 keywords: "reading indicator progressbar",
-                link: `${dynamicComponents}#progressbar`
+                link: `${dynamicComponents}#progress-bar`
               },
               {
                 name: "Table with per-page subtotals",
