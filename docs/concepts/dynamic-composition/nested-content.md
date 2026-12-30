@@ -2,8 +2,7 @@
 outline: false
 ---
 
-
-# Dynamic composition: nested content
+# Nested content
 
 Hierarchical data appears in many documents: product category trees, organization structures, tables of contents, nested bills of materials, and so on.
 Such structures usually have an arbitrary depth that is known only at runtime.
@@ -11,73 +10,38 @@ Such structures usually have an arbitrary depth that is known only at runtime.
 Because QuestPDF layouts are composed with ordinary C# methods, rendering a tree is as simple as writing a method that calls itself for each child node.
 
 
-#### Data model
+## Data model
 
 Each node holds its own data and a list of child nodes:
 
-```csharp
-public sealed record CategoryNode(
-    string Name, 
-    int ProductCount, 
-    List<CategoryNode> Children);
-```
+<<< @/snippets/nested-content/model.cs
 
-```csharp
-var catalog = new CategoryNode("All products", 231, [
-    new("Electronics", 154, [
-        new("Computers", 89, [
-            new("Laptops", 52, []),
-            new("Desktops", 37, [])
-        ]),
-        new("Audio", 65, [])
-    ]),
-    new("Office supplies", 77, [
-        new("Paper", 41, []),
-        new("Writing instruments", 36, [])
-    ])
-]);
-```
+In the example below, a category may contain other categories:
+
+<<< @/snippets/nested-content/data.cs
 
 
-#### Composition
+## Composition
 
-The composition method renders the current node and then invokes itself for every child.
-The `depth` parameter is incremented on each level and controls the left indentation, making the hierarchy visible.
+The method places the name of the current node, and then calls itself for every child:
 
-```csharp{6,13-17}
-private void ComposeCategory(IContainer container, CategoryNode node, int depth = 0)
-{
-    container.Column(column =>
-    {
-        column.Item()
-            .PaddingLeft(depth * 25)
-            .Text(text =>
-            {
-                text.Span(node.Name).SemiBold();
-                text.Span($"  ({node.ProductCount} products)").FontColor(Colors.Grey.Medium);
-            });
+<<< @/snippets/nested-content/tree.cs{8,9}
 
-        foreach (var child in node.Children)
-        {
-            column.Item()
-                .PaddingTop(8)
-                .Element(x => ComposeCategory(x, child, depth + 1));
-        }
-    });
-}
-```
+The indentation is added inside the parent, so it grows with each level.
 
-::: tip
-The `Column` element supports paging, so even large trees flow naturally across multiple pages.
+
+<div id="usage"></div>
+
+## Example
+
+To create the whole tree, call the method with the root node:
+
+<<< @/snippets/nested-content/example.cs
+
+![A tree of product categories. Each level is moved further to the right: All products, Electronics, Computers, Laptops.](/patterns-and-practices/dynamic-composition-recursive-content.webp){.example}
+
+Large trees flow naturally across multiple pages.
+
+::: danger
+Each level leaves less space for the text. In a very deep tree, words are first broken into single letters, and when even those do not fit, an exception is thrown.
 :::
-
-
-#### Usage
-
-To start the recursion, invoke the composition method with the root node:
-
-```csharp
-container.Element(content => ComposeCategory(content, catalog));
-```
-
-![example](/patterns-and-practices/dynamic-composition-recursive-content.webp)

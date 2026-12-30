@@ -35,7 +35,7 @@ To create one, prepend each item with a number.
 ## Nested lists
 
 Nested lists structure items hierarchically, with sub-items under the main entries. 
-They can be implemented by adjusting indentation levels or, for dynamic data, by using recursive functions.
+They can be implemented by adjusting indentation levels or, for dynamic data, by using [recursive functions](/concepts/dynamic-composition/nested-content.md).
 
 The example uses a local helper function, `AddListItem`, whose first argument is the nesting level.
 
