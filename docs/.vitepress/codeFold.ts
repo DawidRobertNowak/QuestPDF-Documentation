@@ -2,7 +2,8 @@ import type { ShikiTransformer } from 'shiki'
 import type { Element, ElementContent } from 'hast'
 
 /* `<<< @/snippets/x/y.cs{11 cs fold}`: the body of each local function in the snippet folds behind a "{ … }" pill on the
-   line below its signature, as in the Getting started code. A click on the pill opens it (theme/codeFold.ts).
+   line below its signature, as in the Getting started code. A click on the pill opens it, the arrow in the left margin opens and closes it (theme/codeFold.ts).
+   A method with highlighted lines stays open.
    The folded lines stay in the code: Copy takes them (the pill is `vp-copy-ignore`), and so does llms.txt. */
 
 const signature = /^\s*(?:(?:static|async|private|public)\s+)*[\w<>\[\],?]+\s+\w+\(.*\)\s*$/
@@ -14,6 +15,9 @@ const indentOf = (text: string) => text.length - text.trimStart().length
 
 const isLine = (node: ElementContent): node is Element =>
     node.type === 'element' && node.tagName === 'span' && String(node.properties.class ?? '').split(/[\s,]+/).includes('line')
+
+const isHighlighted = (node: ElementContent) =>
+    node.type === 'element' && String(node.properties.class ?? '').split(/[\s,]+/).includes('highlighted')
 
 export const foldLocalFunctions: ShikiTransformer = {
     name: 'questpdf:fold-local-functions',
@@ -39,6 +43,10 @@ export const foldLocalFunctions: ShikiTransformer = {
             const close = lines.find(each => indentOf(textOf(each.node)) === indentOf(textOf(line)) && textOf(each.node).trim().startsWith('}'))
 
             if (!close)
+                continue
+
+            /* a method with highlighted lines is what the example is about: it stays open */
+            if (lines.some(each => each.at < close.at && isHighlighted(each.node)))
                 continue
 
             /* the "{ … }" pill takes the place of the body, on a line of its own at the body's indent, so it is never
@@ -68,6 +76,14 @@ export const foldLocalFunctions: ShikiTransformer = {
                     }
                 ]
             }
+
+            /* the arrow has no text (it is drawn in DocPages.css), so Copy does not take it */
+            line.children.unshift({
+                type: 'element',
+                tagName: 'button',
+                properties: { type: 'button', class: ['code-fold-arrow'], 'data-fold': String(fold), 'aria-label': 'Method body', 'aria-expanded': 'false' },
+                children: []
+            })
 
             code.children.splice(i + 1, hidden.length, pillLine, {
                 type: 'element',

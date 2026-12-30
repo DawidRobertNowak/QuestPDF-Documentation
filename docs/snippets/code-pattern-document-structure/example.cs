@@ -1,4 +1,4 @@
-public class AnnualReport
+public class MultiSectionReport
 {
     public Document CreateDocument()
     {
@@ -12,9 +12,9 @@ public class AnnualReport
             {
                 column.Item().Compose(TitlePage);
                 column.Item().PageBreak();
-                column.Item().Compose(Summary);
+                column.Item().Compose(RedSection);
                 column.Item().PageBreak();
-                column.Item().Compose(Details);
+                column.Item().Compose(GreenSection);
             });
 
             page.Footer().Compose(PageNumber);
@@ -26,40 +26,69 @@ public class AnnualReport
         container
             .Extend()
             .AlignMiddle()
-            .Text("Annual report")
+            .Text("Multi-section report")
             .AlignCenter()
-            .FontColor(Colors.LightBlue.Darken2)
             .FontSize(48)
             .Bold();
     }
 
-    private void Summary(IContainer container)
+    private void RedSection(IContainer container)
     {
-        container
-            .Background(Colors.LightBlue.Lighten4)
-            .Padding(20)
-            .Column(column =>
-            {
-                column.Spacing(10);
-                column.Item().Text("Summary").FontSize(24).Bold();
-                column.Item().Text(Placeholders.LoremIpsum());
-            });
-    }
-
-    private void Details(IContainer container)
-    {
-        string[] quarters = ["Winter", "Spring", "Summer", "Autumn"];
-
         container.Column(column =>
         {
-            column.Spacing(10);
-            column.Item().Text("Details").FontSize(24).Bold();
+            column.Spacing(15);
 
-            foreach (var quarter in quarters)
+            column.Item()
+                .Background(Colors.Red.Lighten3)
+                .Padding(10)
+                .Text("Red section")
+                .FontSize(24)
+                .Bold();
+
+            column.Item().Text(Placeholders.LoremIpsum());
+
+            column.Item().Inlined(inlined =>
             {
-                column.Item().Text(quarter).FontSize(20);
-                column.Item().Text(Placeholders.LoremIpsum());
-            }
+                inlined.Spacing(15);
+
+                for (var i = 0; i < 6; i++)
+                {
+                    inlined.Item()
+                        .Width(106)
+                        .Height(75)
+                        .Background(Colors.Red.Lighten3);
+                }
+            });
+        });
+    }
+
+    private void GreenSection(IContainer container)
+    {
+        container.Column(column =>
+        {
+            column.Spacing(15);
+
+            column.Item()
+                .Background(Colors.Green.Lighten3)
+                .Padding(10)
+                .Text("Green section")
+                .FontSize(24)
+                .Bold();
+
+            column.Item().Text(Placeholders.LoremIpsum());
+
+            column.Item().Inlined(inlined =>
+            {
+                inlined.Spacing(15);
+
+                for (var i = 0; i < 12; i++)
+                {
+                    inlined.Item()
+                        .Width(106)
+                        .Height(75)
+                        .Background(Colors.Green.Lighten3);
+                }
+            });
         });
     }
 

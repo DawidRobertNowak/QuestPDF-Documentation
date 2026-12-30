@@ -330,6 +330,40 @@ html.dark .vp-doc .code-fold-pill:focus-visible {
   color: #64B5F6;
 }
 
+/* the arrow in the left margin of the code, as in an IDE: right when the method is folded, down when it is open */
+.vp-doc .code-fold-arrow {
+  position: absolute;
+  margin-left: -21px;
+  width: 18px;
+  height: 1lh;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+
+.vp-doc .code-fold-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.vp-doc .code-fold-arrow[aria-expanded="true"]::before {
+  transform: translateY(-1.5px) rotate(45deg);
+}
+
+.vp-doc .code-fold-arrow:hover {
+  color: #1976D2;
+}
+
+html.dark .vp-doc .code-fold-arrow:hover {
+  color: #64B5F6;
+}
+
 /* an empty table row is a gap between two groups of rows, e.g. the Width and the Height methods:
    it splits the table in two while the columns stay aligned */
 .vp-doc tr:has(> td):not(:has(> td:not(:empty))) {
