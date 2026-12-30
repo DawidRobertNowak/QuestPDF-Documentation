@@ -15,7 +15,7 @@ Call `Repeat` on an item of a [Row](/api-reference/row) or a cell of a [Table](/
 
 In the example below, the definition of "Compilation" continues on the second page. With `Repeat`, the term is displayed there too.
 
-<<< @/snippets/repeat/example.cs{33}
+<<< @/snippets/repeat/example.cs{33 cs fold}
 
 #### Without Repeat
 

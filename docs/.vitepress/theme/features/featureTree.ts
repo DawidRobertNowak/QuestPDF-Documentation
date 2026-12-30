@@ -170,7 +170,7 @@ export const featureTree: FeatureArea[] = [
           {
             name: "Content styling",
             note: "styles kept in reusable functions",
-            keywords: "Element IContainer shared consistent DRY",
+            keywords: "Style StyleIf conditional Element IContainer shared consistent DRY",
             link: "/concepts/code-patterns/content-styling"
           },
           {

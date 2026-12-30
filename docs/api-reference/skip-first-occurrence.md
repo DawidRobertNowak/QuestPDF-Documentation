@@ -15,7 +15,7 @@ Call `SkipFirstOccurrence` before the content that should be skipped at first. W
 
 In the example below, each term is displayed in a [RepeatingHeader](/api-reference/repeating-header-footer) above its definition. Only "Abstraction" is split between pages, so the "(continued)" label appears just once.
 
-<<< @/snippets/skip-first-occurrence/example.cs{37}
+<<< @/snippets/skip-first-occurrence/example.cs{37 cs fold}
 
 <div class="sheets">
 

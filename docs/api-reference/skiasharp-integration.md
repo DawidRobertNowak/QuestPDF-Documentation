@@ -39,7 +39,7 @@ Both take all the available space, so set the width and height.
 
 In the example below, a loop draws the hour marks of a clock:
 
-<<< @/snippets/skia-sharp-integration/svg.cs{4}
+<<< @/snippets/skia-sharp-integration/svg.cs{4 cs fold}
 
 ![A light blue clock without numbers that shows ten past ten.](/api-reference/skiasharp-integration-svg.webp){.example}
 

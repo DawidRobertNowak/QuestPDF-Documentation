@@ -1,51 +1,35 @@
-# Code pattern: content styling
+---
+outline: false
+---
 
-When designing PDF documents, many elements often share similar styles. 
+# Content styling
+
+When designing PDF documents, many elements often share similar styles.
 Instead of repeating styling code for each element, encapsulating the styling logic into reusable functions can improve maintainability and readability.
 
-By defining local functions, you can ensure consistency across multiple elements while reducing redundancy. 
-Below is an example demonstrating this approach:
 
-```csharp
-container.Table(table =>
-{
-    table.ColumnsDefinition(columns =>
-    {
-        columns.ConstantColumn(50);
-        columns.RelativeColumn(1);
-        columns.RelativeColumn(2);
-    });
-    
-    table.Header(header =>
-    {
-        header.Cell().Element(Style).Text("#");
-        header.Cell().Element(Style).Text("Product Name");
-        header.Cell().Element(Style).Text("Description");
+## Reusable style
 
-        IContainer Style(IContainer container)
-        {
-            return container
-                .Background(Colors.Blue.Lighten5)
-                .Padding(10)
-                .DefaultTextStyle(TextStyle.Default.FontColor(Colors.Blue.Darken4).Bold());
-        }
-    });
+The `Style` method applies a function that receives a container and returns it with the style added. In the example below, one function describes the header cells and another the regular ones:
 
-    foreach (var i in Enumerable.Range(1, 5))
-    {
-        table.Cell().Element(Style).Text(i.ToString());
-        table.Cell().Element(Style).Text(Placeholders.Label());
-        table.Cell().Element(Style).Text(Placeholders.Sentence());
-    }
+<<< @/snippets/code-pattern-content-styling/example.cs{18,19,24,25}
 
-    IContainer Style(IContainer container)
-    { 
-        return container
-            .BorderTop(2)
-            .BorderColor(Colors.Blue.Lighten3)
-            .Padding(10);
-    }
-});
-```
+![A table with the bold headers 'Product' and 'In stock' on a blue background, and three products separated by thin lines.](/patterns-and-practices/code-pattern-content-styling.webp){.example}
 
-![example](/patterns-and-practices/code-pattern-content-styling.webp)
+
+## Conditional style
+
+The `StyleIf` method applies a style only when the condition is met, without breaking the chain of methods. In the example below, it marks the products that are out of stock:
+
+<<< @/snippets/code-pattern-content-styling/conditional.cs{25,30 cs fold}
+
+![The same table, with the row of the product that has 0 items in stock on a red background.](/patterns-and-practices/code-pattern-content-styling-conditional.webp){.example}
+
+See [Conditional formatting](/concepts/dynamic-composition/conditional-formatting.md) for other options.
+
+
+::: info Obsolete API in 2026.12
+| Obsolete                       | Use instead                  |
+|--------------------------------|------------------------------|
+| `container.Element(CellStyle)` | `container.Style(CellStyle)` |
+:::

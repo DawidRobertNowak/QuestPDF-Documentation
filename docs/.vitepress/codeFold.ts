@@ -3,10 +3,14 @@ import type { Element, ElementContent } from 'hast'
 
 /* `<<< @/snippets/x/y.cs{11 cs fold}`: the body of each local function in the snippet folds behind a "{ … }" pill on the
    line below its signature, as in the Getting started code. A click on the pill opens it, the arrow in the left margin opens and closes it (theme/codeFold.ts).
-   A method with highlighted lines stays open.
+   A long list of sample data (`terms =` with "[" or "{" on the next line) folds in the same way.
+   A method or a list with highlighted lines stays open.
    The folded lines stay in the code: Copy takes them (the pill is `vp-copy-ignore`), and so does llms.txt. */
 
 const signature = /^\s*(?:(?:static|async|private|public)\s+)*[\w<>\[\],?]+\s+\w+\(.*\)\s*$/
+
+const list = /^\s*[^=]+ =(?: new\[\])?\s*$/
+const shortestList = 10
 
 const textOf = (node: ElementContent): string =>
     node.type === 'text' ? node.value : node.type === 'element' ? node.children.map(textOf).join('') : ''
@@ -30,19 +34,27 @@ export const foldLocalFunctions: ShikiTransformer = {
         for (let i = 0; i < code.children.length; i++) {
             const line = code.children[i]
 
-            if (!isLine(line) || !signature.test(textOf(line)))
+            if (!isLine(line))
                 continue
 
-            /* the body: the next line is "{" at the same indent, up to the "}" at that indent */
+            const isList = list.test(textOf(line))
+
+            if (!isList && !signature.test(textOf(line)))
+                continue
+
+            /* the body: the next line is "{" (or "[" in a list) at the same indent, up to the closing bracket at that indent */
             const lines = code.children.map((node, at) => ({ node, at })).filter(each => each.at > i && isLine(each.node))
             const open = lines[0]
 
-            if (!open || textOf(open.node).trim() !== '{' || indentOf(textOf(open.node)) !== indentOf(textOf(line)))
+            const opening = open ? textOf(open.node).trim() : ''
+            const closing = opening === '{' ? '}' : isList && opening === '[' ? ']' : undefined
+
+            if (!open || !closing || indentOf(textOf(open.node)) !== indentOf(textOf(line)))
                 continue
 
-            const close = lines.find(each => indentOf(textOf(each.node)) === indentOf(textOf(line)) && textOf(each.node).trim().startsWith('}'))
+            const close = lines.find(each => indentOf(textOf(each.node)) === indentOf(textOf(line)) && textOf(each.node).trim().startsWith(closing))
 
-            if (!close)
+            if (!close || (isList && close.at - open.at <= shortestList))
                 continue
 
             /* a method with highlighted lines is what the example is about: it stays open */
@@ -70,7 +82,7 @@ export const foldLocalFunctions: ShikiTransformer = {
                                 type: 'element',
                                 tagName: 'button',
                                 properties: { type: 'button', class: ['code-fold-pill'], 'data-fold': String(fold), 'aria-label': `Show ${hidden.filter(isLine).length} folded lines` },
-                                children: [{ type: 'text', value: '{ … }' }]
+                                children: [{ type: 'text', value: `${opening} … ${closing}` }]
                             }
                         ]
                     }
@@ -81,7 +93,7 @@ export const foldLocalFunctions: ShikiTransformer = {
             line.children.unshift({
                 type: 'element',
                 tagName: 'button',
-                properties: { type: 'button', class: ['code-fold-arrow'], 'data-fold': String(fold), 'aria-label': 'Method body', 'aria-expanded': 'false' },
+                properties: { type: 'button', class: ['code-fold-arrow'], 'data-fold': String(fold), 'aria-label': isList ? 'Sample data' : 'Method body', 'aria-expanded': 'false' },
                 children: []
             })
 

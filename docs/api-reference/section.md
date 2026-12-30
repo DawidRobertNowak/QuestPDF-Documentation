@@ -15,7 +15,7 @@ Use the same name in both methods: `Section` marks the target, and `SectionLink`
 
 In the example below, the first page lists all terms. Clicking one of them opens its definition.
 
-<<< @/snippets/section/example.cs{28,38}
+<<< @/snippets/section/example.cs{28,38 cs fold}
 
 <object data="/api-reference/section.pdf#toolbar=0&navpanes=0" type="application/pdf" class="pdf-viewer">
 
