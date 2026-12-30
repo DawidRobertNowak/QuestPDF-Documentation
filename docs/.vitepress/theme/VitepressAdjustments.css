@@ -128,6 +128,38 @@ html.dark .VPDoc img.example {
     font-weight: bold;
 }
 
+/* a whole document made of page images, one below another, in a window that scrolls on its own, like .pdf-viewer.
+   It opens on the image marked with .start; a browser without scroll-initial-target opens it on the first page. */
+.vp-doc .document-window {
+    height: 625px;
+    max-height: min(75svh, 140vw);
+    overflow-y: auto;
+    margin: 16px 0;
+    padding: 16px;
+    background-color: light-dark(#D4D4D8, #26262B);
+    border-radius: 8px;
+}
+
+.vp-doc .document-window > p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+}
+
+.vp-doc .document-window img.example {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    border-radius: 0;
+}
+
+.vp-doc .document-window img.start {
+    scroll-initial-target: nearest;
+    scroll-margin-top: 16px;
+}
+
 /* an embedded PDF scrolls on its own, so it stays shorter than the window and the page can scroll past it */
 .pdf-viewer {
     width: 100%;
