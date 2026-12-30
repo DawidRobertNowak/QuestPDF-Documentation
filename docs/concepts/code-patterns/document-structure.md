@@ -52,14 +52,6 @@ The first four pages stay the same, followed by the new ones:
 
 <div class="sheets">
 
-![Page 1: the title.](/patterns-and-practices/code-pattern-document-structure-0.webp){.example}
-![Page 2: the red section.](/patterns-and-practices/code-pattern-document-structure-1.webp){.example}
-![Page 3: the green section.](/patterns-and-practices/code-pattern-document-structure-2.webp){.example}
-![Page 4: the rest of the green section.](/patterns-and-practices/code-pattern-document-structure-3.webp){.example}
-
-</div>
-<div class="sheets">
-
 ![Page 5: the blue section with six boxes.](/patterns-and-practices/code-pattern-document-structure-parameters-4.webp){.example}
 ![Page 6: the yellow section with three boxes.](/patterns-and-practices/code-pattern-document-structure-parameters-5.webp){.example}
 
