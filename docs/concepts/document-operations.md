@@ -1,363 +1,211 @@
-# PDF Document Operations
+# PDF operations
 
-The Document Operations API provides functionality for performing various operations on PDF documents, including loading, merging, overlaying, underlaying, selecting specific pages, adding attachments, and applying encryption settings.
+The `DocumentOperation` class changes existing PDF files: it can select pages, merge files, add overlays and attachments, or encrypt the content. The files do not have to be created with QuestPDF.
 
-:::info
-Features presented in this sections are created using the [qpdf](https://github.com/qpdf/qpdf) library, available under the "Apache-2.0" license.
+::: info
+Features presented on this page are created using the [qpdf](https://github.com/qpdf/qpdf) library, available under the "Apache-2.0" license.
 We extend our thanks to the authors of qpdf for their contributions to the open-source community.
 
-The code of qpdf library has been extended by QuestPDF to support important PDF/A-3b compliance requirements as well ZUGFeRD metadata extension.
+The code of the qpdf library has been extended by QuestPDF to support important PDF/A-3b compliance requirements as well as the ZUGFeRD metadata extension.
 :::
 
-:::warning
-Features presented in this section are available starting from the **2024.12.0** version of the library.
+
+## Loading documents
+
+Every operation starts with `LoadFile` and ends with `Save`. Between them, you can chain any number of changes:
+
+<<< @/snippets/document-operation/load.cs
+
+When the file is protected, provide its password:
+
+<<< @/snippets/document-operation/load-protected.cs{2}
+
+The result stays protected with the same password, unless you [decrypt](#document-decryption) it.
+
+::: danger
+Always save to a new file. `Save` deletes the target before it reads the source, so when both paths are the same, the document is lost.
 :::
 
-## Loading Documents
 
-The `LoadFile` method loads a PDF file for processing, enabling operations such as merging, overlaying or underlaying content, selecting pages, adding attachments, and encrypting.
+## Page selection
 
-```csharp
-// Load an unprotected document and save
-DocumentOperation
-    .LoadFile("input.pdf")
-    .Save("output.pdf");
+The `TakePages` method selects pages, in the given order:
 
-// Load a password-protected document and save
-var operation = DocumentOperation
-    .LoadFile("protected.pdf", "password123")
-    .Save("unprotected-output.pdf");
-```
-
-## Page Selection
-
-The `TakePages` method selects specific pages from the current document based on the provided page selector, marking them for further operations.
-
-```csharp
-// Select specific pages
-DocumentOperation
-    .LoadFile("input.pdf")
-    .TakePages("1,3,5-10")
-    .Save("selected-pages.pdf");
-```
-
-## Page Range Format
-
-| Example            | Description                                                                     |
-|--------------------|---------------------------------------------------------------------------------|
-| 1                  | Single page numbers start from 1 (first page)                                   |
-| r2                 | Prefix `r` counts from end - second-to-last page                                |
-| z                  | Letter `z` represents the last page (same as `r1`)                              |
-| 1,6,4              | Pages can appear in any order when separated by commas                          |
-| 3-7                | Pages 3 through 7 in ascending order (inclusive range)                          |
-| 7-3                | Pages 7 through 3 in descending order (when first number is higher)             |
-| 1-z                | All pages in ascending order                                                    |
-| z-1                | All pages in descending order                                                   |
-| 1,3,5-9,15-12      | Pages 1, 3, 5-9 ascending, then 15-12 descending                                |
-| r3-r1              | Last three pages                                                                |
-| 1-20:even          | Suffix `:even` or `:odd` selects only pages in those positions from final range |
-| 1-10,x3-4          | Prefix `x` excludes specified pages from previous range                         |
-| 4-10,x7-9,12-8,xr5 | Pages 4-10 (except 7-9), then 12-8 descending (except 5th from end)             |
+<<< @/snippets/document-operation/take-pages.cs{3}
 
 
-## Document Linearization
+<div id="page-range-format"></div>
 
-Linearization creates web-optimized output files. Linearized files are structured to allow compliant PDF readers to begin displaying content before the entire file is downloaded. Normally, a PDF reader requires the entire file to be present to render content, as essential cross-reference data typically appears at the file's end.
+The same format is used everywhere on this page where pages are selected:
 
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .Linearize()
-    .Save("web-optimized.pdf");
-```
+| Example         | Selected pages                                                |
+|-----------------|---------------------------------------------------------------|
+| `1,6,4`         | 1, 6 and 4, in this order                                     |
+| `3-7`           | From 3 to 7                                                   |
+| `7-3`           | From 7 to 3, in descending order                              |
+| `z`             | The last one                                                  |
+| `r2`            | The second from the end                                       |
+| `r3-r1`         | The last three                                                |
+| `1-z`           | All                                                           |
+| `z-1`           | All, in descending order                                      |
+| `1-10,x3-4`     | From 1 to 10, without 3 and 4                                 |
+| `1-z:odd`       | Every second one, starting from the first in the range        |
+| `1-z:even`      | Every second one, starting from the second in the range       |
 
-## Merging Documents
-
-The `MergeFile` method merges pages from the specified PDF file into the current document, according to the provided page selection.
-
-Simple example of merging two documents:
-
-```csharp
-DocumentOperation
-    .LoadFile("document1.pdf")
-    .MergeFile("document2.pdf")
-    .Save("merged.pdf");
-```
-
-Example of merging multiple documents at once:
-
-```csharp
-DocumentOperation
-    .LoadFile("document1.pdf")
-    .MergeFile("document2.pdf")
-    .MergeFile("document3.pdf")
-    // more files...
-    .Save("merged.pdf");
-```
-
-Advanced example where two documents are merged with specific page selections:
-
-```csharp
-DocumentOperation
-    .LoadFile("document1.pdf")
-    .TakePages("1-5")                    // Take first 5 pages from document1
-    .MergeFile("document2.pdf", "1,3,5") // Take specific pages from document2
-    .Save("merged-selected.pdf");
-```
-
-## Overlays and Underlays
-
-### Configuration Options
-
-| Option            | Description                                                                                                                     |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| **FilePath**          | The file path of the overlay/underlay PDF file to be used                                                                       |
-| **TargetPages**       | Specifies the range of pages in the output document where the overlay/underlay will be applied                                  |
-| **SourcePages**       | Specifies the range of pages in the overlay/underlay file to be used initially                                                  |
-| **RepeatSourcePages** | Specifies an optional range of pages in the overlay/underlay file that will repeat after the initial source pages are exhausted |
-
-A simple overlay example:
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .OverlayFile(new DocumentOperation.LayerConfiguration
-    {
-        FilePath = "watermark.pdf"
-    })
-    .Save("output-with-watermark.pdf");
-```
-
-More complex overlay example with specific page selections:
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .OverlayFile(new DocumentOperation.LayerConfiguration
-    {
-        FilePath = "watermak.pdf",
-        TargetPages = "1-z",           // Apply to all pages
-        SourcePages = "1",             // Use first page initially
-        RepeatSourcePages = "1"        // Repeat first page throughout
-    })
-    .Save("output-with-watermark.pdf");
-```
-
-## Document Encryption
-
-### Base Encryption Settings
-
-| Setting       | Description                                                                                                                                                                                 |
-|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| UserPassword  | The user password for the PDF, allowing restricted access based on encryption settings. May be left null to enable opening the PDF without a password                                       |
-| OwnerPassword | The owner password for the PDF, granting full access to all document features. An empty owner password is considered insecure, as is using the same value for both user and owner passwords |
-
-### Encryption Types and Permissions
-
-| Permission             | 40-bit | 128-bit | 256-bit | Description                                                                                                       |
-|------------------------|--------|---------|---------|-------------------------------------------------------------------------------------------------------------------|
-| AllowAnnotation        | ✓     | ✓      | ✓      | Allows adding or modifying text annotations                                                                       |
-| AllowContentExtraction | ✓     | ✓      | ✓      | Allows copying text and graphics                                                                                  |
-| AllowModification      | ✓     | ✓      | ✓      | Allows modifying the document content. Independent of the annotation, form filling, and page assembly permissions |
-| AllowPrinting          | ✓     | ✓      | ✓      | Allows printing the document                                                                                      |
-| AllowAssembly          | -      | ✓      | ✓      | Allows inserting, rotating, or deleting pages and creating bookmarks                                              |
-| AllowFillingForms      | -      | ✓      | ✓      | Allows filling in form fields                                                                                     |
-| EncryptMetadata        | -      | ✓      | ✓      | Controls whether document metadata is encrypted                                                                   |
-
-Starting with the 2026.7.2 version, the `AllowModification` permission is also supported for 128-bit and 256-bit encryption. All of the properties listed above default to `true`, so you only need to set the ones you want to change.
-
-40-bit encryption example:
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .Encrypt(new DocumentOperation.Encryption40Bit
-    {
-        UserPassword = "user123",
-        OwnerPassword = "owner456",
-        AllowPrinting = true,
-        AllowModification = false,
-        AllowContentExtraction = false,
-        AllowAnnotation = true
-    })
-    .Save("encrypted-40bit.pdf");
-```
-
-128-bit encryption example:
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .Encrypt(new DocumentOperation.Encryption128Bit
-    {
-        UserPassword = "user123",
-        OwnerPassword = "owner456",
-        AllowPrinting = true,
-        AllowModification = false,
-        AllowContentExtraction = false,
-        AllowFillingForms = true,
-        AllowAssembly = false,
-        AllowAnnotation = true,
-        EncryptMetadata = true
-    })
-    .Save("encrypted-128bit.pdf");
-```
-
-256-bit encryption example:
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .Encrypt(new DocumentOperation.Encryption256Bit
-    {
-        UserPassword = "user123",
-        OwnerPassword = "owner456",
-        AllowPrinting = true,
-        AllowModification = false,
-        AllowContentExtraction = false,
-        AllowFillingForms = true,
-        AllowAssembly = false,
-        AllowAnnotation = true,
-        EncryptMetadata = true
-    })
-    .Save("encrypted-256bit.pdf");
-```
-
-## Document Decryption
-
-Removes any existing encryption from the current PDF document, effectively making it accessible without a password or encryption restrictions.
-
-It is also possible to remove security restrictions associated with digitally signed PDF files.
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf", "password")
-    .Decrypt()
-    .RemoveRestrictions()
-    .Save("encrypted-256bit.pdf");
-```
+A number higher than the last page throws an exception.
 
 
-## File Attachments
+## Document linearization
 
-A simple attachment example:
+Linearization creates web-optimized output files. A compliant PDF reader can begin displaying such a file before it is entirely downloaded:
 
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .AddAttachment(new DocumentOperation.DocumentAttachment
-    {
-        FilePath = "data.csv",
-        Description = "Supporting data table",
-        MimeType = "text/csv"
-    })
-    .Save("with-attachment.pdf");
-```
-
-### Configuration Options
-
-| Option           | Description                                                                                                                                         |
-|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Key**              | Sets the key for the attachment, specific to the PDF format. Defaults to the file name without its path                                             |
-| **FilePath**         | The file path of the attachment. The specified file must exist                                                                                      |
-| **AttachmentName**   | Specifies the display name for the attachment. This name is typically shown to the user and used by most graphical PDF viewers when saving the file |
-| **CreationDate**     | Specifies the creation date of the attachment. Defaults to the file's creation time                                                                 |
-| **ModificationDate** | Specifies the modification date of the attachment. Defaults to the file's last modified time                                                        |
-| **MimeType**         | Specifies the MIME type of the attachment (e.g., "text/plain", "application/pdf", "image/png")                                                      |
-| **Description**      | Sets a description for the attachment, which may be displayed by some PDF viewers                                                                   |
-| **Replace**          | Indicates whether to replace an existing attachment with the same key                                                                               |
-| **Relationship**     | Specifies the relationship of the embedded file to the document for PDF/A-3b compliance                                                             |
-
-### Attachment Relationships
-
-| Relationship | Description                                                                              |
-|--------------|------------------------------------------------------------------------------------------|
-| **Data**         | Indicates data files relevant to the document (e.g., supporting datasets or data tables) |
-| **Source**       | Represents a source file directly used to create the document                            |
-| **Alternative**  | An alternative representation of the document content (e.g., XML, HTML)                  |
-| **Supplement**   | A file supplementing the content, like additional resources                              |
-| **Unspecified**  | No specific relationship is defined                                                      |
+<<< @/snippets/document-operation/linearize.cs{3}
 
 
-### PDF/A-3b Compliant Attachment
+## Merging documents
 
-The PDF/A-3b standard requires that all attachments provide more information about their relationship to the document. The `Relationship` property is used to specify the attachment's relationship to the document content.
+The `MergeFile` method adds pages from another file at the end of the document:
 
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .AddAttachment(new DocumentOperation.DocumentAttachment
-    {
-        FilePath = "invoice-data.xml",
-        Description = "Invoice XML data",
-        MimeType = "application/xml",
-        Relationship = DocumentOperation.DocumentAttachmentRelationship.Alternative,
-        CreationDate = DateTime.UtcNow,
-        ModificationDate = DateTime.UtcNow,
-        Replace = true
-    })
-    .Save("pdfa3b-compliant.pdf");
-```
+<<< @/snippets/document-operation/merge.cs{3,4}
 
-## XMP Metadata Extension
+To merge only some pages, select them in both files:
 
-The `ExtendMetadata` method extends the current document's XMP metadata by adding content within the `rdf:Description` tag. This allows for adding additional descriptive metadata to the PDF, which is useful for compliance standards like PDF/A or for industry-specific metadata (e.g., ZUGFeRD).
+<<< @/snippets/document-operation/merge-selected.cs{3,4}
+
+`MergeFile` does not accept a password, so a protected file has to be [decrypted](#document-decryption) first.
+
+::: tip
+To merge documents generated with QuestPDF, and keep a common page numbering, see [Merging documents](/concepts/merging-documents.md).
+:::
+
+
+## Overlays and underlays
+
+The `OverlayFile` method draws pages of another file on top of the document, for example a watermark. The `UnderlayFile` method draws them beneath the content, and has the same options.
+
+<<< @/snippets/document-operation/overlay.cs{3,6}
+
+<div class="sheets">
+
+![The first page of a document with a large, semi-transparent word DRAFT on top of the text.](/patterns-and-practices/document-operation-overlay-0.webp){.example}
+![The second page, with the same word DRAFT.](/patterns-and-practices/document-operation-overlay-1.webp){.example}
+
+</div>
+
+::: warning
+By default, each page of the overlay is used only once. Without `RepeatSourcePages`, a watermark file with a single page covers only the first page of the document.
+:::
+
+
+<div id="configuration-options"></div>
+
+| Option                | Description                                                                     |
+|-----------------------|---------------------------------------------------------------------------------|
+| **FilePath**          | Path to the file with the overlay.                                              |
+| **TargetPages**       | Which pages of the document are covered. All by default.                        |
+| **SourcePages**       | Which pages of the overlay file are used, one after another. All by default.    |
+| **RepeatSourcePages** | Which pages of the overlay file are repeated when the source pages run out.     |
+
+
+## Document encryption
+
+The `Encrypt` method protects the document with passwords, and decides what a person who opens it is allowed to do:
+
+<<< @/snippets/document-operation/encrypt.cs{3,5,6,7,8}
+
+
+### Base encryption settings
+
+| Setting           | Description                                                                                         |
+|-------------------|-----------------------------------------------------------------------------------------------------|
+| **UserPassword**  | Opens the document with the restrictions applied. Without it, everyone can open the file.           |
+| **OwnerPassword** | Gives full access to the document. Required, and should be different from the user password.         |
+
+
+### Encryption types and permissions
+
+There are three types of encryption: `Encryption256Bit`, `Encryption128Bit` and `Encryption40Bit`. Use the first one, unless the document has to open in a very old PDF reader.
+
+All permissions are enabled by default, so set only those you want to change:
+
+| Permission                 | Description                                                       | Not in 40-bit |
+|----------------------------|-------------------------------------------------------------------|:-------------:|
+| **AllowPrinting**          | Printing the document.                                            |               |
+| **AllowContentExtraction** | Copying text and graphics.                                        |               |
+| **AllowModification**      | Changing the content. Independent of the three permissions below. |               |
+| **AllowAnnotation**        | Adding and changing annotations.                                  |               |
+| **AllowFillingForms**      | Filling in form fields.                                           | ✓             |
+| **AllowAssembly**          | Inserting, rotating and deleting pages, creating bookmarks.       | ✓             |
+| **EncryptMetadata**        | Also encrypts the metadata of the document.                       | ✓             |
+
+::: warning
+Permissions are only a request to the PDF reader. Anyone who can open the file is also able to remove them, so protect confidential content with a user password.
+:::
+
+
+## Document decryption
+
+The `Decrypt` method removes the password and all restrictions:
+
+<<< @/snippets/document-operation/decrypt.cs{3}
+
+Digitally signed files may have restrictions as well. The `RemoveRestrictions` method removes them, but the signatures become invalid:
+
+<<< @/snippets/document-operation/remove-restrictions.cs{3}
+
+
+## File attachments
+
+The `AddAttachment` method places any file inside the PDF:
+
+<<< @/snippets/document-operation/attachment.cs{3}
+
+| Option               | Description                                                                              |
+|----------------------|------------------------------------------------------------------------------------------|
+| **FilePath**         | Path to the attached file. The only required option.                                     |
+| **AttachmentName**   | Name shown to the user. By default, the name of the file.                                |
+| **Description**      | Text displayed by some PDF viewers.                                                      |
+| **MimeType**         | Type of the content, such as `text/csv`. By default, based on the file extension.        |
+| **CreationDate**     | By default, taken from the file.                                                         |
+| **ModificationDate** | By default, taken from the file.                                                         |
+| **Key**              | Identifier inside the PDF. By default, the name of the file.                             |
+| **Replace**          | Whether to replace an attachment with the same key. Enabled by default.                  |
+| **Relationship**     | How the file is related to the document. Required by PDF/A-3b.                           |
+
+
+### PDF/A-3b compliant attachment
+
+The PDF/A-3b standard requires that each attachment describes its relationship to the document:
+
+<<< @/snippets/document-operation/attachment-pdfa.cs{7}
+
+
+<div id="attachment-relationships"></div>
+
+| Relationship    | Description                                                         |
+|-----------------|---------------------------------------------------------------------|
+| **Data**        | Data presented in the document, for example in a table or a chart.  |
+| **Source**      | The file from which the document was created.                       |
+| **Alternative** | The same content in another format, for example XML.                |
+| **Supplement**  | Additional resources.                                               |
+| **Unspecified** | No specific relationship.                                           |
+
+
+## XMP metadata extension
+
+The `ExtendMetadata` method adds content to the XMP metadata, within the `rdf:Description` tag. It is useful for compliance standards or industry-specific metadata. See [ZUGFeRD](/examples/zugferd.md) for an example.
 
 ::: warning
 Please ensure that the document is PDF/A-3b compliant before extending its metadata.
 :::
 
-```csharp
-var path = "test.pdf";
+<<< @/snippets/document-operation/metadata.cs{12,24}
 
-// step 1: generate a PDF document
-Document
-  .Create(document =>
-  {
-    document.Page(page =>
-    {
-      page.Content().Text("Your invoice content");
-    });
-  })
-  .WithSettings(new DocumentSettings() { PDFA_Conformance = PDFA_Conformance.PDFA_3B }) // important
-  .GeneratePdf(path);
 
-// step 2: extend the metadata of the PDF document
-var metadata = @"<custom:Metadata xmlns:custom='http://example.com/custom'>
-                   <custom:Value>Example metadata</custom:Value>
-                 </custom:Metadata>";
+<div id="advanced-examples"></div>
 
-DocumentOperation
-  .LoadFile(path)
-  .ExtendMetadata(metadata)
-  .Save("testWithMeta.pdf");
-```
+## Combining multiple operations
 
-## Advanced Examples
+All operations can be used together:
 
-### Combining Multiple Operations
-
-```csharp
-DocumentOperation
-    .LoadFile("input.pdf")
-    .TakePages("1-10")                 // Select first 10 pages
-    .MergeFile("appendix.pdf", "1-z")  // Append all pages from appendix
-    .OverlayFile(new DocumentOperation.LayerConfiguration
-    {
-        FilePath = "watermark.pdf",
-        TargetPages = "1-z"
-    })
-    .AddAttachment(new DocumentOperation.DocumentAttachment
-    {
-        FilePath = "metadata.xml",
-        Relationship = DocumentOperation.DocumentAttachmentRelationship.Supplement
-    })
-    .Encrypt(new DocumentOperation.Encryption256Bit
-    {
-        OwnerPassword = "owner456",
-        AllowPrinting = true,
-        AllowContentExtraction = false
-    })
-    .Linearize()                       // Optimize for web
-    .Save("final-document.pdf");
-```
+<<< @/snippets/document-operation/combined.cs
