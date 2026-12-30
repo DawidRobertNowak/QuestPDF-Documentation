@@ -1,68 +1,29 @@
-# Code pattern: extension methods
+---
+outline: false
+---
 
-When you find yourself implementing the same styling or content patterns repeatedly across different documents, extension methods offer the perfect solution. 
+# Extension methods
+
+When you find yourself implementing the same styling or content patterns repeatedly across different documents, extension methods offer the perfect solution.
 They allow you to define your styling once and reuse it throughout your codebase, ensuring visual consistency while reducing duplication.
 
-#### Defining extension methods
 
-```csharp
-public static class TableExtensions
-{
-    private static IContainer TableCellStyle(this IContainer container, string backgroundColor)
-    {
-        return container
-            .Border(1)
-            .BorderColor(Colors.Black)
-            .Background(backgroundColor)
-            .Padding(10);
-    }
-    
-    public static void TableLabelCell(this IContainer container, string text)
-    {
-        container
-            .TableCellStyle(Colors.Grey.Lighten3)
-            .Text(text)
-            .Bold();
-    }
-    
-    public static IContainer TableValueCell(this IContainer container)
-    {
-        return container.TableCellStyle(Colors.Transparent);
-    }
-}
-```
+## Defining extension methods
+
+The example below adds two custom methods, which are not part of the library. The returned type decides what can follow them:
+
+- `LabelCell` places the text on its own and returns nothing.
+- `ValueCell` returns an empty cell with the style applied, so any content can be added next.
+
+<<< @/snippets/code-pattern-extension-methods/methods.cs{3,11}
 
 
-#### Using extension methods
+## Using extension methods
 
-```csharp
-container
-    .Border(1)
-    .Table(table =>
-    {
-        table.ColumnsDefinition(columns =>
-        {
-            columns.RelativeColumn(2);
-            columns.RelativeColumn(3);
-            columns.RelativeColumn(2);
-            columns.RelativeColumn(3);
-        });
-        
-        table.Cell().TableLabelCell("Product name");
-        table.Cell().TableValueCell().Text(Placeholders.Label());
-        
-        table.Cell().TableLabelCell("Description");
-        table.Cell().TableValueCell().Text(Placeholders.Sentence());
-        
-        table.Cell().TableLabelCell("Price");
-        table.Cell().TableValueCell().Text(Placeholders.Price());
-        
-        table.Cell().TableLabelCell("Date of production");
-        table.Cell().TableValueCell().Text(Placeholders.ShortDate());
-        
-        table.Cell().ColumnSpan(2).TableLabelCell("Photo of the product");
-        table.Cell().ColumnSpan(2).TableValueCell().AspectRatio(16 / 9f).Image(Placeholders.Image);
-    });
-```
+Your own methods are called in the same way as the built-in ones:
 
-![example](/patterns-and-practices/code-pattern-extension-methods.webp)
+<<< @/snippets/code-pattern-extension-methods/example.cs{9,10,12,13,15,16}
+
+![A table with three rows. The labels Product, Price and Color are bold on a gray background, next to the values: Desk lamp, $39.90 and a blue rectangle.](/patterns-and-practices/code-pattern-extension-methods.webp){.example}
+
+When the style is needed in one document only, a local function is enough. See [Content styling](/concepts/code-patterns/content-styling.md) for examples.
