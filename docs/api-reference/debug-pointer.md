@@ -2,108 +2,45 @@
 outline: false
 ---
 
-
 # Debug pointer
 
-Inserts a virtual debug element visible in the document hierarchy tree in the QuestPDF Companion App, as well as in the enhanced debugging message provided by the DocumentLayoutException.
+The `DebugPointer` element gives a name to a part of the document, which helps you find the source of a layout error.
+The name is visible in the document hierarchy in the QuestPDF Companion App, as well as in the message of the `DocumentLayoutException`.
 It does not appear in the final PDF output.
 
-<!--@include: tip-debugging.md--> 
+<!--@include: tip-debugging.md-->
+
+
+## Detailed errors
+
+By default, the exception contains only a general description of the problem. To see where it occurred, enable the detailed message during development:
+
+<<< @/snippets/debug-pointer/settings.cs
 
 
 ## Example
 
-```csharp{2-4}
-container
-    .Width(100)
-    .DebugPointer("Product details section")
-    .Width(150)
-    .Column(column =>
-    {
-        column.Item().Text("Coffee Beans");
-        column.Item().Text("$19.99");
-    });
-```
+Place `DebugPointer` before the content you want to name. In the example below, the image is higher than the page, so the document cannot be generated:
 
-The code above throws an exception with the following element trace:
+<<< @/snippets/debug-pointer/example.cs{4,8}
 
-```csharp{20}
-The provided document content contains conflicting size constraints. For example, some elements may require more space than is available. 
+The exception shows the path to the problem, with the name at the end, and then the reason:
 
-The layout issue is likely present in the following part of the document: 
+```text{8,12-14}
+The layout issue is likely present in the following part of the document:
 
 -> Document
-
 -> Page
-
 -> Page
-
 -> Content
-
--> Content
-
--> In method:   content
-   Called from: Render
-   Source path: /Users/marcinziabek/RiderProjects/QuestPDF/Source/QuestPDF.Examples/Engine/RenderingTest.cs
-   Line number: 100
-
--> Product details section
-
-
-
-To learn more, please analyse the document measurement of the problematic location: 
+...
+-> Product image
 
 🚨 Constrained 🚨
 ==================
-Available Space: (Width: 100,000, Height: 340,000)
-Space Plan: Wrap
-Wrap Reason: The available horizontal space is less than the minimum width.
-------------------
-Content Direction: LeftToRight
-Min Width: 150
-Max Width: 150
-Min Height: -
-Max Height: -
-Enforce Size When Empty: False
-
-
-   🟡 Column
-   ==========
-   Available Space: (Width: 0,000, Height: 0,000)
-   Space Plan: PartialRender (Width: 0,000, Height: 0,000)
-   ----------
-
-
-      🟡 TextBlock
-      =============
-      Available Space: (Width: 0,000, Height: 0,000)
-      Space Plan: PartialRender (Width: 0,000, Height: 0,000)
-      -------------
-      Alignment: Start
-      Content Direction: LeftToRight
-      Line Clamp: -
-      Line Clamp Ellipsis: -
-      Paragraph Spacing: 0
-      Paragraph First Line Indentation: 0
-      Text: Coffee Beans
-
-
-      ⚪️ TextBlock
-      =============
-      Alignment: Start
-      Content Direction: LeftToRight
-      Line Clamp: -
-      Line Clamp Ellipsis: -
-      Paragraph Spacing: 0
-      Paragraph First Line Indentation: 0
-      Text: $19.99
-
-
-Legend: 
-🚨 - Element that is likely the root cause of the layout issue based on library heuristics and prediction. 
-🔴 - Element that cannot be drawn due to the provided layout constraints. This element likely causes the layout issue, or one of its descendant children is responsible for the problem. 
-🟡 - Element that can be partially drawn on the page and will also be rendered on the consecutive page. In more complex layouts, this element may also cause issues or contain a child that is the actual root cause.
-🟢 - Element that is successfully and completely drawn on the page.
-⚪️ - Element that has not been drawn on the faulty page. Its children are omitted.
-
+Available Space: (Width: 495.000, Height: 742.000)
+Wrap Reason: The available vertical space is less than the minimum height.
+Configuration: H=2000.0
 ```
+
+The 🚨 icon marks the element that most likely causes the problem. The message above is shortened: the original also describes the elements inside and explains the other icons.

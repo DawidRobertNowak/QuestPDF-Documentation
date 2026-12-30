@@ -1,0 +1,1 @@
+QuestPDF.Settings.EnableDetailedLayoutErrors = true;
