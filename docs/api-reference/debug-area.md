@@ -2,57 +2,26 @@
 outline: false
 ---
 
-
 # Debug area
 
-The DebugArea element helps you visually debug document layouts by drawing a labeled box around its content. 
+The `DebugArea` element helps you visually debug document layouts by drawing a labeled box around its content.
 This aids in understanding spacing, alignment and pinpointing specific sections of the document during development.
 
-<!--@include: tip-debugging.md--> 
+<!--@include: tip-debugging.md-->
 
 
-## API
-
-You can specify text and color to better distinguish between various debug elements:
-
-```csharp{2}
-container
-    .DebugArea("Grid example", Colors.Blue.Medium)
-    // content
-```
-
-It is also possible to skip the color (it is red by default), and even the label:
-
-```csharp
-.DebugArea("Grid example")
-.DebugArea()
-```
-
-<!--@include: tip-color.md--> 
+<div id="api"></div>
 
 ## Example
 
-```csharp{5}
-container
-    .Width(250)
-    .Height(250)
-    .Padding(25)
-    .DebugArea("Grid example", Colors.Blue.Medium)
-    .Column(column =>
-    {
-        column.Spacing(5);
+Place `DebugArea` in any part of the chain to see how much space is available there. In the example below, the distance between the two boxes is the padding:
 
-        foreach (var _ in Enumerable.Range(0, 3))
-        {
-            column.Item().Row(row =>
-            {
-                row.Spacing(5);
+<<< @/snippets/debug-area/example.cs{2,4}
 
-                foreach (var _ in Enumerable.Range(0, 3))
-                    row.RelativeItem().Height(50).Placeholder();
-            });
-        }
-    });
-```
+![A large red box labeled 'Before padding', with a smaller blue box labeled 'After padding' inside.](/api-reference/debug-area.webp){.example}
 
-![example](/api-reference/debug-area.webp)
+Both the label and the color are optional. The default color is red. See [Colors](/concepts/colors.md) for other options.
+
+::: warning
+The box is also visible in the generated PDF, so remove it when the document is ready.
+:::
