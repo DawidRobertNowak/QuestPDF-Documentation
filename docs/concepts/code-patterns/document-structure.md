@@ -40,11 +40,11 @@ new MultiSectionReport()
 
 ## Parameters
 
-Sections with the same layout can share one method that receives the differences as parameters, here the name, color and number of boxes. It replaces `RedSection` and `GreenSection`:
+Sections with the same layout can share one method that receives the differences as parameters, here the name, color and number of boxes:
 
 <<< @/snippets/code-pattern-document-structure/parameters-method.cs{2}
 
-To pass the values, call the method inside a lambda expression. Adding another section then takes only a few lines:
+To pass the values, call the method inside a lambda expression. The red and green sections stay in the document, and each new one takes only a few lines:
 
 <<< @/snippets/code-pattern-document-structure/parameters-content.cs{9,11}
 
