@@ -1,71 +1,60 @@
-# Creating ZUGFeRD-Compliant PDF Documents
+---
+outline: false
+---
 
-## Introduction
+# ZUGFeRD / Factur-X
 
-ZUGFeRD (Zentraler User Guide des Forums elektronische Rechnung Deutschland) is a German standard for electronic invoicing that combines PDF documents with embedded XML data. It allows for both human-readable PDF invoices and machine-readable structured data in a single file, enabling automated processing while maintaining traditional PDF workflow compatibility.
+ZUGFeRD (Zentraler User Guide des Forums elektronische Rechnung Deutschland) is a German standard for electronic invoicing that combines PDF documents with embedded XML data. A person reads the PDF, while accounting software processes the XML. Factur-X is the French name of the same format.
 
-A ZUGFeRD-compliant PDF document must meet the following requirements:
-- Be PDF/A-3b compliant
-- Include the invoice data as an XML attachment
-- Contain specific XMP metadata
+Such an invoice must meet the following requirements:
+
+- Comply with PDF/A-3.
+- Include the invoice data as an attachment named `factur-x.xml`.
+- Contain XMP metadata that describes this attachment.
+
+
+## Required files
+
+The example on this page uses two files:
+
+| File                       | Content                                                                                      |
+|----------------------------|----------------------------------------------------------------------------------------------|
+| **`factur-x.xml`**         | The invoice data, different for each invoice. QuestPDF does not create it, so use your accounting software or a dedicated library. |
+| **`zugferd-metadata.xml`** | The XMP metadata, shown below. It is the same for all invoices with the same profile.         |
+
+A profile defines how detailed the data is. The `ConformanceLevel` in the metadata must match the one used in `factur-x.xml`, for example `BASIC`, `EN 16931` or `EXTENDED`.
+
+The content of `zugferd-metadata.xml` for the `EN 16931` profile:
+
+::: details Show the file
+<<< @/snippets/zugferd/metadata.xml{2}
+:::
+
+
+## Creating the invoice
+
+First, generate a PDF/A-3b document. Then, add both files to it:
+
+<<< @/snippets/zugferd/example.cs{5,20,22,24}
+
+QuestPDF does not compare the PDF with the XML, so make sure that both contain the same values.
+
+For recipients outside Germany, the attachment may require a different `Relationship`, such as `Source` or `Data`. See [Attachments](/concepts/document-operations/attachments.md#attachment-relationships) for their meaning.
 
 ::: warning
-ZUGFeRD comes in different versions with varying requirements. 
-This documentation covers ZUGFeRD 2.1, which is based on the UN/CEFACT Cross Industry Invoice (CII) standard. 
-
-When implementing ZUGFeRD support, ensure you're using the correct version for your needs and that all components (XML schema, metadata, and PDF/A version) align with that version.
-:::
-
-::: tip QUALITY ASSURANCE
-The validation process can vary across different tools, often producing different results.
-
-At QuestPDF, as part of our CI/CD pipeline, we use automated document validation with [veraPDF](https://verapdf.org/) (to verify PDF/A-3b compliance) and the [Mustang Project](https://www.mustangproject.org/) (to verify ZUGFeRD compliance).
-Both tools are open-source and free to use.
-
-In addition, we periodically perform manual validation using the Adobe Acrobat Pro Preflight tool to further ensure compliance.
+ZUGFeRD comes in different versions with varying requirements. The file name and metadata from this page apply to ZUGFeRD 2.1 and later. Check that the XML and its profile match the version you need.
 :::
 
 
-## Document Creation
+## Validation
 
-Here's a complete example showing how to create a ZUGFeRD-compliant PDF document:
+Before sending invoices to customers, check their compliance with external tools. Both listed below are free and open-source:
 
-```csharp
-Document
-    .Create(document =>
-    {
-        document.Page(page =>
-        {
-            page.Content().Text("Your invoice content");
-        });
-    })
-    .WithMetadata(new DocumentMetadata
-    {
-        Title = "Conformance Test: ZUGFeRD",
-        Author = "SampleCompany",
-        Subject = "ZUGFeRD Test Document",
-        Language = "en-US"
-    })
-    .WithSettings(new DocumentSettings { PDFA_Conformance = PDFA_Conformance.PDFA_3B }) // PDF/A-3b
-    .GeneratePdf("invoice-bbb.pdf");
+- [veraPDF](https://verapdf.org/) for PDF/A-3b,
+- [Mustang Project](https://www.mustangproject.org/) for ZUGFeRD.
 
-DocumentOperation
-    .LoadFile("invoice.pdf")
-    .AddAttachment(new DocumentOperation.DocumentAttachment
-    {
-        Key = "factur-zugferd",
-        FilePath = "resource-factur-x.xml",
-        AttachmentName = "factur-x.xml",
-        MimeType = "text/xml",
-        Description = "Factur-X Invoice",
-        Relationship = DocumentOperation.DocumentAttachmentRelationship.Source,
-        CreationDate = DateTime.UtcNow,
-        ModificationDate = DateTime.UtcNow
-    })
-    .ExtendMetadata(File.ReadAllText("resource-zugferd-metadata.xml"))
-    .Save("zugferd-invoice.pdf");
-```
+QuestPDF uses them in its automated tests. The results of other tools may differ.
 
 ::: tip
-Find the full example here: [ZUGFeRD Example](https://github.com/QuestPDF/QuestPDF/tree/main/src/dotnet/library/QuestPDF.ZUGFeRD)
+A complete project, including sample invoice data, is available on GitHub: [ZUGFeRD example](https://github.com/QuestPDF/QuestPDF/tree/main/src/dotnet/library/QuestPDF.ZUGFeRD).
 :::
