@@ -24,7 +24,7 @@ The example below adds ten blocks of different sizes.
 
 ![The same ten blocks in two lines of five, aligned to the left and to the top, with 30-point gaps between blocks and a 15-point gap between the lines.](/api-reference/inlined-spacing.webp){.example}
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                       | Use instead                         |
 |------------------------------------------------|-------------------------------------|
 | `inlined.Spacing(5, Unit.Millimetre)`           | `inlined.Spacing(5.Mm())`           |

@@ -36,7 +36,7 @@ The spacing is given in points. To use [other units](/concepts/length-unit-types
 column.Spacing(5.Mm());
 ```
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                             | Use instead               |
 |--------------------------------------|---------------------------|
 | `column.Spacing(5, Unit.Millimetre)` | `column.Spacing(5.Mm())`  |

@@ -91,7 +91,7 @@ An SVG needs a `viewBox`, or both `width` and `height`. Otherwise it takes no sp
 :::
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                              | Use instead                           |
 |---------------------------------------|---------------------------------------|
 | `container.Svg("logo.svg").FitArea()` | `container.Svg("logo.svg").Contain()` |

@@ -30,7 +30,7 @@ See [Conditional formatting](/concepts/dynamic-composition/conditional-formattin
 When the same style is needed in many documents, turn it into an [extension method](/concepts/code-patterns/extension-methods.md).
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                       | Use instead                  |
 |--------------------------------|------------------------------|
 | `container.Element(CellStyle)` | `container.Style(CellStyle)` |

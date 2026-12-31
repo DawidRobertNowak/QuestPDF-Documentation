@@ -72,7 +72,7 @@ Available colors: `Red`, `Pink`, `Purple`, `DeepPurple`, `Indigo`, `Blue`, `Ligh
 
 <MaterialColorList />
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                       | Use instead                      |
 |--------------------------------|----------------------------------|
 | `Colors.Black.WithAlpha(0.5f)` | `Colors.Black.WithOpacity(0.5f)` |

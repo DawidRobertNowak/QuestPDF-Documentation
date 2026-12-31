@@ -38,7 +38,7 @@ Combine this method with [ShowOnlyFirstOccurrence](/api-reference/show-only-firs
 | `.ShowOnlyFirstOccurrence().SkipFirstOccurrence()`   | no page                   |
 :::
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                | Use instead                       |
 |-------------------------|-----------------------------------|
 | `container.SkipOnce()`  | `container.SkipFirstOccurrence()` |

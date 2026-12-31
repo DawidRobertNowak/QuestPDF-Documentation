@@ -12,6 +12,6 @@ container
             .Text("NEW")
             .FontColor(Colors.White);
 
-        column.Item().Text("QuestPDF 2026.12");
+        column.Item().Text("QuestPDF 2027.1");
         column.Item().Text("Release notes");
     });

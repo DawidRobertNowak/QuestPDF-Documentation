@@ -40,7 +40,7 @@ using QuestPDF.Infrastructure;
 ```
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 The `Unit` enum and all overloads that accept it are obsolete. Existing code keeps working and produces the same documents.
 
 | Obsolete                                   | Use instead                       |

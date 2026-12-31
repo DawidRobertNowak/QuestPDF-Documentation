@@ -82,7 +82,7 @@ When another method stands between the size and `Image`, choose the scaling your
 :::
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                            | Use instead                             |
 |-----------------------------------------------------|-----------------------------------------|
 | `container.Image("logo.png").FitArea()`             | `container.Image("logo.png").Contain()` |

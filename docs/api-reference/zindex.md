@@ -34,7 +34,7 @@ Without `ZIndex`, it would cover the left one but stay under the right one.
 ![A pricing table whose middle column is drawn below both neighboring columns.](/api-reference/zindex-negative.webp){.example}
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                       | Use instead                                    |
 |------------------------------------------------|------------------------------------------------|
 | `row.RelativeItem()`                           | `row.FlexItem()`                               |

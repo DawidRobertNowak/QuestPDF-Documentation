@@ -82,7 +82,7 @@ text.Hyperlink("QuestPDF website", "https://www.questpdf.com");
 Learn more about links in text and around other content in the [Hyperlinks](/api-reference/hyperlink.md) section.
 :::
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                   | Use instead                  |
 |----------------------------|------------------------------|
 | `text.Line("First line")`  | `text.Span("First line\n")`  |

@@ -17,7 +17,7 @@ Without `Unconstrained`, the badge takes the full width of the column and its sp
 
 #### Without Unconstrained
 
-![A grey card with the text 'QuestPDF 2026.12, Release notes'; a blue 'NEW' badge sticks out of its top-left corner, stretched to the width of the card, and the text starts lower.](/api-reference/unconstrained-without.webp){.example}
+![A grey card with the text 'QuestPDF 2027.1, Release notes'; a blue 'NEW' badge sticks out of its top-left corner, stretched to the width of the card, and the text starts lower.](/api-reference/unconstrained-without.webp){.example}
 
 </div>
 <div>

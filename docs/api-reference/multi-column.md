@@ -28,7 +28,7 @@ A negative value may cause them to overlap, which is rarely desirable.
 ![Three columns of justified Lorem Ipsum paragraphs with grey image placeholders labeled Image 1, Image 2 and Image 3; the content flows from the bottom of each column to the top of the next.](/api-reference/multicolumn-example.webp){.example}
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                  | Use instead                    |
 |-------------------------------------------|--------------------------------|
 | `multiColumn.Spacing(5, Unit.Millimetre)` | `multiColumn.Spacing(5.Mm())`  |

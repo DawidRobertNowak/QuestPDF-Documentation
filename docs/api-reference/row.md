@@ -24,7 +24,7 @@ FixedItem takes its size in points. To use [other units](/concepts/length-unit-t
 row.FixedItem(5.Cm());
 ```
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                               | Use instead             |
 |----------------------------------------|-------------------------|
 | `row.RelativeItem(2)`                  | `row.FlexItem(2)`       |

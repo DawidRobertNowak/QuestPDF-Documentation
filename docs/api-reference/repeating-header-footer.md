@@ -47,7 +47,7 @@ In the example below, the header uses `ShowOnlyFirstOccurrence` and `SkipFirstOc
 </div>
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                                                                                                                                       | Use instead                                                                                                       |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | `container.ShowOnce()`                                                                                                                                         | `container.ShowOnlyFirstOccurrence()`                                                                             |

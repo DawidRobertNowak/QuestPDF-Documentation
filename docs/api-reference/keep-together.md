@@ -61,7 +61,7 @@ container
 Content taller than the page causes a `DocumentLayoutException`, and the document is not generated.
 :::
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                         | Use instead                  |
 |----------------------------------|------------------------------|
 | `container.PreventPageBreak()`   | `container.KeepTogether()`   |

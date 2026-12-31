@@ -50,7 +50,7 @@ A common use-case for `ForegroundLayer` is a watermark:
 ![Meeting notes with a large, semi-transparent red "DRAFT" watermark drawn on top of the text.](/api-reference/layers-foreground.webp){.example}
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                                            | Use instead                                              |
 |---------------------------------------------------------------------|----------------------------------------------------------|
 | `container.Image("Resources/card-background.jpg").FitUnproportionally()` | `container.Image("Resources/card-background.jpg").Stretch()` |

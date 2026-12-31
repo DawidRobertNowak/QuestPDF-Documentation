@@ -65,7 +65,7 @@ The first four pages stay the same, followed by the new ones:
 When a section is needed in many documents, turn it into a [component](/concepts/code-patterns/components.md).
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                       | Use instead                    |
 |--------------------------------|--------------------------------|
 | `container.Element(TitlePage)` | `container.Compose(TitlePage)` |

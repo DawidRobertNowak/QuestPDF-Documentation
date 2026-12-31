@@ -51,7 +51,7 @@ The content is placed in the top-left corner of the available space. To center i
 ![Two square frames side by side: in the first, a grey box marked 2:1 fills the full width and half the height; in the second, a grey box marked 1:2 fills the full height and half the width.](/api-reference/aspect-ratio-contain.webp){.example}
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                                                  | Use instead                                               |
 |-----------------------------------------------------------|-----------------------------------------------------------|
 | `container.AspectRatio(1f, AspectRatioOption.FitArea)`    | `container.AspectRatio(1f, AspectRatioOption.Contain)`    |

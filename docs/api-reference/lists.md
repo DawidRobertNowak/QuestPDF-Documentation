@@ -14,7 +14,7 @@ To create one, prepend each item with an image, such as a bullet point icon.
 ![A bullet list of seven items, Item 1 to Item 7, each preceded by a double-chevron bullet icon.](/api-reference/list-unordered.webp){.example}
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                | Use instead          |
 |-------------------------|----------------------|
 | `row.ConstantItem(26)`  | `row.FixedItem(26)`  |

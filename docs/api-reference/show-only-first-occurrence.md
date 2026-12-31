@@ -28,7 +28,7 @@ In the example below, [RepeatingHeader](/api-reference/repeating-header-footer) 
 To display different content on the following pages, use [SkipFirstOccurrence](/api-reference/skip-first-occurrence).
 :::
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 | Obsolete                | Use instead                           |
 |-------------------------|---------------------------------------|
 | `container.ShowOnce()`  | `container.ShowOnlyFirstOccurrence()` |

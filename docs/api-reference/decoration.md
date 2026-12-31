@@ -5,13 +5,13 @@ outline: false
 
 # Decoration
 
-The `Decoration` element is obsolete in 2026.12.
+The `Decoration` element is obsolete in 2027.1.
 Use the `RepeatingHeader` and `RepeatingFooter` methods instead: the `Before` section becomes the header, the `After` section becomes the footer, and the chain continues with the main content.
 
 See [Repeating header and footer](/api-reference/repeating-header-footer) for the description and an example.
 
 
-::: info Obsolete API in 2026.12
+::: info Obsolete API in 2027.1
 Obsolete:
 
 ```csharp
