@@ -46,6 +46,8 @@ Files are attached after generating the document. See [Attachments](/concepts/do
 Level A and PDF/UA require additional information about the content. See [Accessibility](/concepts/accessibility.md) for an example.
 
 ::: warning
+Changing a generated file can break its compliance, for example when a merged file or an overlay does not meet the same standard. QuestPDF does not check it, so validate the final document with an external tool such as [veraPDF](https://verapdf.org/).
+
 With PDF/A or PDF/UA, each generated file is slightly different, even when the document and its dates stay the same. Keep this in mind when comparing files, for example by their hash.
 :::
 

@@ -1,4 +1,4 @@
 DocumentOperation
     .Load("document.pdf")
-    .Merge("appendix.pdf")
+    // changes to the document
     .Save("result.pdf");

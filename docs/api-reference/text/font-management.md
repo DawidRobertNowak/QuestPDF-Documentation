@@ -173,6 +173,8 @@ A font covers only a subset of the Unicode range, so it may lack non-Latin chara
 When neither the selected family nor any of its fallbacks provides a glyph, QuestPDF throws the `DocumentDrawingException`.
 The message lists the missing characters and the fonts involved.
 
+After the selected fallbacks, QuestPDF also checks Lato, and then the installed fonts when `UseSystemFonts` is enabled. A character found there does not cause an exception, but may look different from the rest of the text.
+
 ```csharp
 // enabled by default
 QuestPDF.Settings.ThrowOnMissingTextGlyphs = true;

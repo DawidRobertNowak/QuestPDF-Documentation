@@ -118,6 +118,9 @@ export default defineConfig<ThemeConfig>({
                 collapsed: true,
                 items: [
                     { text: 'Overview', link: '/concepts/document-operations' },
+                    { text: 'Loading and saving', link: '/concepts/document-operations/loading-and-saving' },
+                    { text: 'Page selection', link: '/concepts/document-operations/page-selection' },
+                    { text: 'Merging PDF files', link: '/concepts/document-operations/merging' },
                     { text: 'Overlays and underlays', link: '/concepts/document-operations/overlays' },
                     { text: 'Security', link: '/concepts/document-operations/security' },
                     { text: 'Attachments', link: '/concepts/document-operations/attachments' },

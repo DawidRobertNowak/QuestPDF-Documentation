@@ -12,10 +12,12 @@ const commonUsings = [
     'using QuestPDF.Infrastructure; // IContainer, IDocument, Color, TextStyle, LicenseType',
 ];
 
-/* added only to pages with code that uses one of these types */
+/* added only to pages that use one of these types: in code, or in the text for `anywhere` */
 const rareUsings = [
     { types: /\bFontManager\b/, using: 'using QuestPDF.Drawing; // FontManager' },
     { types: /\b(DynamicContext|GenerateDynamicImageDelegatePayload)\b/, using: 'using QuestPDF.Elements; // DynamicContext, GenerateDynamicImageDelegatePayload' },
+    { types: /\bShowInCompanion/, anywhere: true, using: 'using QuestPDF.Companion; // ShowInCompanion' },
+    { types: /\bDocument(Compose|Drawing|Layout|Operation)Exception\b/, anywhere: true, using: 'using QuestPDF.Drawing.Exceptions; // DocumentLayoutException, DocumentDrawingException' },
     { types: /\bSK(Canvas|Bitmap|Paint|Color)\b/, using: 'using SkiaSharp; // SKCanvas, SKBitmap, SKPaint, from the SkiaSharp NuGet package' },
 ];
 
@@ -37,7 +39,7 @@ export function addUsingsForLlms(outDir: string) {
         if (!code)
             continue;
 
-        const usings = [...commonUsings, ...rareUsings.filter(x => x.types.test(code)).map(x => x.using)];
+        const usings = [...commonUsings, ...rareUsings.filter(x => x.types.test(x.anywhere ? content : code)).map(x => x.using)];
         const result = content.replace(/^# .+$/m, heading => `${heading}\n\n${getNote(usings)}`);
 
         if (result === content)

@@ -43,27 +43,27 @@ export const featureTree: FeatureArea[] = [
     icon: faLayerGroup,
     items: [
       {
-        name: "Loading documents",
+        name: "Loading and saving",
         keywords: "Load LoadFile byte array memory stream open read import input password protected",
-        link: `${operations}#loading-documents`
+        link: `${operations}/loading-and-saving`
       },
       {
         name: "Page selection",
         note: "extract, remove or reorder pages",
         keywords: "Load TakePages split subset delete keep page range format last page from the end even odd reverse order exclude",
-        link: `${operations}#page-selection`
+        link: `${operations}/page-selection`
       },
       {
         name: "Linearization",
         note: "fast web view",
         keywords: "Linearize web-optimized streaming progressive loading display before download",
-        link: `${operations}#document-linearization`
+        link: `${operations}/loading-and-saving#document-linearization`
       },
       {
         name: "Merging PDF files",
         note: "all or selected pages",
         keywords: "Merge MergeFile foreach loop list combine join concatenate append several multiple selected pages",
-        link: `${operations}#merging-pdf-files`
+        link: `${operations}/merging`
       },
       {
         name: "Overlays and underlays",

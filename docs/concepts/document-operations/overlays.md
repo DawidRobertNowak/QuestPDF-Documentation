@@ -4,7 +4,7 @@ outline: false
 
 # Overlays and underlays
 
-The `AddOverlay` method draws pages of another file on top of the document, so they may cover its content. With `AddUnderlay`, they are placed beneath it instead. See [PDF operations](/concepts/document-operations.md) to learn how to load and save files.
+The `AddOverlay` method draws pages of another file on top of the document, so they may cover its content. With `AddUnderlay`, they are placed beneath it instead. To learn how to load and save files, see [Loading and saving](/concepts/document-operations/loading-and-saving.md).
 
 In the example below, the same watermark is added in both ways:
 
@@ -30,6 +30,16 @@ To decide which pages are covered, use `DocumentOverlay`. In the example below, 
 
 <<< @/snippets/document-operation/overlay-options.cs{3,6}
 
+::: warning
+All pages listed in `TargetPages` must exist. The example above throws an exception when the document has only one page.
+:::
+
+<llm-only>
+
+When the number of pages is not known, use `TargetPages = "1-z,x1"`. It also selects all pages except the first, and works for a document with a single page.
+
+</llm-only>
+
 | Option                   | Description                                                                                  |
 |--------------------------|----------------------------------------------------------------------------------------------|
 | **FilePath**             | Path to the file with the overlay.                                                           |
@@ -39,7 +49,7 @@ To decide which pages are covered, use `DocumentOverlay`. In the example below, 
 | **RepeatingSourcePages** | Which pages of the overlay file are repeated, after those from `SourcePages`.                |
 | **Password**             | Required when the overlay file is [protected](/concepts/document-operations/security.md).      |
 
-Pages are written in the format described in [Page selection](/concepts/document-operations.md#page-selection).
+Pages are written in the format described in [Page selection](/concepts/document-operations/page-selection.md).
 
 
 ::: info Obsolete API in 2027.1

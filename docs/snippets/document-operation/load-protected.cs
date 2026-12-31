@@ -1,4 +1,4 @@
 DocumentOperation
     .Load("protected.pdf", password: "password")
-    .Merge("appendix.pdf")
+    // changes to the document
     .Save("result.pdf");

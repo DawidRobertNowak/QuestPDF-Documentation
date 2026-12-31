@@ -4,7 +4,7 @@ outline: false
 
 # Attachments
 
-A PDF file can contain other files, for example the data presented in the document. See [PDF operations](/concepts/document-operations.md) to learn how to load and save files.
+A PDF file can contain other files, for example the data presented in the document. To learn how to load and save files, see [Loading and saving](/concepts/document-operations/loading-and-saving.md).
 
 
 ## File attachments
@@ -49,10 +49,10 @@ See [Settings](/concepts/document-settings.md#pdf-a-conformance-levels) for othe
 
 ## XMP metadata extension
 
-The `ExtendMetadata` method adds content to the XMP metadata, within the `rdf:Description` tag. It is useful for compliance standards or industry-specific metadata. See [ZUGFeRD](/examples/zugferd.md) for an example.
+The `ExtendMetadata` method adds content to the XMP metadata. It is useful for compliance standards or industry-specific metadata. Place the content inside an `rdf:Description` tag, as in the example below.
 
 ::: warning
-Please ensure that the document is [PDF/A-3b compliant](/concepts/document-settings.md#pdf-a-conformance-levels) before extending its metadata.
+Please ensure that the document is [PDF/A-3b compliant](/concepts/document-settings.md#pdf-a-conformance-levels) before extending its metadata. This standard also requires a description of all custom properties. See [ZUGFeRD](/examples/zugferd.md) for a complete example.
 :::
 
 <<< @/snippets/document-operation/metadata.cs{22}

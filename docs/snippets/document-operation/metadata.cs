@@ -13,9 +13,9 @@ Document
 
 // step 2: extend its metadata
 var metadata = @"
-    <custom:Metadata xmlns:custom='http://example.com/custom'>
+    <rdf:Description rdf:about='' xmlns:custom='http://example.com/custom'>
         <custom:Value>Example metadata</custom:Value>
-    </custom:Metadata>";
+    </rdf:Description>";
 
 DocumentOperation
     .Load("invoice.pdf")

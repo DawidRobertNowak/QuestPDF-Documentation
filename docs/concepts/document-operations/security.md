@@ -1,6 +1,6 @@
 # Security
 
-A PDF file can be protected with passwords, and its printing or copying restricted. See [PDF operations](/concepts/document-operations.md) to learn how to load and save files.
+A PDF file can be protected with passwords, and its printing or copying restricted. To learn how to load and save files, see [Loading and saving](/concepts/document-operations/loading-and-saving.md).
 
 
 ## Document encryption
@@ -19,7 +19,7 @@ PDF/A does not allow encryption, so a protected file no longer complies with thi
 | Setting           | Description                                                                                         |
 |-------------------|-----------------------------------------------------------------------------------------------------|
 | **UserPassword**  | Required to open the document. When not set, everyone can open the file.                            |
-| **OwnerPassword** | Opens the document without any restrictions, so it is useful only when some permissions are disabled. Should be different from the user password. Random by default. |
+| **OwnerPassword** | Opens the document without any restrictions, so it is useful only when some permissions are disabled. Must differ from the user password when any permission is disabled. Random by default. |
 | **Algorithm**     | Strength of the encryption, described below.                                                        |
 
 
