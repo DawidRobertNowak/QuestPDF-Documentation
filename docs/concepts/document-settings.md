@@ -1,33 +1,75 @@
-# Document Settings
+# Settings
 
-QuestPDF provides comprehensive control over the document generation process through the `DocumentSettings` class. These settings allow you to fine-tune various aspects of your PDF output, including compliance standards, compression, image quality, and content direction.
+Some settings belong to a single document, for example the quality of its images. Others work globally, such as the source of fonts.
+
+
+## Document settings
+
+Call the methods below inside `Document.Create`, next to `document.Page`:
+
+<<< @/snippets/document-settings/example.cs{4-6}
+
+In a class that implements `IDocument`, use them in the `Compose` method.
+
+| Method                               | Description                                                                                                        | Default       |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------------------|---------------|
+| **PDFA_Conformance**                 | Compliance with PDF/A, the standard for long-term archiving.                                                       | `None`        |
+| **PDFUA_Conformance**                | Compliance with PDF/UA, the accessibility standard. Requires the `Title` and `Language` of the document.           | `None`        |
+| **CompressDocument**                 | Whether to reduce the file size, at the cost of a slightly longer generation.                                      | `true`        |
+| **ImageCompressionQuality**          | From `VeryLow` to `Best`. A lower value makes the file smaller, but images less accurate.                          | `High`        |
+| **ImageRasterDpi**                   | Resolution of images, and of elements that PDF cannot store as vector graphics, such as blurred shadows.           | `288`         |
+| **ContentDirectionFromRightToLeft**  | Arranges the content for languages such as Arabic or Hebrew. A page can override it.                               | Left to right |
+
+To learn more, see [Image optimization](/api-reference/image/optimization.md) and [Content direction](/api-reference/content-direction.md).
+
+::: warning
+`Document.Merge` ignores the settings of the combined documents, except for the content direction. Provide the final ones after merging, with the `WithSettings` method. See [Merging documents](/concepts/merging-documents.md).
+:::
+
+
+### PDF/A conformance levels
+
+The name of each level consists of a number and a letter, for example `PDFA_3B`.
+
+| Part of the name | Meaning                                                                                   |
+|------------------|-------------------------------------------------------------------------------------------|
+| **2**            | Only other PDF/A files can be attached.                                                   |
+| **3**            | Files of any type can be attached, for example an invoice in the XML format.              |
+| **B**            | The document looks the same on every device.                                              |
+| **U**            | As above, and its text can be reliably searched and copied.                               |
+| **A**            | As above, and the content is described with tags, for example for screen readers.         |
+
+Level A and PDF/UA require additional information about the content. See [Accessibility](/concepts/accessibility.md) for an example.
+
+::: warning
+With PDF/A or PDF/UA, each generated file is slightly different, even when the document and its dates stay the same. Keep this in mind when comparing files, for example by their hash.
+:::
+
+
+## Global settings
+
+The static `QuestPDF.Settings` class configures the entire application. Set its properties once at startup, before generating the first document:
 
 ```csharp
-Document
-    .Create(document =>
-    {
-        document.Page(page =>
-        {
-            page.Content().Text("Your document content");
-        });
-    })
-    .WithSettings(new DocumentSettings
-    {
-        PDFA_Conformance = PDFA_Conformance.PDFA_3B,
-        PDFUA_Conformance = PDFUA_Conformance.None,
-        CompressDocument = true,
-        ImageCompressionQuality = ImageCompressionQuality.High,
-        ImageRasterDpi = 288,
-        ContentDirection = ContentDirection.LeftToRight
-    })
-    .GeneratePdf("document.pdf");
+QuestPDF.Settings.License = LicenseType.Community;
+QuestPDF.Settings.EnableDetailedLayoutErrors = true;
 ```
 
-| Property                    | Description                                                                                                                                                                                                                                                           |
-|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **PDFA_Conformance**        | Specifies the PDF/A archival standard compliance level. Note: This setting makes the document non-reproducible.                                                                                                                                                       |
-| **PDFUA_Conformance**       | Sets the PDF/UA (Universal Accessibility) compliance level for accessibility standards. Note: This setting makes the document non-reproducible.                                                                                                                       |
-| **CompressDocument**        | Indicates whether the generated document should be additionally compressed. Compression may significantly reduce file size with a minor increase in generation time.                                                                                                  |
-| **ImageCompressionQuality** | Controls the trade-off between file size and image quality. If the image is opaque, it is encoded using JPEG with the selected quality setting. If the image contains an alpha channel, it is always encoded in PNG format, ignoring this setting.                    |
-| **ImageRasterDpi**          | Defines the DPI (dots per inch) at which images and non-PDF-supported features are rasterized. A higher DPI results in better fidelity but increases file size and memory usage. This setting also controls the resolution of generated images. Default is `288 DPI`. |
-| **ContentDirection**        | Specifies the default text direction for content layout (e.g., Left-to-Right or Right-to-Left).                                                                                                                                                                       |
+| Property                       | Description                                                                                                                       | Default               |
+|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|-----------------------|
+| **License**                    | Required. See [License configuration](/license/configuration.md).                                                                 |                       |
+| **FontDiscoveryPath**          | The directory from which [fonts](/api-reference/text/font-management.md) are loaded automatically.                                | Application directory |
+| **UseSystemFonts**             | Whether to use [fonts installed on the system](/api-reference/text/font-management.md#system-font-registration).                  | `false`               |
+| **ThrowOnMissingFontFamilies** | Whether to throw an exception when a [font family](/api-reference/text/font-management.md#missing-font-families) is unavailable.  | `true`                |
+| **ThrowOnMissingTextGlyphs**   | Whether to throw an exception when no font contains a [character](/api-reference/text/font-management.md#missing-text-glyphs).    | `true`                |
+| **EnableDetailedLayoutErrors** | Whether [layout errors](/concepts/generating-output.md#layout-errors) show the element that most likely causes the problem.       | `false`               |
+| **EnableCaching**              | Faster generation, at the cost of slightly higher memory usage.                                                                   | `true`                |
+| **TemporaryStoragePath**       | The directory for temporary files. Set it when the application is not allowed to write to the default one.                         | System directory      |
+
+
+::: info Obsolete API in 2026.9 and 2027.1
+| Obsolete                                        | Use instead                                  |
+|-------------------------------------------------|----------------------------------------------|
+| `.WithSettings(...)` after `Document.Create`    | Methods inside `Document.Create`, as above   |
+| `QuestPDF.Settings.EnableDebugging`             | `QuestPDF.Settings.EnableDetailedLayoutErrors` |
+:::

@@ -350,13 +350,13 @@ export const featureTree: FeatureArea[] = [
       {
         name: "Settings",
         keywords: "DocumentSettings WithSettings configuration options",
-        link: settings,
+        link: `${settings}#document-settings`,
         items: [
           {
             name: "PDF/A conformance",
             note: "long-term archival",
-            keywords: "PDFA_Conformance PDFA_3B PDFA_3A PDF/A-2 PDF/A-3 archive",
-            link: settings
+            keywords: "PDFA_Conformance PDFA_2B PDFA_2U PDFA_2A PDFA_3B PDFA_3U PDFA_3A PDF/A-2 PDF/A-3 archive",
+            link: `${settings}#pdf-a-conformance-levels`
           },
           {
             name: "PDF/UA conformance",
@@ -369,8 +369,14 @@ export const featureTree: FeatureArea[] = [
           { name: "Image resolution (DPI)", keywords: "ImageRasterDpi raster dots per inch", link: settings },
           {
             name: "Content direction",
-            keywords: "ContentDirection LeftToRight RightToLeft RTL LTR default",
+            keywords: "ContentDirectionFromRightToLeft ContentDirectionFromLeftToRight RTL LTR default",
             link: settings
+          },
+          {
+            name: "Global settings",
+            note: "fonts, layout errors, caching",
+            keywords: "QuestPDF.Settings License UseSystemFonts FontDiscoveryPath ThrowOnMissingFontFamilies ThrowOnMissingTextGlyphs EnableDetailedLayoutErrors EnableCaching TemporaryStoragePath",
+            link: `${settings}#global-settings`
           }
         ]
       },
