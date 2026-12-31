@@ -1,4 +1,4 @@
 DocumentOperation
-    .LoadFile("protected.pdf", "password")
+    .Load("protected.pdf", password: "password")
     .Decrypt()
     .Save("decrypted.pdf");

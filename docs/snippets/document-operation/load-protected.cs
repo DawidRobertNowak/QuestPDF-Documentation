@@ -1,4 +1,4 @@
 DocumentOperation
-    .LoadFile("protected.pdf", "password")
-    .TakePages("1-3")
-    .Save("selected.pdf");
+    .Load("protected.pdf", password: "password")
+    .AddOverlay("watermark.pdf")
+    .Save("result.pdf");

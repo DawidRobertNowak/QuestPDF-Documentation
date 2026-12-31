@@ -2,14 +2,12 @@
 Document
     .Create(document =>
     {
+        document.PDFA_Conformance(PDFA_Conformance.PDFA_3B);
+
         document.Page(page =>
         {
             page.Content().Text("Your invoice content");
         });
-    })
-    .WithSettings(new DocumentSettings
-    {
-        PDFA_Conformance = PDFA_Conformance.PDFA_3B
     })
     .GeneratePdf("invoice.pdf");
 
@@ -20,6 +18,6 @@ var metadata = @"
     </custom:Metadata>";
 
 DocumentOperation
-    .LoadFile("invoice.pdf")
+    .Load("invoice.pdf")
     .ExtendMetadata(metadata)
     .Save("with-metadata.pdf");

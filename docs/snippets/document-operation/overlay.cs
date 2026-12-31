@@ -1,8 +1,11 @@
+// on top of the content
 DocumentOperation
-    .LoadFile("document.pdf")
-    .OverlayFile(new DocumentOperation.LayerConfiguration
-    {
-        FilePath = "watermark.pdf",
-        RepeatSourcePages = "1"
-    })
-    .Save("with-watermark.pdf");
+    .Load("document.pdf")
+    .AddOverlay("watermark.pdf")
+    .Save("with-overlay.pdf");
+
+// beneath the content
+DocumentOperation
+    .Load("document.pdf")
+    .AddUnderlay("watermark.pdf")
+    .Save("with-underlay.pdf");

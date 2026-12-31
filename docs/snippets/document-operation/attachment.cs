@@ -1,8 +1,8 @@
 DocumentOperation
-    .LoadFile("document.pdf")
-    .AddAttachment(new DocumentOperation.DocumentAttachment
+    .Load("document.pdf")
+    .AddAttachment(new DocumentAttachment
     {
         FilePath = "data.csv",
-        Description = "Supporting data table"
+        Description = "Source data of the report"
     })
     .Save("with-attachment.pdf");

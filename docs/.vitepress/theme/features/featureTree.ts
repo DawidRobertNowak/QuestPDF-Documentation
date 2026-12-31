@@ -44,13 +44,13 @@ export const featureTree: FeatureArea[] = [
     items: [
       {
         name: "Loading documents",
-        keywords: "LoadFile open read import input password protected",
+        keywords: "Load LoadFile byte array memory stream open read import input password protected",
         link: `${operations}#loading-documents`
       },
       {
         name: "Page selection",
         note: "extract, remove or reorder pages",
-        keywords: "TakePages split subset delete keep page range format last page from the end even odd reverse order exclude",
+        keywords: "Load TakePages split subset delete keep page range format last page from the end even odd reverse order exclude",
         link: `${operations}#page-selection`
       },
       {
@@ -62,13 +62,13 @@ export const featureTree: FeatureArea[] = [
       {
         name: "Merging",
         note: "existing PDF files",
-        keywords: "MergeFile combine join concatenate append several multiple selected pages",
+        keywords: "Merge MergeFile foreach loop list combine join concatenate append several multiple selected pages",
         link: `${operations}#merging-documents`
       },
       {
         name: "Overlays and underlays",
         note: "watermarks, letterhead, stamps",
-        keywords: "OverlayFile LayerConfiguration TargetPages SourcePages RepeatSourcePages watermark stamp stationery background foreground template every page",
+        keywords: "AddOverlay AddUnderlay DocumentOverlay OverlayFile UnderlayFile TargetPages SourcePages RepeatingSourcePages watermark stamp stationery background foreground template every page",
         link: `${operations}#overlays-and-underlays`
       },
       {
@@ -82,8 +82,8 @@ export const featureTree: FeatureArea[] = [
             link: `${operations}#base-encryption-settings`
           },
           {
-            name: "40-bit, 128-bit and 256-bit keys",
-            keywords: "Encryption40Bit Encryption128Bit Encryption256Bit AES strength",
+            name: "128-bit and 256-bit keys",
+            keywords: "DocumentEncryption DocumentEncryptionAlgorithm Aes128 Aes256 AES strength",
             link: `${operations}#encryption-types-and-permissions`
           },
           {
@@ -96,7 +96,7 @@ export const featureTree: FeatureArea[] = [
       },
       {
         name: "Decryption",
-        keywords: "Decrypt RemoveRestrictions unlock unprotect remove password restrictions signed",
+        keywords: "Decrypt unlock unprotect remove password restrictions",
         link: `${operations}#document-decryption`
       },
       {

@@ -1,9 +1,9 @@
 DocumentOperation
-    .LoadFile("document.pdf")
-    .AddAttachment(new DocumentOperation.DocumentAttachment
+    .Load("document.pdf")
+    .AddAttachment(new DocumentAttachment
     {
         FilePath = "invoice.xml",
         Description = "Invoice data",
-        Relationship = DocumentOperation.DocumentAttachmentRelationship.Alternative
+        Relationship = DocumentAttachmentRelationship.Alternative
     })
     .Save("with-attachment.pdf");

@@ -1,5 +1,4 @@
 DocumentOperation
-    .LoadFile("document.pdf")
-    .TakePages("1-5")
-    .MergeFile("appendix.pdf", "1,3")
+    .Load("document.pdf", "1-5")
+    .Merge("appendix.pdf", "1,3")
     .Save("merged.pdf");

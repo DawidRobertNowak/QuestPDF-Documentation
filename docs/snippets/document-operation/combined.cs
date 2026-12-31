@@ -1,20 +1,14 @@
 DocumentOperation
-    .LoadFile("document.pdf")
-    .TakePages("1-5")
-    .MergeFile("appendix.pdf")
-    .OverlayFile(new DocumentOperation.LayerConfiguration
+    .Load("document.pdf", "1-5")  // select the first five pages
+    .Merge("appendix.pdf")        // append all pages of another file
+    .AddOverlay("watermark.pdf")  // draw the watermark on every page
+    .AddAttachment(new DocumentAttachment
     {
-        FilePath = "watermark.pdf",
-        RepeatSourcePages = "1"
+        FilePath = "data.csv"  // include a file inside the PDF
     })
-    .AddAttachment(new DocumentOperation.DocumentAttachment
+    .Encrypt(new DocumentEncryption
     {
-        FilePath = "data.csv"
+        AllowContentExtraction = false  // forbid copying text and graphics
     })
-    .Encrypt(new DocumentOperation.Encryption256Bit
-    {
-        OwnerPassword = "owner-password",
-        AllowContentExtraction = false
-    })
-    .Linearize()
+    .Linearize()  // optimize for viewing online
     .Save("final.pdf");

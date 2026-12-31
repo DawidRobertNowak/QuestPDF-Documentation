@@ -1,6 +1,6 @@
 DocumentOperation
-    .LoadFile("document.pdf")
-    .Encrypt(new DocumentOperation.Encryption256Bit
+    .Load("document.pdf")
+    .Encrypt(new DocumentEncryption
     {
         UserPassword = "user-password",
         OwnerPassword = "owner-password",

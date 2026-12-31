@@ -12,26 +12,26 @@ The code of the qpdf library has been extended by QuestPDF to support important 
 
 ## Loading documents
 
-Every operation starts with `LoadFile` and ends with `Save`. Between them, you can chain any number of changes:
+Every operation starts with `Load` and ends with `Save`. Between them, you can chain any number of changes:
 
 <<< @/snippets/document-operation/load.cs
 
-When the file is protected, provide its password:
+The result may replace the loaded file. When the operation fails, the existing file stays unchanged.
+
+A document can also be loaded from a byte array. `Save` without a path returns the result in the same form:
+
+<<< @/snippets/document-operation/in-memory.cs{4,6}
+
+When the file is protected, provide its password. The result stays protected, unless you [decrypt](#document-decryption) it:
 
 <<< @/snippets/document-operation/load-protected.cs{2}
-
-The result stays protected with the same password, unless you [decrypt](#document-decryption) it.
-
-::: danger
-Always save to a new file. `Save` deletes the target before it reads the source, so when both paths are the same, the document is lost.
-:::
 
 
 ## Page selection
 
-The `TakePages` method selects pages, in the given order:
+To use only some pages, provide them in the desired order:
 
-<<< @/snippets/document-operation/take-pages.cs{3}
+<<< @/snippets/document-operation/take-pages.cs{2}
 
 
 <div id="page-range-format"></div>
@@ -64,15 +64,19 @@ Linearization creates web-optimized output files. A compliant PDF reader can beg
 
 ## Merging documents
 
-The `MergeFile` method adds pages from another file at the end of the document:
+The `Merge` method adds pages from another file at the end of the document:
 
 <<< @/snippets/document-operation/merge.cs{3,4}
 
-To merge only some pages, select them in both files:
+When the number of files is not known in advance, call `Merge` in a loop:
 
-<<< @/snippets/document-operation/merge-selected.cs{3,4}
+<<< @/snippets/document-operation/merge-many.cs{4,8,10}
 
-`MergeFile` does not accept a password, so a protected file has to be [decrypted](#document-decryption) first.
+To merge only some pages, select them in each file:
+
+<<< @/snippets/document-operation/merge-selected.cs{2,3}
+
+A protected file requires the `password` argument. Its encryption is not carried over, so call `Encrypt` when the result should be protected as well.
 
 ::: tip
 To merge documents generated with QuestPDF, and keep a common page numbering, see [Merging documents](/concepts/merging-documents.md).
@@ -81,30 +85,40 @@ To merge documents generated with QuestPDF, and keep a common page numbering, se
 
 ## Overlays and underlays
 
-The `OverlayFile` method draws pages of another file on top of the document, for example a watermark. The `UnderlayFile` method draws them beneath the content, and has the same options.
+The `AddOverlay` method draws pages of another file on top of the document, so they may cover its content. With `AddUnderlay`, they are placed beneath it instead.
 
-<<< @/snippets/document-operation/overlay.cs{3,6}
+In the example below, the same watermark is added in both ways:
+
+<<< @/snippets/document-operation/overlay.cs{4,10}
 
 <div class="sheets">
 
-![The first page of a document with a large, semi-transparent word DRAFT on top of the text.](/patterns-and-practices/document-operation-overlay-0.webp){.example}
-![The second page, with the same word DRAFT.](/patterns-and-practices/document-operation-overlay-1.webp){.example}
+![The overlay: the large word DRAFT, written diagonally across the page, covers a part of the text.](/patterns-and-practices/document-operation-overlay.webp){.example}
+![The underlay: the same word is behind the text, which can be read in full.](/patterns-and-practices/document-operation-underlay.webp){.example}
 
 </div>
 
-::: warning
-By default, each page of the overlay is used only once. Without `RepeatSourcePages`, a watermark file with a single page covers only the first page of the document.
+A file with a single page, such as this watermark, is repeated on the entire document. Pages of a longer file are used one after another, each only once.
+
+::: tip
+To keep the text readable under an overlay, use a semi-transparent color in the watermark. An underlay is not visible behind images and filled backgrounds.
 :::
 
 
-<div id="configuration-options"></div>
+### Configuration options
 
-| Option                | Description                                                                     |
-|-----------------------|---------------------------------------------------------------------------------|
-| **FilePath**          | Path to the file with the overlay.                                              |
-| **TargetPages**       | Which pages of the document are covered. All by default.                        |
-| **SourcePages**       | Which pages of the overlay file are used, one after another. All by default.    |
-| **RepeatSourcePages** | Which pages of the overlay file are repeated when the source pages run out.     |
+To decide which pages are covered, use `DocumentOverlay`. In the example below, the watermark is omitted on the first page:
+
+<<< @/snippets/document-operation/overlay-options.cs{3,6}
+
+| Option                   | Description                                                                                  |
+|--------------------------|----------------------------------------------------------------------------------------------|
+| **FilePath**             | Path to the file with the overlay.                                                           |
+| **FileContent**          | The overlay as a byte array, instead of the path.                                            |
+| **TargetPages**          | Which pages of the result are covered, including merged ones. All by default.                |
+| **SourcePages**          | Which pages of the overlay file are used, one after another. All by default.                 |
+| **RepeatingSourcePages** | Which pages of the overlay file are repeated, after those from `SourcePages`.                |
+| **Password**             | Required when the overlay file is protected.                                                 |
 
 
 ## Document encryption
@@ -118,25 +132,35 @@ The `Encrypt` method protects the document with passwords, and decides what a pe
 
 | Setting           | Description                                                                                         |
 |-------------------|-----------------------------------------------------------------------------------------------------|
-| **UserPassword**  | Opens the document with the restrictions applied. Without it, everyone can open the file.           |
-| **OwnerPassword** | Gives full access to the document. Required, and should be different from the user password.         |
+| **UserPassword**  | Required to open the document. When not set, everyone can open the file.                            |
+| **OwnerPassword** | Opens the document without any restrictions, so it is useful only when some permissions are disabled. Should be different from the user password. Random by default. |
+| **Algorithm**     | Strength of the encryption, described below.                                                        |
 
 
-### Encryption types and permissions
+<div id="encryption-types-and-permissions"></div>
 
-There are three types of encryption: `Encryption256Bit`, `Encryption128Bit` and `Encryption40Bit`. Use the first one, unless the document has to open in a very old PDF reader.
+### Encryption algorithms
 
-All permissions are enabled by default, so set only those you want to change:
+| Algorithm                                | Description                                                                                       |
+|------------------------------------------|---------------------------------------------------------------------------------------------------|
+| **`DocumentEncryptionAlgorithm.Aes256`** | 256-bit key. Recommended and used by default.                                                     |
+| **`DocumentEncryptionAlgorithm.Aes128`** | 128-bit key. Weaker, only for software or devices that cannot open the first one, such as some printers. |
 
-| Permission                 | Description                                                       | Not in 40-bit |
-|----------------------------|-------------------------------------------------------------------|:-------------:|
-| **AllowPrinting**          | Printing the document.                                            |               |
-| **AllowContentExtraction** | Copying text and graphics.                                        |               |
-| **AllowModification**      | Changing the content. Independent of the three permissions below. |               |
-| **AllowAnnotation**        | Adding and changing annotations.                                  |               |
-| **AllowFillingForms**      | Filling in form fields.                                           | ✓             |
-| **AllowAssembly**          | Inserting, rotating and deleting pages, creating bookmarks.       | ✓             |
-| **EncryptMetadata**        | Also encrypts the metadata of the document.                       | ✓             |
+
+### Permissions
+
+The user password decides who can open the document, and permissions limit what that person can do with it. All of them are enabled by default, so set only those you want to change:
+
+| Permission                 | Description                                                       |
+|----------------------------|-------------------------------------------------------------------|
+| **AllowPrinting**          | Printing the document.                                            |
+| **AllowContentExtraction** | Copying text and graphics.                                        |
+| **AllowModification**      | Changing the content. Independent of the three permissions below. |
+| **AllowAnnotation**        | Adding and changing annotations.                                  |
+| **AllowFillingForms**      | Filling in form fields.                                           |
+| **AllowAssembly**          | Inserting, rotating and deleting pages, creating bookmarks.       |
+
+The `EncryptMetadata` option, also enabled by default, decides whether the metadata of the document is encrypted.
 
 ::: warning
 Permissions are only a request to the PDF reader. Anyone who can open the file is also able to remove them, so protect confidential content with a user password.
@@ -149,9 +173,14 @@ The `Decrypt` method removes the password and all restrictions:
 
 <<< @/snippets/document-operation/decrypt.cs{3}
 
-Digitally signed files may have restrictions as well. The `RemoveRestrictions` method removes them, but the signatures become invalid:
 
-<<< @/snippets/document-operation/remove-restrictions.cs{3}
+## Digital signatures
+
+Saving a document always makes its digital signatures invalid. The `RemoveSignatures` method removes them, so that the document can be edited again:
+
+<<< @/snippets/document-operation/remove-signatures.cs{3}
+
+The visual appearance of each signature stays on the page.
 
 
 ## File attachments
@@ -162,12 +191,12 @@ The `AddAttachment` method places any file inside the PDF:
 
 | Option               | Description                                                                              |
 |----------------------|------------------------------------------------------------------------------------------|
-| **FilePath**         | Path to the attached file. The only required option.                                     |
+| **FilePath**         | Path to the attached file.                                                               |
+| **FileContent**      | The attachment as a byte array, instead of the path. Requires `AttachmentName`.          |
 | **AttachmentName**   | Name shown to the user. By default, the name of the file.                                |
 | **Description**      | Text displayed by some PDF viewers.                                                      |
 | **MimeType**         | Type of the content, such as `text/csv`. By default, based on the file extension.        |
-| **CreationDate**     | By default, taken from the file.                                                         |
-| **ModificationDate** | By default, taken from the file.                                                         |
+| **CreationDate**, **ModificationDate** | By default, taken from the file. For a byte array, the current time.   |
 | **Key**              | Identifier inside the PDF. By default, the name of the file.                             |
 | **Replace**          | Whether to replace an attachment with the same key. Enabled by default.                  |
 | **Relationship**     | How the file is related to the document. Required by PDF/A-3b.                           |
@@ -199,7 +228,7 @@ The `ExtendMetadata` method adds content to the XMP metadata, within the `rdf:De
 Please ensure that the document is PDF/A-3b compliant before extending its metadata.
 :::
 
-<<< @/snippets/document-operation/metadata.cs{12,24}
+<<< @/snippets/document-operation/metadata.cs{22}
 
 
 <div id="advanced-examples"></div>
@@ -209,3 +238,30 @@ Please ensure that the document is PDF/A-3b compliant before extending its metad
 All operations can be used together:
 
 <<< @/snippets/document-operation/combined.cs
+
+The order of calls usually does not matter. For example, the overlay covers the appended pages even when `Merge` is called after `AddOverlay`. The exceptions are:
+
+- `Merge`: files are added one after another.
+- `AddOverlay` and `AddUnderlay`: each next layer is drawn on top of the previous ones of the same type.
+- `Encrypt` and `Decrypt`: only the last call has an effect.
+
+
+::: info Obsolete API in 2027.1
+| Obsolete                                                     | Use instead                             |
+|--------------------------------------------------------------|-----------------------------------------|
+| `LoadFile("a.pdf")`                                          | `Load("a.pdf")`                         |
+| `LoadFile("a.pdf", "password")`                              | `Load("a.pdf", password: "password")`   |
+| `TakePages("1-3")`                                           | `Load("a.pdf", "1-3")`                  |
+| `MergeFile`                                                  | `Merge`                                 |
+| `OverlayFile`, `UnderlayFile`                                | `AddOverlay`, `AddUnderlay` (see below) |
+| `LayerConfiguration`                                         | `DocumentOverlay`                       |
+| `RepeatSourcePages`                                          | `RepeatingSourcePages`                  |
+| `Encryption256Bit`                                           | `DocumentEncryption`                    |
+| `Encryption128Bit`                                           | `DocumentEncryption` with `Algorithm = DocumentEncryptionAlgorithm.Aes128` |
+| `Encryption40Bit`, which can be broken within minutes        | `DocumentEncryption`                    |
+| `RemoveRestrictions()`                                       | `Decrypt().RemoveSignatures()`          |
+| `DocumentOperation.DocumentAttachment`                       | `DocumentAttachment`                    |
+| `DocumentOperation.DocumentAttachmentRelationship`           | `DocumentAttachmentRelationship`        |
+
+Without `SourcePages`, the old methods applied a single-page file only to the first page of the document, while the new ones repeat it on all pages. To keep the previous result, set `SourcePages = "1-z"`.
+:::
