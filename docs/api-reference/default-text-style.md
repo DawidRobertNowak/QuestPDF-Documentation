@@ -29,10 +29,6 @@ In the example below, each level adds one property: the page sets the font size,
 
 Instead of a lambda expression, you can also pass a `TextStyle` object, such as `TextStyle.Default.FontSize(20)`.
 
-::: warning
-A second `DefaultTextStyle` call on the same `page` or `text` replaces the first one instead of extending it.
-:::
-
 
 ## Overriding inherited styles
 

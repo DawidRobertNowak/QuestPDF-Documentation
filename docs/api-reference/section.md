@@ -26,7 +26,7 @@ In the example below, the first page lists all terms. Clicking one of them opens
 </object>
 
 ::: warning
-When the given name does not exist, for example because of a typo, the link leads nowhere instead of throwing an exception. If two sections share the same one, the reader may land in the wrong place.
+When the given name does not exist, for example because of a typo, an exception is thrown. If two sections share the same one, the reader may land in the wrong place.
 :::
 
 

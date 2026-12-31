@@ -50,19 +50,17 @@ The default is 288. When the value is too low, the image becomes blurry:
 
 Both values can be set for the entire document. Settings of a single image take priority.
 
-```csharp{9-13}
+```csharp{4,5}
 Document
     .Create(document =>
     {
+        document.ImageCompressionQuality(ImageCompressionQuality.Medium);
+        document.ImageRasterDpi(144);
+
         document.Page(page =>
         {
             page.Content().Image("photo.jpg");
         });
-    })
-    .WithSettings(new DocumentSettings
-    {
-        ImageCompressionQuality = ImageCompressionQuality.Medium,
-        ImageRasterDpi = 144
     })
     .GeneratePdf("document.pdf");
 ```

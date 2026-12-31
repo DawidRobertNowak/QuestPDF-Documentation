@@ -45,7 +45,7 @@ In the example below, both frames are identical: the short name keeps its font s
 
 ::: danger
 Content with a fixed aspect ratio, such as an image or the `AspectRatio` element, can be too high at every scale. In such a case, a `DocumentLayoutException` is thrown.
-To avoid it, use the `FitArea` option for images and `AspectRatioOption.Contain` for the `AspectRatio` element.
+To avoid it, use the `Contain` option for images and `AspectRatioOption.Contain` for the `AspectRatio` element.
 :::
 
 ::: warning
