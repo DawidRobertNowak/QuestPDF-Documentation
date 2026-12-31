@@ -1,4 +1,4 @@
 DocumentOperation
     .Load("protected.pdf", password: "password")
-    .AddOverlay("watermark.pdf")
+    .Merge("appendix.pdf")
     .Save("result.pdf");

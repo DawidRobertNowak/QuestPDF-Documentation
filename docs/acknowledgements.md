@@ -17,7 +17,7 @@ The QuestPDF NuGet package includes the third-party components listed below. Eac
 | Component | Purpose | License |
 | --- | --- | --- |
 | [Skia](https://skia.org/) | 2D graphics, text layout and PDF output | [BSD 3-Clause](https://github.com/google/skia/blob/main/LICENSE) |
-| [qpdf](https://github.com/qpdf/qpdf) | [Document operations](/concepts/document-operations.md) | [Apache 2.0](https://github.com/qpdf/qpdf/blob/main/LICENSE.txt) |
+| [qpdf](https://github.com/qpdf/qpdf) | [PDF operations](/concepts/document-operations.md) | [Apache 2.0](https://github.com/qpdf/qpdf/blob/main/LICENSE.txt) |
 | [HarfBuzz](https://harfbuzz.github.io/) | Text shaping | [MIT (Old MIT)](https://github.com/harfbuzz/harfbuzz/blob/main/COPYING) |
 | [FreeType](https://freetype.org/) | Font rendering | [FreeType License](https://freetype.org/license.html) |
 | [libgrapheme](https://libs.suckless.org/libgrapheme/) | Unicode text segmentation | [ISC](https://git.suckless.org/libgrapheme/file/LICENSE.html) |

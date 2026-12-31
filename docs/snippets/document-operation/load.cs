@@ -1,4 +1,4 @@
 DocumentOperation
     .Load("document.pdf")
-    .AddOverlay("watermark.pdf")
+    .Merge("appendix.pdf")
     .Save("result.pdf");

@@ -22,6 +22,8 @@ In a class that implements `IDocument`, use them in the `Compose` method.
 
 To learn more, see [Image optimization](/api-reference/image/optimization.md) and [Content direction](/api-reference/content-direction.md).
 
+A password is not a setting: it is added to the generated file. See [Security](/concepts/document-operations/security.md) for an example.
+
 ::: warning
 `Document.Merge` ignores the settings of the combined documents, except for the content direction. Provide the final ones after merging, with the `WithSettings` method. See [Merging documents](/concepts/merging-documents.md).
 :::
@@ -38,6 +40,8 @@ The name of each level consists of a number and a letter, for example `PDFA_3B`.
 | **B**            | The document looks the same on every device.                                              |
 | **U**            | As above, and its text can be reliably searched and copied.                               |
 | **A**            | As above, and the content is described with tags, for example for screen readers.         |
+
+Files are attached after generating the document. See [Attachments](/concepts/document-operations/attachments.md) for an example.
 
 Level A and PDF/UA require additional information about the content. See [Accessibility](/concepts/accessibility.md) for an example.
 

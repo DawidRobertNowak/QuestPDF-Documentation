@@ -67,5 +67,5 @@ DocumentOperation
 ```
 
 ::: tip
-Find the full example here: [ZUGFeRD Example](https://github.com/QuestPDF/QuestPDF/tree/main/Source/QuestPDF.ZUGFeRD)
+Find the full example here: [ZUGFeRD Example](https://github.com/QuestPDF/QuestPDF/tree/main/src/dotnet/library/QuestPDF.ZUGFeRD)
 :::

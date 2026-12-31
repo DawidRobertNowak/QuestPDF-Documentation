@@ -60,65 +60,65 @@ export const featureTree: FeatureArea[] = [
         link: `${operations}#document-linearization`
       },
       {
-        name: "Merging",
-        note: "existing PDF files",
+        name: "Merging PDF files",
+        note: "all or selected pages",
         keywords: "Merge MergeFile foreach loop list combine join concatenate append several multiple selected pages",
-        link: `${operations}#merging-documents`
+        link: `${operations}#merging-pdf-files`
       },
       {
         name: "Overlays and underlays",
         note: "watermarks, letterhead, stamps",
         keywords: "AddOverlay AddUnderlay DocumentOverlay OverlayFile UnderlayFile TargetPages SourcePages RepeatingSourcePages watermark stamp stationery background foreground template every page",
-        link: `${operations}#overlays-and-underlays`
+        link: `${operations}/overlays`
       },
       {
         name: "Encryption",
         keywords: "Encrypt password protect protection secure security lock",
-        link: `${operations}#document-encryption`,
+        link: `${operations}/security#document-encryption`,
         items: [
           {
             name: "User and owner passwords",
             keywords: "UserPassword OwnerPassword open restrict access",
-            link: `${operations}#base-encryption-settings`
+            link: `${operations}/security#base-encryption-settings`
           },
           {
             name: "128-bit and 256-bit keys",
             keywords: "DocumentEncryption DocumentEncryptionAlgorithm Aes128 Aes256 AES strength",
-            link: `${operations}#encryption-types-and-permissions`
+            link: `${operations}/security#encryption-algorithms`
           },
           {
             name: "Permissions",
             note: "printing, copying, editing, form filling",
             keywords: "AllowPrinting AllowContentExtraction AllowModification AllowAnnotation AllowAssembly AllowFillingForms EncryptMetadata print copy edit annotate restrict",
-            link: `${operations}#encryption-types-and-permissions`
+            link: `${operations}/security#permissions`
           }
         ]
       },
       {
         name: "Decryption",
         keywords: "Decrypt unlock unprotect remove password restrictions",
-        link: `${operations}#document-decryption`
+        link: `${operations}/security#document-decryption`
       },
       {
         name: "File attachments",
         keywords: "AddAttachment DocumentAttachment embed embedded attach",
-        link: `${operations}#file-attachments`,
+        link: `${operations}/attachments#file-attachments`,
         items: [
           {
             name: "Name, description, MIME type and dates",
             keywords: "Key FilePath AttachmentName MimeType CreationDate ModificationDate Replace",
-            link: `${operations}#file-attachments`
+            link: `${operations}/attachments#file-attachments`
           },
           {
             name: "Attachment relationships",
             note: "data, source, alternative, supplement",
             keywords: "Relationship DocumentAttachmentRelationship Unspecified",
-            link: `${operations}#attachment-relationships`
+            link: `${operations}/attachments#attachment-relationships`
           },
           {
             name: "PDF/A-3b compliant attachments",
             keywords: "archival PDF/A-3 embedded XML invoice",
-            link: `${operations}#pdf-a-3b-compliant-attachment`
+            link: `${operations}/attachments#attachment-relationships`
           }
         ]
       },
@@ -126,12 +126,12 @@ export const featureTree: FeatureArea[] = [
         name: "XMP metadata",
         note: "custom XML metadata",
         keywords: "ExtendMetadata RDF rdf:Description properties",
-        link: `${operations}#xmp-metadata-extension`
+        link: `${operations}/attachments#xmp-metadata-extension`
       },
       {
         name: "Combining operations",
         keywords: "multiple several steps chain pipeline fluent Save advanced example",
-        link: `${operations}#combining-multiple-operations`
+        link: `${operations}/combining`
       },
       {
         name: "ZUGFeRD / Factur-X",
